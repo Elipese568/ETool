@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
 	<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
@@ -6,22 +6,22 @@
     <ApplicationIcon>Assets/WindowIcon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x86;x64;arm64</Platforms>
-    <RuntimeIdentifiers>win10-x64</RuntimeIdentifiers>
-    <PublishProfile>Properties\PublishProfiles\win10-$(Platform).pubxml</PublishProfile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
 	<UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
-    <DefaultLanguage>zh-hans-CN</DefaultLanguage>
+    <DefaultLanguage>zh-CN</DefaultLanguage>
     <ErrorReport>prompt</ErrorReport>
     <AnalysisLevel>none</AnalysisLevel>
     <PlatformTarget>x64</PlatformTarget>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
     <IncludeSymbols>False</IncludeSymbols>
     <Configurations>Release;Debug</Configurations>
-    <TargetFramework>net6.0-windows10.0.17763.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
-    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
+    <!-- 仓库不含签名证书；本地默认不签名，发布时通过 AppxPackageSigningEnabled 属性和有效证书覆盖 -->
+    <AppxPackageSigningEnabled Condition="'$(AppxPackageSigningEnabled)' == ''">false</AppxPackageSigningEnabled>
     <PackageCertificateThumbprint>7C23B66CD5EAD08E005549204CCDD2CF0ABB7691</PackageCertificateThumbprint>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
     <AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
@@ -30,12 +30,6 @@
     <AppxBundle>Never</AppxBundle>
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Remove="Views\Extern\**" />
-    <EmbeddedResource Remove="Views\Extern\**" />
-    <None Remove="Views\Extern\**" />
-    <Page Remove="Views\Extern\**" />
-  </ItemGroup>
   <ItemGroup>
     <Compile Remove="Contracts\Services\IPageService.cs" />
     <Compile Remove="Helpers\BooleanToEnableStateConverter.cs" />
@@ -47,12 +41,21 @@
     <Content Remove="Assets\Control\Image\JSON-TO-CS.png" />
     <Content Remove="Assets\Control\Image\NumberConverter.png" />
     <Content Remove="Assets\Control\Image\PictureConverter.png" />
+    <Content Remove="Assets\Control\Image\WindowsExperience.png" />
     <Content Remove="Assets\Control\Info\ControlInfos.json" />
     <Content Remove="Assets\ETool.png" />
+    <Content Remove="Assets\WindowIcon.ico" />
     <Content Remove="Assets\Github.png" />
     <Content Remove="Assets\Header.png" />
     <Content Remove="Assets\NoDark.png" />
     <Content Remove="Assets\NoLight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- AppxManifest resolves its taskbar/tile logos through these scale-qualified PNGs.
+         Copy all remaining content images to the loose Debug/Release output as well. -->
+    <Content Update="Assets\**\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Remove="Controls\ActionCard.xaml" />
@@ -64,8 +67,6 @@
     <None Remove="Styles\ButtonStyle.xaml" />
     <None Remove="Views\Dialogs\Developer-Tools\PictureConverterOptionEditer.xaml" />
     <None Remove="Views\Dialogs\Developer-Tools\PictureConverterTitleEditer.xaml" />
-    <None Remove="Views\ExternViewPage.xaml" />
-    <None Remove="Views\ExternViews\ExternPageDetailPage.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -73,21 +74,19 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.0.230907" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.0.230907" />
-    <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.0.230907" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.1" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.4.231115000" />
-    <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="2.0.9" />
-    <PackageReference Include="WinUIEx" Version="2.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.3.261208" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
+    <PackageReference Include="WinUIEx" Version="2.10.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\EliTool.BasePackage\EliTool.BasePackage.csproj" />
     <ProjectReference Include="..\EliTool.Core\EliTool.Core.csproj" />
-    <ProjectReference Include="..\EliTool.ExternSDK\EliTool.ExtensionSDK.csproj" />
-    <ProjectReference Include="..\SimpleExtern\SimpleExtern.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="appsettings.json">
@@ -103,6 +102,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Assets\Control\Image\PictureConverter.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Control\Image\WindowsExperience.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Assets\Control\Info\en-US\ControlInfos.json">
@@ -126,25 +128,13 @@
     <None Update="Assets\NoLight.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="DebugExtension.enable">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    <None Update="Assets\WindowIcon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <Page Update="Controls\SwitchView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Views\ExternViews\ExternPageDetailPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Update="Controls\ControlItemTemplate.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Views\ExternViewPage.xaml">
-      <Generator>MSBuild:Complie</Generator>
-    </Page>
-    <Page Update="Controls\ControlItemTemplate.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Views\ExternViewPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Views\Dialogs\Developer-Tools\PictureConverterTitleEditer.xaml">
@@ -183,7 +173,19 @@
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
   
-  <ItemGroup>
-    <PRIResource Remove="Views\Extern\**" />
-  </ItemGroup>
+<!-- Override the packaged manifest identity version without editing the source manifest. -->
+  <Target Name="ApplyAppxPackageVersion" BeforeTargets="BeforeGenerateAppxManifest" Condition="'$(WindowsPackageType)' == 'MSIX'">
+    <PropertyGroup>
+      <_VersionedAppxManifest>$(IntermediateOutputPath)Package.versioned.appxmanifest</_VersionedAppxManifest>
+    </PropertyGroup>
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(AppxPackageVersion)', '^\d+\.\d+\.\d+\.\d+$'))" Text="AppxPackageVersion must have four numeric parts (for example 0.1.0.0). Got: $(AppxPackageVersion)" />
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\Package.appxmanifest" DestinationFiles="$(_VersionedAppxManifest)" />
+    <XmlPoke XmlInputPath="$(_VersionedAppxManifest)" Query="/*[local-name()='Package']/*[local-name()='Identity']/@Version" Value="$(AppxPackageVersion)" />
+    <ItemGroup>
+      <AppxManifest Remove="@(AppxManifest)" />
+      <AppxManifest Include="$(_VersionedAppxManifest)" />
+      <FileWrites Include="$(_VersionedAppxManifest)" />
+    </ItemGroup>
+  </Target>
 </Project>

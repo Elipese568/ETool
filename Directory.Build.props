@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- Default product version. Override from the command line with -p:Version=x.y.z (or build.ps1 -Version x.y.z). -->
+    <Version>0.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- MSIX package identity requires four numeric parts: 0.1.0 becomes 0.1.0.0. -->
+    <AppxPackageVersion Condition="'$(AppxPackageVersion)' == ''">$(Version)</AppxPackageVersion>
+    <AppxPackageVersion Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(AppxPackageVersion)', '^\d+\.\d+\.\d+$'))">$(AppxPackageVersion).0</AppxPackageVersion>
+  </PropertyGroup>
+</Project>

@@ -186,4 +186,139 @@
   <data name="Shell_ExternDetail.Content" xml:space="preserve">
     <value>ExternDetail</value>
   </data>
+  <data name="WindowsExperience_PageTitle" xml:space="preserve">
+    <value>Windows experience cleanup</value>
+  </data>
+  <data name="WindowsExperience_PageSubtitle" xml:space="preserve">
+    <value>Manage Windows recommendations, tips and personalized experiences by category.</value>
+  </data>
+  <data name="WindowsExperience_LocalOnlyNote" xml:space="preserve">
+    <value>Changes apply to the current user only (HKEY_CURRENT_USER) and do not require administrator rights.</value>
+  </data>
+  <data name="WindowsExperience_RestartNote" xml:space="preserve">
+    <value>Some settings take effect after signing out of Windows or restarting File Explorer.</value>
+  </data>
+  <data name="WindowsExperience_RestoreNote" xml:space="preserve">
+    <value>Restore writes 1 back to the value instead of deleting it.</value>
+  </data>
+  <data name="WindowsExperience_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="WindowsExperience_Action_Disable" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="WindowsExperience_Action_Enable" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="WindowsExperience_Status_AllDisabled" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="WindowsExperience_Status_AllEnabled" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="WindowsExperience_Status_Mixed" xml:space="preserve">
+    <value>Partially applied</value>
+  </data>
+  <data name="WindowsExperience_Status_NotConfigured" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="WindowsExperience_Status_Custom" xml:space="preserve">
+    <value>Custom value</value>
+  </data>
+  <data name="WindowsExperience_Status_Error" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="WindowsExperience_ValuesCount" xml:space="preserve">
+    <value>{0} registry value(s)</value>
+  </data>
+  <data name="WindowsExperience_OperationFailed" xml:space="preserve">
+    <value>Operation failed</value>
+  </data>
+  <data name="WindowsExperience_OperationSucceeded" xml:space="preserve">
+    <value>Settings updated</value>
+  </data>
+  <data name="WindowsExperience_OperationSucceededMessage" xml:space="preserve">
+    <value>The change was written. Some settings take effect after you sign out or restart File Explorer.</value>
+  </data>
+  <data name="WindowsExperience_ConfirmDisableTitle" xml:space="preserve">
+    <value>Turn off this experience?</value>
+  </data>
+  <data name="WindowsExperience_ConfirmDisableBody" xml:space="preserve">
+    <value>This turns off “{0}” by writing {1} current-user registry value(s). You can restore it from this page. Continue?</value>
+  </data>
+  <data name="WindowsExperience_ConfirmEnableTitle" xml:space="preserve">
+    <value>Restore this experience?</value>
+  </data>
+  <data name="WindowsExperience_ConfirmEnableBody" xml:space="preserve">
+    <value>This writes 1 to the {1} registry value(s) for “{0}”. Continue?</value>
+  </data>
+  <data name="WindowsExperience_ConfirmContinue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="WindowsExperience_ConfirmCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="WindowsExperience_Group_shell_Title" xml:space="preserve">
+    <value>File Explorer &amp; Start menu</value>
+  </data>
+  <data name="WindowsExperience_Group_system_Title" xml:space="preserve">
+    <value>Lock screen, Settings &amp; system tips</value>
+  </data>
+  <data name="WindowsExperience_Group_privacy_Title" xml:space="preserve">
+    <value>Ads &amp; personalized experiences</value>
+  </data>
+  <data name="WindowsExperience_Item_ExplorerSyncNotifications_Title" xml:space="preserve">
+    <value>Hide File Explorer sync provider notifications</value>
+  </data>
+  <data name="WindowsExperience_Item_ExplorerSyncNotifications_Description" xml:space="preserve">
+    <value>Stops sync providers from showing promotional notifications in File Explorer.</value>
+  </data>
+  <data name="WindowsExperience_Item_StartRecommendations_Title" xml:space="preserve">
+    <value>Reduce Start menu recommendations</value>
+  </data>
+  <data name="WindowsExperience_Item_StartRecommendations_Description" xml:space="preserve">
+    <value>Turns off recommended apps and suggestions shown in Start.</value>
+  </data>
+  <data name="WindowsExperience_Item_LockScreenSuggestions_Title" xml:space="preserve">
+    <value>Turn off lock screen tips and suggestions</value>
+  </data>
+  <data name="WindowsExperience_Item_LockScreenSuggestions_Description" xml:space="preserve">
+    <value>Turns off tips, tricks and suggested content on the lock screen.</value>
+  </data>
+  <data name="WindowsExperience_Item_SettingsRecommendations_Title" xml:space="preserve">
+    <value>Turn off recommendations in Settings</value>
+  </data>
+  <data name="WindowsExperience_Item_SettingsRecommendations_Description" xml:space="preserve">
+    <value>Hides suggested cards and tips on the Settings home page.</value>
+  </data>
+  <data name="WindowsExperience_Item_GeneralTips_Title" xml:space="preserve">
+    <value>Turn off general tips and suggestions</value>
+  </data>
+  <data name="WindowsExperience_Item_GeneralTips_Description" xml:space="preserve">
+    <value>Turns off general Windows tips and suggestions.</value>
+  </data>
+  <data name="WindowsExperience_Item_FinishSetupSuggestions_Title" xml:space="preserve">
+    <value>Turn off “Finish setup” suggestions</value>
+  </data>
+  <data name="WindowsExperience_Item_FinishSetupSuggestions_Description" xml:space="preserve">
+    <value>Turns off suggestions to finish setting up your device.</value>
+  </data>
+  <data name="WindowsExperience_Item_WelcomeExperience_Title" xml:space="preserve">
+    <value>Turn off the welcome experience</value>
+  </data>
+  <data name="WindowsExperience_Item_WelcomeExperience_Description" xml:space="preserve">
+    <value>Turns off suggested welcome experience content after sign-in or updates.</value>
+  </data>
+  <data name="WindowsExperience_Item_PersonalizedAds_Title" xml:space="preserve">
+    <value>Turn off personalized ads</value>
+  </data>
+  <data name="WindowsExperience_Item_PersonalizedAds_Description" xml:space="preserve">
+    <value>Turns off using your activity data to provide personalized advertising.</value>
+  </data>
+  <data name="WindowsExperience_Item_TailoredExperiences_Title" xml:space="preserve">
+    <value>Turn off tailored experiences</value>
+  </data>
+  <data name="WindowsExperience_Item_TailoredExperiences_Description" xml:space="preserve">
+    <value>Turns off tips, ads and suggestions tailored using diagnostic data.</value>
+  </data>
 </root>

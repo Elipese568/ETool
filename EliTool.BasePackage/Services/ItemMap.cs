@@ -17,6 +17,8 @@ public class ItemMap<TKeyBase, TValueBase> : IItemMap<TKeyBase, TValueBase>
 
     public Type GetDependenceType(string key) => _items[key];
 
+    public bool ContainsDependence(string key) => _items.ContainsKey(key);
+
     public virtual void Configure<TKey, TValue>(Func<Type, string> keyselector)
         where TKey : class, TKeyBase
         where TValue : class, TValueBase

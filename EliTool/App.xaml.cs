@@ -1,4 +1,4 @@
-﻿using DocumentViews = EliTool.Views.Document;
+using DocumentViews = EliTool.Views.Document;
 
 using EliTool.Activation;
 using EliTool.BasePackage.Contracts.Services;
@@ -7,6 +7,7 @@ using EliTool.Contracts.Services;
 using EliTool.Controls;
 using EliTool.Core.Contracts.Services;
 using EliTool.Core.Services;
+using EliTool.Core.Tweaks;
 using EliTool.Helpers;
 using EliTool.Models;
 using EliTool.Services;
@@ -17,17 +18,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
 
-using Windows.UI.Core.Preview;
-using Windows.UI.WindowManagement;
-using EliTool.ExtensionSDK._Internal;
-using EliTool.ExtensionSDK.Common.Resource;
-using EliTool.ExtensionSDK.Common;
-using WinRT;
 
 namespace EliTool;
 
 // To learn more about WinUI 3, see https://docs.microsoft.com/windows/apps/winui/winui3/.
-public partial class App : Application, IContainer
+public partial class App : Application
 {
     // The .NET Generic Host provides dependency injection, configuration, logging, and other services.
     // https://docs.microsoft.com/dotnet/core/extensions/generic-host
@@ -65,7 +60,6 @@ public partial class App : Application, IContainer
         {
             // Default Activation Handler
             services.AddTransient<ActivationHandler<LaunchActivatedEventArgs>, DefaultActivationHandler>();
-            services.AddTransient<ActivationHandler<EventArgs>, CloseActivationHandler>();
 
             // Other Activation Handlers
 
@@ -77,19 +71,15 @@ public partial class App : Application, IContainer
             services.AddSingleton<IActivationService, ActivationService>();
             services.AddSingleton<IPageService, PageService>();
             services.AddSingleton<INavigationService, NavigationService>();
-            services.AddTransient<IExtensionService, ExtensionService>();
 
 
             // Core Services
             services.AddSingleton<Core.Contracts.Services.IFileService, Core.Services.FileService>();
+            services.AddSingleton<IWindowsTweakRegistry, WindowsTweakRegistryService>();
 
             // Views and ViewModels
-            services.AddTransient<ExternDetailViewModel>();
-            services.AddTransient<Views.ExternViews.ExternDetailPage>();
-            services.AddTransient<ExternPageDetailViewModel>();
-            services.AddTransient<Views.ExternViews.ExternPageDetailPage>();
-            services.AddTransient<ExternViewViewModel>();
-            services.AddTransient<ExternViewPage>();
+            services.AddTransient<WindowsExperienceViewModel>();
+            services.AddTransient<Views.ControlPage.SystemTools.WindowsExperiencePage>();
             services.AddTransient<LoadingViewModel>();
             services.AddTransient<LoadingPage>();
             services.AddTransient<SearchResultViewViewModel>();
@@ -121,20 +111,7 @@ public partial class App : Application, IContainer
         }).
         Build();
 
-        //ExtensionSDK.Navigate.Navigate._Navigate += NavigatePage;
-        //ExtensionSDK.Navigate.Navigate._NavigateForArgs += NavigateForArgs;
-
         UnhandledException += App_UnhandledException;
-    }
-
-    private void NavigateForArgs(ExtensionSDK.ExtensionBase sender, (Type, object?, bool) args)
-    {
-        GetService<INavigationService>().NavigateTo(args.Item1, args.Item2, args.Item3);
-    }
-
-    private void NavigatePage(ExtensionSDK.ExtensionBase sender, Type args)
-    {
-        GetService<INavigationService>().NavigateTo(args);
     }
 
     private void RegisteryPages()
@@ -151,36 +128,40 @@ public partial class App : Application, IContainer
         ser.AddDependence<PictureConverterViewModel, Views.ControlPage.DeveloperTools.PictureConverterPage>();
         ser.AddDependence<SearchResultViewViewModel, SearchResultViewPage>();
         ser.AddDependence<LoadingViewModel, LoadingPage>();
-        ser.AddDependence<ExternViewViewModel, ExternViewPage>();
-        ser.AddDependence<ExternDetailViewModel, Views.ExternViews.ExternDetailPage>();
-        ser.AddDependence<ExternPageDetailViewModel, Views.ExternViews.ExternPageDetailPage>();
+        ser.AddDependence<WindowsExperienceViewModel, Views.ControlPage.SystemTools.WindowsExperiencePage>();
+    }
+
+    private static void ValidateBuiltInRoutes()
+    {
+        var pageService = GetService<IPageService>();
+        foreach (var tool in GetService<MainViewModel>().GetCatalog().AllTools)
+        {
+            if (string.IsNullOrWhiteSpace(tool.PageViewModel) || !pageService.HasPage(tool.PageViewModel))
+            {
+                System.Diagnostics.Debug.WriteLine($"Built-in catalog route is not registered: {tool.Title} -> {tool.PageViewModel ?? "(null)"}");
+            }
+        }
     }
 
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
-        // TODO: Log and handle exceptions as appropriate.
-        // https://docs.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.application.unhandledexception.
+        try
+        {
+            File.AppendAllText(
+                Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "unhandled.log"),
+                $"[{DateTimeOffset.Now:O}] {e.Exception}\n");
+        }
+        catch
+        {
+            // Logging must never replace the original exception path.
+        }
     }
 
-    protected async override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         base.OnLaunched(args);
 
-        ExtensionService ser = new ExtensionService();
-        await ser.Load();
-
         RegisteryPages();
-
-        AppDomain.CurrentDomain.DomainUnload += Exit;
-
-        App.GetService<IActivationService>().ActivateAsync(args);
+        _ = App.GetService<IActivationService>().ActivateAsync(args);
     }
-
-    private async void Exit(object? sender, EventArgs e)
-    {
-        await App.GetService<ActivationHandler<EventArgs>>().HandleAsync(e);
-    }
-
-    public void Navigate(string path) => throw new NotImplementedException();
-    public ResourceBase QueryResource(UniverseUsingIdentity UUID) => throw new NotImplementedException();
 }

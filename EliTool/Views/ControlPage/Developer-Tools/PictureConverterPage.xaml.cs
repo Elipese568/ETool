@@ -1,4 +1,4 @@
-﻿using EliTool.ViewModels;
+using EliTool.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -24,8 +24,11 @@ public sealed partial class PictureConverterPage : Page
 
     private void Page_ProcessKeyboardAccelerators(Microsoft.UI.Xaml.UIElement sender, ProcessKeyboardAcceleratorEventArgs args)
     {
-        if(ViewModel.AcceleratorActions.ContainsKey((args.Modifiers, args.Key)))
-            ViewModel.AcceleratorActions[(args.Modifiers, args.Key)]();
+        if (ViewModel.AcceleratorActions.TryGetValue((args.Modifiers, args.Key), out var action))
+        {
+            args.Handled = true;
+            action();
+        }
     }
 
     private void Page_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
@@ -45,7 +48,7 @@ public sealed partial class PictureConverterPage : Page
 
     private void ColorPicker_ColorChanged(ColorPicker sender, ColorChangedEventArgs args)
     {
-        
+
     }
 
     private void ListView_ItemClick(object sender, ItemClickEventArgs e)

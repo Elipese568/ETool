@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.ControlPage.DeveloperTools.JsonCSharpConverterPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -65,7 +65,8 @@
             <TextBlock x:Uid="ms-resource:///JsonCSharpConverterPage/JCC_Description" Grid.Row="1"/>
 
             <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="5">
-                <toolkit:Segmented SelectedIndex="0"
+                <toolkit:Segmented x:Name="ViewModeSegmented"
+                                   SelectedIndex="0"
                                    SelectionChanged="Segmented_SelectionChanged">
                     <toolkit:SegmentedItem Content="JSON"
                                     ToolTipService.ToolTip="JSON view" />

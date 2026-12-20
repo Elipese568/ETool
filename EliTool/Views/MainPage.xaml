@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -38,7 +38,7 @@
                 </Grid.Background>
                 <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="50">
                         <StackPanel Orientation="Vertical">
-                            <TextBlock Style="{StaticResource BodyTextBlockStyle}">ETool V1.0</TextBlock>
+                            <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind ViewModel.VersionLabel}" />
                             <TextBlock Style="{StaticResource TitleLargeTextBlockStyle}">Elipese Tool <LineBreak/>Gallery</TextBlock>
                         </StackPanel>
                     </Grid>
