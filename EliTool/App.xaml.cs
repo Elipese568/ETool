@@ -7,6 +7,7 @@ using EliTool.Contracts.Services;
 using EliTool.Controls;
 using EliTool.Core.Contracts.Services;
 using EliTool.Core.Services;
+using EliTool.Core.Tweaks;
 using EliTool.Helpers;
 using EliTool.Models;
 using EliTool.Services;
@@ -74,7 +75,7 @@ public partial class App : Application
 
             // Core Services
             services.AddSingleton<Core.Contracts.Services.IFileService, Core.Services.FileService>();
-            services.AddSingleton<WindowsTweakRegistryService>();
+            services.AddSingleton<IWindowsTweakRegistry, WindowsTweakRegistryService>();
 
             // Views and ViewModels
             services.AddTransient<WindowsExperienceViewModel>();
@@ -128,6 +129,18 @@ public partial class App : Application
         ser.AddDependence<SearchResultViewViewModel, SearchResultViewPage>();
         ser.AddDependence<LoadingViewModel, LoadingPage>();
         ser.AddDependence<WindowsExperienceViewModel, Views.ControlPage.SystemTools.WindowsExperiencePage>();
+    }
+
+    private static void ValidateBuiltInRoutes()
+    {
+        var pageService = GetService<IPageService>();
+        foreach (var tool in GetService<MainViewModel>().GetCatalog().AllTools)
+        {
+            if (string.IsNullOrWhiteSpace(tool.PageViewModel) || !pageService.HasPage(tool.PageViewModel))
+            {
+                System.Diagnostics.Debug.WriteLine($"Built-in catalog route is not registered: {tool.Title} -> {tool.PageViewModel ?? "(null)"}");
+            }
+        }
     }
 
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)

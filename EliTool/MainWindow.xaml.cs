@@ -1,5 +1,6 @@
 using AppUIBasics.Controls;
 using EliTool.Activation;
+using EliTool.Core.Helpers;
 using EliTool.Helpers;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;

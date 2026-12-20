@@ -20,10 +20,10 @@ public sealed class WindowsExperienceGroupViewModel
 
 public partial class WindowsExperienceItemViewModel : ObservableObject
 {
-    private readonly WindowsTweakRegistryService _registry;
+    private readonly IWindowsTweakRegistry _registry;
     private readonly WindowsTweakDefinition _definition;
 
-    public WindowsExperienceItemViewModel(WindowsTweakRegistryService registry, WindowsTweakDefinition definition)
+    public WindowsExperienceItemViewModel(IWindowsTweakRegistry registry, WindowsTweakDefinition definition)
     {
         _registry = registry;
         _definition = definition;
@@ -76,7 +76,7 @@ public partial class WindowsExperienceItemViewModel : ObservableObject
 
 public partial class WindowsExperienceViewModel : ObservableRecipient
 {
-    public WindowsExperienceViewModel(WindowsTweakRegistryService registry)
+    public WindowsExperienceViewModel(IWindowsTweakRegistry registry)
     {
         foreach (var group in WindowsTweakCatalog.Groups)
         {

@@ -22,4 +22,5 @@ public class PageService : ItemMap<ObservableRecipient, Page>, IPageService
     }
 
     public Type GetPageType(string key) => GetDependenceType(key);
+    public bool HasPage(string key) => ContainsDependence(key);
 }

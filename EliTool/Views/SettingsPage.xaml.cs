@@ -1,4 +1,4 @@
-﻿using System.Timers;
+using System.Timers;
 using EliTool.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -34,7 +34,7 @@ public sealed partial class SettingsPage : Page
 
     private void SettingsCard_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
     {
-        Launcher.LaunchUriAsync(new("https://github.com/BETTEY-developers/ETool/issues/new/choose"));
+        Launcher.LaunchUriAsync(new("https://github.com/Elipese568/ETool/issues/new/choose"));
     }
 
     private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

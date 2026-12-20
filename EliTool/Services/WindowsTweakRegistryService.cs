@@ -4,18 +4,11 @@ using Microsoft.Win32;
 namespace EliTool.Services;
 
 /// <summary>Reads and writes the per-user (HKCU) registry values backing ETool's built-in Windows tweaks.</summary>
-public sealed class WindowsTweakRegistryService
+public sealed class WindowsTweakRegistryService : IWindowsTweakRegistry
 {
-    private enum ValueState { Missing, Disabled, Enabled, Other }
-
     public WindowsTweakState GetState(WindowsTweakDefinition definition)
     {
-        var states = definition.Values.Select(ReadValue).ToArray();
-        if (states.All(state => state == ValueState.Missing)) return WindowsTweakState.NotConfigured;
-        if (states.Any(state => state == ValueState.Other)) return WindowsTweakState.Custom;
-        if (states.All(state => state == ValueState.Disabled)) return WindowsTweakState.AllDisabled;
-        if (states.All(state => state == ValueState.Enabled)) return WindowsTweakState.AllEnabled;
-        return WindowsTweakState.Mixed;
+        return WindowsTweakStateResolver.Resolve(definition.Values.Select(ReadValue));
     }
 
     public void SetDisabled(WindowsTweakDefinition definition, bool disabled)
@@ -28,18 +21,18 @@ public sealed class WindowsTweakRegistryService
         }
     }
 
-    private static ValueState ReadValue(WindowsRegistryValue target)
+    private static WindowsRegistryValueState ReadValue(WindowsRegistryValue target)
     {
         using var key = Registry.CurrentUser.OpenSubKey(GetFullPath(target), writable: false);
-        if (key is null) return ValueState.Missing;
+        if (key is null) return WindowsRegistryValueState.Missing;
 
         var value = key.GetValue(target.ValueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
         return value switch
         {
-            null => ValueState.Missing,
-            int number when number == 0 => ValueState.Disabled,
-            int number when number == 1 => ValueState.Enabled,
-            _ => ValueState.Other
+            null => WindowsRegistryValueState.Missing,
+            int number when number == 0 => WindowsRegistryValueState.Disabled,
+            int number when number == 1 => WindowsRegistryValueState.Enabled,
+            _ => WindowsRegistryValueState.Other
         };
     }
 

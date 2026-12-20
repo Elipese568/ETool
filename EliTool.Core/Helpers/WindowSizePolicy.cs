@@ -1,4 +1,4 @@
-namespace EliTool.Helpers;
+namespace EliTool.Core.Helpers;
 
 /// <summary>
 /// Computes ETool's first-run window size. The shape is a fixed, comfortable 16:10

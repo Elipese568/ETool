@@ -1,60 +1,298 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.NumberConverterPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:controls="using:EliTool.Controls"
-    mc:Ignorable="d">
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:NumberConverterViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
 
     <Grid x:Name="ContentArea">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                <DropDownButton AutomationProperties.Name="Documentation">
-                    <DropDownButton.Content>
-                        <StackPanel Orientation="Horizontal">
-                            <FontIcon Glyph="&#xE8A5;" FontSize="14"/>
-                            <TextBlock Margin="10,0,0,0">Documentation</TextBlock>
-                        </StackPanel>
-                    </DropDownButton.Content>
-                    <DropDownButton.Flyout>
-                        <Flyout>
-                            <StackPanel>
-                                <HyperlinkButton Content="JSON documentation" NavigateUri="https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Objects/JSON"/>
-                                <HyperlinkButton Content="C# documentation" NavigateUri="https://learn.microsoft.com/zh-cn/dotnet/csharp/"/>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        Stretch="Uniform"
+                        Source="ms-appx:///Assets/Control/Image/NumberConverter.png"
+                        AutomationProperties.Name="进制转换器图标" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入时为温和提示，解析失败时为错误  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational" />
+
+                <!--  输入区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox
+                                x:Name="RadixComboBox"
+                                Width="176"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="输入进制"
+                                Header="输入进制"
+                                SelectedIndex="2"
+                                SelectionChanged="RadixComboBox_SelectionChanged">
+                                <ComboBoxItem Content="二进制 · 2" />
+                                <ComboBoxItem Content="八进制 · 8" />
+                                <ComboBoxItem Content="十进制 · 10" />
+                                <ComboBoxItem Content="十六进制 · 16" />
+                            </ComboBox>
+
+                            <TextBox
+                                x:Name="InputBox"
+                                Grid.Column="1"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="待转换的数值"
+                                FontFamily="Consolas"
+                                FontSize="16"
+                                Header="数值"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="{x:Bind ViewModel.InputPlaceholder, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="NoWrap" />
+
+                            <Button
+                                Grid.Column="2"
+                                Margin="0,0,0,1"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="清空输入"
+                                Click="ClearButton_Click"
+                                Content="清空"
+                                ToolTipService.ToolTip="清空输入内容" />
+                        </Grid>
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  四种进制结果，各带独立复制按钮  -->
+                <StackPanel Spacing="8">
+                    <TextBlock Text="转换结果" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <Border
+                        Padding="16,10,12,10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="112" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="二进制" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Text="BIN · 2"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                             </StackPanel>
-                        </Flyout>
-                    </DropDownButton.Flyout>
-                </DropDownButton>
-                <DropDownButton AutomationProperties.Name="Github Source" Margin="5,0,0,0">
-                    <DropDownButton.Content>
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="/Assets/Github.png" Height="14" Width="14"/>
-                            <TextBlock Margin="10,0,0,0">Source</TextBlock>
-                        </StackPanel>
-                    </DropDownButton.Content>
-                    <DropDownButton.Flyout>
-                        <Flyout>
-                            <StackPanel>
-                                <HyperlinkButton Content="XAML source code" NavigateUri="https://github.com/BETTEY-developers/ETool/blob/master/EliTool/Views/ControlPage/Developer-Tools/NumberConverterPage.xaml"/>
-                                <HyperlinkButton Content="C# source code" NavigateUri="https://github.com/BETTEY-developers/ETool/blob/master/EliTool/Views/ControlPage/Developer-Tools/NumberConverterPage.xaml.cs"/>
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                FontFamily="Consolas"
+                                FontSize="15"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.BinaryDisplayText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="复制二进制结果"
+                                Click="CopyResultButton_Click"
+                                Content="复制"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                Tag="2"
+                                ToolTipService.ToolTip="复制二进制结果" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        Padding="16,10,12,10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="112" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="八进制" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Text="OCT · 8"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                             </StackPanel>
-                        </Flyout>
-                    </DropDownButton.Flyout>
-                </DropDownButton>
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                FontFamily="Consolas"
+                                FontSize="15"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.OctalDisplayText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="复制八进制结果"
+                                Click="CopyResultButton_Click"
+                                Content="复制"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                Tag="8"
+                                ToolTipService.ToolTip="复制八进制结果" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        Padding="16,10,12,10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="112" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="十进制" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Text="DEC · 10"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                FontFamily="Consolas"
+                                FontSize="15"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.DecimalDisplayText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="复制十进制结果"
+                                Click="CopyResultButton_Click"
+                                Content="复制"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                Tag="10"
+                                ToolTipService.ToolTip="复制十进制结果" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        Padding="16,10,12,10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="112" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="十六进制" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Text="HEX · 16"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                FontFamily="Consolas"
+                                FontSize="15"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.HexadecimalDisplayText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="复制十六进制结果"
+                                Click="CopyResultButton_Click"
+                                Content="复制"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                Tag="16"
+                                ToolTipService.ToolTip="复制十六进制结果" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!--  规则说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="4">
+                        <TextBlock
+                            Text="输入规则"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Text="支持正负号，忽略空格与下划线，字母大小写不敏感；内部使用 BigInteger，位数不受 64 位限制，结果全部在本地计算，不联网。"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
-            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <Button ToolTipService.ToolTip="Copy Link" Margin="5">
-                    <FontIcon Glyph="&#xE71B;" FontSize="14"/>
-                </Button>
-                <Button ToolTipService.ToolTip="Feed Back" Margin="0,0,0,0">
-                    <FontIcon Glyph="&#xE8BD;" FontSize="14"/>
-                </Button>
-            </StackPanel>
-        </Grid>
+        </ScrollViewer>
     </Grid>
 </Page>
