@@ -1,81 +1,31 @@
-﻿using System.Collections.ObjectModel;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
 using EliTool.Contracts.Services;
 using EliTool.Helpers;
 using EliTool.Models;
 using EliTool.ViewModels;
-
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 
 namespace EliTool.Views;
 
-public class SearchItem : ToolInfo
+public sealed class SearchGroup
 {
-    public string Title
-    {
-        get; set;
-    }
-    public string Subtitle
-    {
-        get; set;
-    }
-    public ExtensionSDK.Media.Image Image
-    {
-        get; set;
-    }
-    public Type ClickType
-    {
-        get; set;
-    }
-    public Type PageType
-    {
-        get; set;
-    }
+    public ObservableCollection<ToolInfo> Items { get; set; } = new();
+    public string Title { get; set; } = string.Empty;
+    public string Id { get; set; } = string.Empty;
 
-    public static SearchItem FromInfoData(ToolInfo controlInfoDataItem) => new()
-    {
-        Title = controlInfoDataItem.Title,
-        Image = controlInfoDataItem.HeaderImage,
-        ClickType = controlInfoDataItem.PageViewModel,
-        PageType = controlInfoDataItem.Page,
-        Subtitle = controlInfoDataItem.Subtitle
-    };
-}
-
-public class SearchGroup
-{
-    public ObservableCollection<SearchItem> Items { get; set; } = new ObservableCollection<SearchItem>();
-
-    public string Title { get; set; }
-
-    public string Id { get; set; }
-
-    public void Add(SearchItem item) => Items.Add(item);
-    public void AddRange(SearchItem[] items) => items.ToList().ForEach(x => Items.Add(x));
-
-    public ObservableCollection<SearchItem> Geter() => Items;
+    public ObservableCollection<ToolInfo> GetItems() => Items;
 }
 
 public sealed partial class SearchResultViewPage : Page
 {
-    public SearchResultViewViewModel ViewModel
-    {
-        get;
-    }
+    public SearchResultViewViewModel ViewModel { get; }
 
-    public static SearchResultViewPage Instance
-    {
-        private set;
-        get;
-    }
+    public static SearchResultViewPage Instance { get; private set; } = null!;
 
     public SearchResultViewPage()
     {
         ViewModel = App.GetService<SearchResultViewViewModel>();
-        
         InitializeComponent();
         Instance = this;
     }
@@ -87,37 +37,39 @@ public sealed partial class SearchResultViewPage : Page
         base.OnNavigatedTo(e);
     }
 
-    public ObservableCollection<SearchItem> GetControlInfo(string id)
+    public ObservableCollection<ToolInfo> GetControlInfo(string id)
     {
-        ObservableCollection < SearchItem > result = new();
+        var result = new ObservableCollection<ToolInfo>();
         if (id == "all")
         {
-            ViewModel.Groups.ToList().ForEach(x => 
-                x.Geter().ToList().ForEach(ix => result.Add(ix)));
+            foreach (var group in ViewModel.Groups)
+            foreach (var item in group.GetItems())
+                result.Add(item);
         }
         else
         {
-            foreach(var group in ViewModel.Groups)
-            {
-                if (group.Id == id)
-                    group.Geter().ToList().ForEach(result.Add);
-            }
+            foreach (var group in ViewModel.Groups.Where(group => group.Id == id))
+            foreach (var item in group.GetItems())
+                result.Add(item);
         }
+
         return result;
     }
 
     private void GridView_ItemClick(object sender, ItemClickEventArgs e)
     {
-        App.GetService<INavigationService>().NavigateTo((e.ClickedItem as SearchItem).ClickType);
+        if (e.ClickedItem is ToolInfo item && !string.IsNullOrWhiteSpace(item.PageViewModel))
+        {
+            App.GetService<INavigationService>().NavigateTo(item.PageViewModel);
+        }
     }
 
     private void GridViewControl_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        try
+        if (NavigationControl.SelectedItem is SearchGroup group)
         {
-            (GridViewControl as GridView).ItemsSource = GetControlInfo((NavigationControl.SelectedItem as SearchGroup).Id);
+            GridViewControl.ItemsSource = GetControlInfo(group.Id);
         }
-        catch { }
     }
 
     public void ReAddAllItem()

@@ -1,4 +1,4 @@
-﻿
+
 
 using System.Collections.ObjectModel;
 using System.Text.Json;
@@ -351,7 +351,6 @@ public partial class PictureConverterViewModel : ObservableRecipient
         Options.OptionCollectionName = editer.Result;
     }
 
-#if DEBUG
     [RelayCommand]
     public void AddItem()
     {
@@ -363,5 +362,4 @@ public partial class PictureConverterViewModel : ObservableRecipient
             NonTransparentColor = Microsoft.UI.Colors.Salmon
         });
     }
-#endif
 }
