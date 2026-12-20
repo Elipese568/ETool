@@ -15,6 +15,13 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# Builds are deliberately throttled so they do not take CPU from daily work:
+# below-normal priority, one MSBuild node, no shared compiler server, no reused build nodes.
+try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
+$env:DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER = '1'
+$env:DOTNET_PROCESSOR_COUNT = '2'
+$env:MSBUILDDISABLENODEREUSE = '1'
+
 $numericVersionPattern = '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))?$'
 if ($Version -notmatch $numericVersionPattern) {
     Write-Host "Version must be numeric x.y.z or x.y.z.r (for example 0.1.0 or 0.1.0.1). Got: '$Version'" -ForegroundColor Red
@@ -38,10 +45,10 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
 
 if ($Clean) {
-    & dotnet clean $solution -c $Configuration -p:Platform=x64 -m:2 -v:minimal
+    & dotnet clean $solution -c $Configuration -p:Platform=x64 -m:1 -nodeReuse:false -nologo -v:minimal
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-Write-Host "Building ETool $Version (MSIX $appxVersion), $Configuration x64..."
-& dotnet build $solution -c $Configuration -p:Platform=x64 -p:Version=$Version -p:AppxPackageVersion=$appxVersion -m:2 -p:BuildInParallel=false -p:UseSharedCompilation=false -v:minimal
+Write-Host "Building ETool $Version (MSIX $appxVersion), $Configuration x64 (BelowNormal, one MSBuild node)..."
+& dotnet build $solution -c $Configuration -p:Platform=x64 -p:Version=$Version -p:AppxPackageVersion=$appxVersion -m:1 -nodeReuse:false -p:BuildInParallel=false -p:UseSharedCompilation=false -nologo -v:minimal
 exit $LASTEXITCODE

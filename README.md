@@ -30,6 +30,8 @@ Elipese Tool Gallery — 一个基于 WinUI 3 的 Windows 桌面小工具箱。�
 dotnet test .\EliTool.Tests\EliTool.Tests.csproj -c Debug
 ```
 
+`build.ps1` 默认限制构建资源：进程降到 BelowNormal，单 MSBuild 节点（`-m:1`），关闭共享编译与节点复用，并设置 `DOTNET_PROCESSOR_COUNT=2`。建议始终通过该脚本构建，避免编译抢满 CPU。
+
 本地开发运行使用 loose 包注册（路径以 Debug x64 为例）：
 
 ```powershell
