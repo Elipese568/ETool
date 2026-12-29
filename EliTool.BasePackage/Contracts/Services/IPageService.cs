@@ -11,6 +11,7 @@ namespace EliTool.BasePackage.Contracts.Services;
 public interface IPageService : IItemMap<ObservableRecipient, Page>
 {
     public Type GetPageType(string key);
+    public bool HasPage(string key);
     public void AddDependence<TKey, TValue>()
         where TKey : ObservableRecipient
         where TValue : Page;

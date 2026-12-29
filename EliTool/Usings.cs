@@ -1,2 +1,2 @@
-﻿global using WinUIEx;
-global using EliTool.ExtensionSDK.Model;
+global using WinUIEx;
+global using EliTool.Models;

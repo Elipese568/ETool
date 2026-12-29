@@ -46,7 +46,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
     private string _JsonString = "";
     private string _CSharpString = "";
 
-    private string _inputstring;
+    private string _inputstring = "";
     public string InputString
     {
         get
@@ -136,7 +136,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
         }
     }
 
-    private string _classexname;
+    private string _classexname = "";
     public string ClassExname
     {
         get
@@ -181,7 +181,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
         }
     }
 
-    private string _autofrontname;
+    private string _autofrontname = "";
     public string AutoFrontName
     {
         get
@@ -212,7 +212,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
         }
     }
 
-    private string _autoreplace;
+    private string _autoreplace = "";
     public string AutoReplace
     {
         get
@@ -227,7 +227,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
         }
     }
 
-    private string _namespace;
+    private string _namespace = "";
     public string Namespace
     {
         get
@@ -262,7 +262,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
     public bool IsJson => _isjson;
     public string FilterNamespaceBelowChars(string orgstring)
     {
-        var temp = orgstring;
+        var temp = orgstring ?? string.Empty;
         var namespaceBelow = CSBelowNameChars.ToList();
         namespaceBelow.Remove('.');
         return FilterBelowChars(temp, namespaceBelow);
@@ -271,7 +271,7 @@ public partial class JsonCSharpConverterViewModel : ObservableRecipient, INotify
 
     public string FilterBelowChars(string orgstring, List<char> below)
     {
-        var temp = orgstring;
+        var temp = orgstring ?? string.Empty;
         below.ForEach(x => temp = temp.Replace(x.ToString(), ""));
         return temp;
     }

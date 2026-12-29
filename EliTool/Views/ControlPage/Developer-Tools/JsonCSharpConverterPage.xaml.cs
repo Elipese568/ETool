@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.WinUI.Controls;
+using CommunityToolkit.WinUI.Controls;
 using EliTool.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -23,27 +23,35 @@ public sealed partial class JsonCSharpConverterPage : Page
 
     private void Segmented_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (CodeTextBox == null)
+        // Segmented.OnApplyTemplate() updates SelectedIndex before the page is loaded;
+        // at that point SelectionChanged's AddedItems vector is not safe to read.
+        if (!IsLoaded || sender is not Segmented segmented)
             return;
-        if (((e.AddedItems[0] as SegmentedItem).Content as string) == "C#")
-        {
-            CodeTextBox.IsReadOnly = true;
-            ViewModel.ToCS();
-        }
-        else
-        {
-            CodeTextBox.IsReadOnly = false;
-            ViewModel.ToJson();
-        }
 
+        ApplyViewMode(segmented.SelectedIndex == 1);
+    }
+
+    private void Page_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (ViewModeSegmented.SelectedIndex < 0)
+            ViewModeSegmented.SelectedIndex = 0;
+
+        ApplyViewMode(ViewModeSegmented.SelectedIndex == 1);
+    }
+
+    private void ApplyViewMode(bool showCSharp)
+    {
+        if (CodeTextBox is null)
+            return;
+
+        CodeTextBox.IsReadOnly = showCSharp;
+        if (showCSharp)
+            ViewModel.ToCS();
+        else
+            ViewModel.ToJson();
     }
 
     private void CopyCS_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
     {
     }
-
-    private void Page_Loaded(object sender, RoutedEventArgs e)
-    {
-    }
 }
-

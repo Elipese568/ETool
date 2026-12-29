@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -68,7 +68,7 @@
             <TextBlock x:Uid="Settings_About" Style="{ThemeResource SubtitleTextBlockStyle}" />
 
             <toolkit:SettingsExpander Header="ETool Gallery"
-                                      Description="Copyright 2023 Elipese. All rights reversed">
+                                      Description="Copyright 2023–2026 Elipese. All rights reserved">
                 <toolkit:SettingsExpander.HeaderIcon>
                     <ImageIcon Source="ms-appx:///Assets/ETool.png"/>
                 </toolkit:SettingsExpander.HeaderIcon>
@@ -82,7 +82,7 @@
                         <TextBlock Style="{ThemeResource BodyTextBlockStyle}" 
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextSelectionEnabled="True">
-                            git clone https://github.com/BETTEY-developers/ETool
+                            git clone https://github.com/Elipese568/ETool
                         </TextBlock>
                     </toolkit:SettingsCard>
                     <toolkit:SettingsCard Header="File a bug or proposed your idea"
@@ -103,7 +103,7 @@
                         <toolkit:SettingsCard.Header>
                             <StackPanel Spacing="3">
                                 <TextBlock>Dependencies and references</TextBlock>
-                                <HyperlinkButton NavigateUri="https://aka.ms/windowsappsdk">Windows App SDK 1.3, Windows App Runtime</HyperlinkButton>
+                                <HyperlinkButton NavigateUri="https://aka.ms/windowsappsdk">Windows App SDK 2.7.2, Windows App Runtime</HyperlinkButton>
                                 <HyperlinkButton NavigateUri="https://aka.ms/winui">Windows UI Library</HyperlinkButton>
                                 <HyperlinkButton NavigateUri="https://aka.ms/toolkit/windows">Windows Community Toolkit</HyperlinkButton>
                                 <HyperlinkButton NavigateUri="https://www.newtonsoft.com/json">Newtonsoft JSON Library</HyperlinkButton>

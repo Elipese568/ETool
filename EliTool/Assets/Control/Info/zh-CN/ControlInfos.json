@@ -1,30 +1,43 @@
-﻿{
-	"Version": 1,
-	"ControlInfoGroups": [
-		{
-			"Title": "开发人员工具",
-			"ImagePath": "ms-appx:///Assets/Control/Image/Developer-Tools.png",
-			"Id": "DeveloperTools",
-			"ControlInfos": [
-				{
-					"Title": "JSON到C#实体类转换器",
-					"Subtitle": "自定义选项从JSON转换成C#实体类",
-					"ImagePath": "ms-appx:///Assets/Control/Image/JSON-TO-CS.png",
-					"ClickPath": "EliTool.ViewModels.JsonCSharpConverterViewModel"
-				},
-				{
-					"Title": "进制转换器",
-					"Subtitle": "从一个进制的数字转换到另一个进制的数字",
-					"ImagePath": "ms-appx:///Assets/Control/Image/NumberConverter.png",
-					"ClickPath": "EliTool.ViewModels.NumberConverterViewModel"
-				},
-				{
-					"Title": "图片格式转换器",
-					"Subtitle": "从一个格式的图片转换到另一个格式的图片",
-					"ImagePath": "ms-appx:///Assets/Control/Image/PictureConverter.png",
-					"ClickPath": "EliTool.ViewModels.PictureConverterViewModel"
-				}
-			]
-		}
-	]
+{
+  "Version": 1,
+  "ToolInfoGroups": [
+    {
+      "Id": "DeveloperTools",
+      "Title": "开发人员工具",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/Developer-Tools.png",
+      "ToolInfos": [
+        {
+          "Title": "JSON到C#实体类转换器",
+          "Subtitle": "自定义选项从JSON转换成C#实体类",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/JSON-TO-CS.png",
+          "PageViewModel": "EliTool.ViewModels.JsonCSharpConverterViewModel"
+        },
+        {
+          "Title": "进制转换器",
+          "Subtitle": "从一个进制的数字转换到另一个进制的数字",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/NumberConverter.png",
+          "PageViewModel": "EliTool.ViewModels.NumberConverterViewModel"
+        },
+        {
+          "Title": "图片格式转换器",
+          "Subtitle": "从一个格式的图片转换到另一个格式的图片",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/PictureConverter.png",
+          "PageViewModel": "EliTool.ViewModels.PictureConverterViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "WindowsExperience",
+      "Title": "Windows 体验",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",
+      "ToolInfos": [
+        {
+          "Title": "Windows 体验整理",
+          "Subtitle": "按类别管理 Windows 的推荐内容、提示与个性化体验",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",
+          "PageViewModel": "EliTool.ViewModels.WindowsExperienceViewModel"
+        }
+      ]
+    }
+  ]
 }

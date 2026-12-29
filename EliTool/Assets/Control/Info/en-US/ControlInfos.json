@@ -1,24 +1,43 @@
-﻿{
-	"Version": 1,
-	"ControlInfoGroups": [
-		{
-			"Title": "Developer Tools",
-			"ImagePath": "ms-appx:///Assets/Control/Image/Developer-Tools.png",
-			"Id": "DeveloperTools",
-			"ControlInfos": [
-				{
-					"Title": "Json To CSharp Converter",
-					"Subtitle": "From a Json to CSharp code",
-					"ImagePath": "ms-appx:///Assets/Control/Image/JSON-TO-CS.png",
-					"ClickPath": "EliTool.ViewModels.JsonCSharpConverterViewModel"
-				},
-				{
-					"Title": "Picture Format Converter",
-					"Subtitle": "Form a Format Picture to some different Format Picture",
-					"ImagePath": "ms-appx:///Assets/Control/Image/PictureConverter.png",
-					"ClickPath": "EliTool.ViewModels.PictureConverterViewModel"
-				}
-			]
-		}
-	]
+{
+  "Version": 1,
+  "ToolInfoGroups": [
+    {
+      "Id": "DeveloperTools",
+      "Title": "Developer tools",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/Developer-Tools.png",
+      "ToolInfos": [
+        {
+          "Title": "JSON to C# class converter",
+          "Subtitle": "Convert JSON into C# model classes with configurable naming and comments",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/JSON-TO-CS.png",
+          "PageViewModel": "EliTool.ViewModels.JsonCSharpConverterViewModel"
+        },
+        {
+          "Title": "Number base converter",
+          "Subtitle": "Convert a number from one numeral system to another",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/NumberConverter.png",
+          "PageViewModel": "EliTool.ViewModels.NumberConverterViewModel"
+        },
+        {
+          "Title": "Image format converter",
+          "Subtitle": "Convert images between different formats",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/PictureConverter.png",
+          "PageViewModel": "EliTool.ViewModels.PictureConverterViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "WindowsExperience",
+      "Title": "Windows experience",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",
+      "ToolInfos": [
+        {
+          "Title": "Windows experience cleanup",
+          "Subtitle": "Manage Windows recommendations, tips and personalized experiences by category",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",
+          "PageViewModel": "EliTool.ViewModels.WindowsExperienceViewModel"
+        }
+      ]
+    }
+  ]
 }

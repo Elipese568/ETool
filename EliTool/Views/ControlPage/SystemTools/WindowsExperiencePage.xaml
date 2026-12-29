@@ -1,0 +1,101 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.SystemTools.WindowsExperiencePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    mc:Ignorable="d">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32,20,32,40" Spacing="20" MaxWidth="1100" HorizontalAlignment="Stretch">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Image Width="56" Height="56" VerticalAlignment="Top" Stretch="Uniform"
+                           Source="ms-appx:///Assets/Control/Image/WindowsExperience.png"/>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}"/>
+                        <TextBlock Text="{x:Bind ViewModel.PageSubtitle}" Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" VerticalAlignment="Top" Content="{x:Bind ViewModel.RefreshText}" Click="RefreshButton_Click"/>
+                </Grid>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="16,12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.LocalOnlyNote}" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}"/>
+                        <TextBlock Text="{x:Bind ViewModel.RestoreNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock Text="{x:Bind ViewModel.RestartNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <InfoBar x:Name="FeedbackBar" IsOpen="False" IsClosable="True"/>
+
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:WindowsExperienceGroupViewModel">
+                            <StackPanel Spacing="10" Margin="0,0,0,16">
+                                <TextBlock Text="{x:Bind Title}" FontSize="18" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                                <ItemsRepeater ItemsSource="{x:Bind Items}">
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout MinItemWidth="340" MinRowSpacing="12" MinColumnSpacing="12" ItemsStretch="Fill"/>
+                                    </ItemsRepeater.Layout>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="viewmodels:WindowsExperienceItemViewModel">
+                                            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                                    CornerRadius="8" Padding="16,14">
+                                                <Grid RowSpacing="10">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid ColumnSpacing="10">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                                   TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                        <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                                                CornerRadius="12" Padding="10,4" VerticalAlignment="Center">
+                                                            <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" FontSize="12"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock Grid.Row="1" Text="{x:Bind Description}" Style="{StaticResource BodyTextBlockStyle}"
+                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                                                    <Grid Grid.Row="2" ColumnSpacing="10">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind ValueSummary}" FontSize="12" VerticalAlignment="Center"
+                                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                                            <Button Content="{x:Bind DisableText}" Click="DisableButton_Click"
+                                                                    IsEnabled="{x:Bind CanDisable, Mode=OneWay}"/>
+                                                            <Button Content="{x:Bind EnableText}" Click="EnableButton_Click"
+                                                                    IsEnabled="{x:Bind CanEnable, Mode=OneWay}"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

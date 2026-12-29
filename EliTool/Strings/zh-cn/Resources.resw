@@ -243,4 +243,139 @@
   <data name="Shell_SearchBox_PlaceholderText" xml:space="preserve">
     <value>输入工具名称</value>
   </data>
+  <data name="WindowsExperience_PageTitle" xml:space="preserve">
+    <value>Windows 体验整理</value>
+  </data>
+  <data name="WindowsExperience_PageSubtitle" xml:space="preserve">
+    <value>按类别管理 Windows 中的推荐内容、提示与个性化体验。</value>
+  </data>
+  <data name="WindowsExperience_LocalOnlyNote" xml:space="preserve">
+    <value>更改仅写入当前用户（HKEY_CURRENT_USER），不需要管理员权限。</value>
+  </data>
+  <data name="WindowsExperience_RestartNote" xml:space="preserve">
+    <value>部分设置需要重新登录 Windows 或重启文件资源管理器后才会生效。</value>
+  </data>
+  <data name="WindowsExperience_RestoreNote" xml:space="preserve">
+    <value>“恢复”会把对应值写回 1，而不是删除原值。</value>
+  </data>
+  <data name="WindowsExperience_Refresh" xml:space="preserve">
+    <value>刷新状态</value>
+  </data>
+  <data name="WindowsExperience_Action_Disable" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="WindowsExperience_Action_Enable" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="WindowsExperience_Status_AllDisabled" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="WindowsExperience_Status_AllEnabled" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="WindowsExperience_Status_Mixed" xml:space="preserve">
+    <value>部分生效</value>
+  </data>
+  <data name="WindowsExperience_Status_NotConfigured" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="WindowsExperience_Status_Custom" xml:space="preserve">
+    <value>自定义值</value>
+  </data>
+  <data name="WindowsExperience_Status_Error" xml:space="preserve">
+    <value>读取失败</value>
+  </data>
+  <data name="WindowsExperience_ValuesCount" xml:space="preserve">
+    <value>{0} 个注册表值</value>
+  </data>
+  <data name="WindowsExperience_OperationFailed" xml:space="preserve">
+    <value>操作失败</value>
+  </data>
+  <data name="WindowsExperience_OperationSucceeded" xml:space="preserve">
+    <value>设置已更新</value>
+  </data>
+  <data name="WindowsExperience_OperationSucceededMessage" xml:space="preserve">
+    <value>更改已写入。部分设置需要重新登录或重启文件资源管理器后生效。</value>
+  </data>
+  <data name="WindowsExperience_ConfirmDisableTitle" xml:space="preserve">
+    <value>确认关闭？</value>
+  </data>
+  <data name="WindowsExperience_ConfirmDisableBody" xml:space="preserve">
+    <value>将关闭“{0}”，并写入 {1} 个当前用户注册表值。之后可以在本页恢复。是否继续？</value>
+  </data>
+  <data name="WindowsExperience_ConfirmEnableTitle" xml:space="preserve">
+    <value>确认恢复？</value>
+  </data>
+  <data name="WindowsExperience_ConfirmEnableBody" xml:space="preserve">
+    <value>将把“{0}”对应的 {1} 个注册表值写回 1。是否继续？</value>
+  </data>
+  <data name="WindowsExperience_ConfirmContinue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="WindowsExperience_ConfirmCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="WindowsExperience_Group_shell_Title" xml:space="preserve">
+    <value>资源管理器与开始菜单</value>
+  </data>
+  <data name="WindowsExperience_Group_system_Title" xml:space="preserve">
+    <value>锁屏、设置与系统提示</value>
+  </data>
+  <data name="WindowsExperience_Group_privacy_Title" xml:space="preserve">
+    <value>广告与个性化体验</value>
+  </data>
+  <data name="WindowsExperience_Item_ExplorerSyncNotifications_Title" xml:space="preserve">
+    <value>关闭资源管理器的同步服务提示</value>
+  </data>
+  <data name="WindowsExperience_Item_ExplorerSyncNotifications_Description" xml:space="preserve">
+    <value>关闭文件资源管理器中同步服务提供方显示的推广提示。</value>
+  </data>
+  <data name="WindowsExperience_Item_StartRecommendations_Title" xml:space="preserve">
+    <value>精简开始菜单推荐内容</value>
+  </data>
+  <data name="WindowsExperience_Item_StartRecommendations_Description" xml:space="preserve">
+    <value>关闭开始菜单中以推荐内容展示的应用和建议。</value>
+  </data>
+  <data name="WindowsExperience_Item_LockScreenSuggestions_Title" xml:space="preserve">
+    <value>关闭锁屏界面提示与推荐</value>
+  </data>
+  <data name="WindowsExperience_Item_LockScreenSuggestions_Description" xml:space="preserve">
+    <value>关闭锁屏界面上的提示、技巧与推荐内容。</value>
+  </data>
+  <data name="WindowsExperience_Item_SettingsRecommendations_Title" xml:space="preserve">
+    <value>关闭“设置”中的推荐内容</value>
+  </data>
+  <data name="WindowsExperience_Item_SettingsRecommendations_Description" xml:space="preserve">
+    <value>关闭“设置”主页中出现的推荐卡片和提示。</value>
+  </data>
+  <data name="WindowsExperience_Item_GeneralTips_Title" xml:space="preserve">
+    <value>关闭通用提示与建议</value>
+  </data>
+  <data name="WindowsExperience_Item_GeneralTips_Description" xml:space="preserve">
+    <value>关闭 Windows 中的一般性提示和建议。</value>
+  </data>
+  <data name="WindowsExperience_Item_FinishSetupSuggestions_Title" xml:space="preserve">
+    <value>关闭“完成设置”提示</value>
+  </data>
+  <data name="WindowsExperience_Item_FinishSetupSuggestions_Description" xml:space="preserve">
+    <value>关闭建议你完成设备设置的提示。</value>
+  </data>
+  <data name="WindowsExperience_Item_WelcomeExperience_Title" xml:space="preserve">
+    <value>关闭“欢迎体验”内容</value>
+  </data>
+  <data name="WindowsExperience_Item_WelcomeExperience_Description" xml:space="preserve">
+    <value>关闭首次登录或更新后出现的欢迎体验推荐内容。</value>
+  </data>
+  <data name="WindowsExperience_Item_PersonalizedAds_Title" xml:space="preserve">
+    <value>关闭个性化广告</value>
+  </data>
+  <data name="WindowsExperience_Item_PersonalizedAds_Description" xml:space="preserve">
+    <value>关闭使用你的活动数据来提供个性化广告的选项。</value>
+  </data>
+  <data name="WindowsExperience_Item_TailoredExperiences_Title" xml:space="preserve">
+    <value>关闭诊断数据定制体验</value>
+  </data>
+  <data name="WindowsExperience_Item_TailoredExperiences_Description" xml:space="preserve">
+    <value>关闭根据诊断数据为你定制的提示、广告和建议。</value>
+  </data>
 </root>

@@ -1,53 +1,40 @@
-﻿using System.Collections.ObjectModel;
-using System.Reflection;
-using System.Reflection.Metadata;
-using EliTool.BasePackage.Contracts.Services;
+using System.Collections.ObjectModel;
 using EliTool.Contracts.Services;
-using EliTool.Helpers;
 using EliTool.Models;
-using EliTool.Services;
 using EliTool.ViewModels;
-using EliTool.Views.ControlPage.DeveloperTools;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
 namespace EliTool.Views;
 
 public sealed partial class MainPage : Page
 {
-    public MainViewModel ViewModel
-    {
-        get;
-    }
+    public MainViewModel ViewModel { get; }
 
-    public ObservableCollection<ToolInfo> ControlInfos { get; set; } = new ObservableCollection<ToolInfo>();
+    public ObservableCollection<ToolInfo> ControlInfos { get; } = new();
 
     public MainPage()
     {
         ViewModel = App.GetService<MainViewModel>();
-        
         InitializeComponent();
     }
 
-    protected async override void OnNavigatedTo(NavigationEventArgs e)
+    protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         ShellPage.Instance.NavigationViewControl.Header = null;
-        foreach (var v in ViewModel.GetExtensionElements().ToolInfoGroups) foreach (var s in v.ToolInfos) ControlInfos.Add(s);
-        
+        ControlInfos.Clear();
+        foreach (var group in ViewModel.GetCatalog().ToolInfoGroups)
+        foreach (var tool in group.ToolInfos)
+            ControlInfos.Add(tool);
+
         base.OnNavigatedTo(e);
     }
 
     private void GridView_ItemClick(object sender, ItemClickEventArgs e)
     {
-        try
+        if (e.ClickedItem is ToolInfo tool && !string.IsNullOrWhiteSpace(tool.PageViewModel))
         {
-            
-        }
-        catch { }
-
-        lock ((e.ClickedItem as ToolInfo).PageViewModel)
-        {
+            App.GetService<INavigationService>().NavigateTo(tool.PageViewModel);
         }
     }
 }
