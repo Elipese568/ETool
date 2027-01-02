@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.SearchResultViewPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -15,13 +15,39 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Page.Resources>
-    <Grid x:Name="ContentArea" Margin="-56,-24,-56,0">
-        <NavigationView MenuItemsSource="{x:Bind ViewModel.Groups,Mode=OneWay}" 
-                        x:Name="NavigationControl" 
-                        IsSettingsVisible="False" 
-                        IsBackButtonVisible="Collapsed" 
-                        HorizontalAlignment="Stretch" 
-                        VerticalAlignment="Stretch" 
+    <Grid x:Name="ContentArea">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  标题区  -->
+        <Grid Grid.Row="0" Margin="40,20,40,0" Style="{StaticResource AuroraPageHeaderStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource AuroraIconTileStyle}">
+                <FontIcon HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          FontSize="22"
+                          Foreground="{ThemeResource AuroraAccentBrush}"
+                          Glyph="&#xE721;" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <TextBlock Style="{StaticResource AuroraPageTitleStyle}" Text="搜索结果" />
+                <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}" Text="按分组列出匹配的工具" />
+            </StackPanel>
+        </Grid>
+
+        <NavigationView Grid.Row="1"
+                        Margin="40,12,40,36"
+                        MenuItemsSource="{x:Bind ViewModel.Groups,Mode=OneWay}"
+                        x:Name="NavigationControl"
+                        IsSettingsVisible="False"
+                        IsBackButtonVisible="Collapsed"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
                         SelectionChanged="GridViewControl_SelectionChanged"
                         PaneDisplayMode="Top">
             <NavigationView.MenuItemTemplate>
@@ -31,10 +57,11 @@
                     </NavigationViewItem>
                 </DataTemplate>
             </NavigationView.MenuItemTemplate>
-            <GridView Margin="35" 
+            <GridView Margin="0,12,0,0"
                       x:Name="GridViewControl"
-                      ItemTemplate="{StaticResource ControlItemInfoTemplate}" 
-                      IsItemClickEnabled="True" 
+                      ItemTemplate="{StaticResource ControlItemInfoTemplate}"
+                      ItemContainerStyle="{StaticResource AuroraToolCardContainerStyle}"
+                      IsItemClickEnabled="True"
                       ItemClick="GridView_ItemClick"/>
         </NavigationView>
     </Grid>

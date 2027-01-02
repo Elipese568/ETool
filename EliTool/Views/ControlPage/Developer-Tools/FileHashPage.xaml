@@ -12,31 +12,22 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="路径与文件哈希图标"
-                        Source="ms-appx:///Assets/Control/Image/FileHash.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="路径与文件哈希图标" Source="ms-appx:///Assets/Control/Image/FileHash.png" />
+                    </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -45,12 +36,7 @@
                 <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" Severity="Informational" />
 
                 <!--  模式切换  -->
-                <Border
-                    Padding="12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <toolkit:Segmented
                         x:Name="ModeSegmented"
                         HorizontalAlignment="Left"
@@ -63,12 +49,7 @@
 
                 <!--  模式一：文本路径 / 文件名提取  -->
                 <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.PathModeVisibility, Mode=OneWay}">
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="12">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -81,7 +62,7 @@
                                     VerticalAlignment="Center"
                                     Text="{x:Bind ViewModel.PathInputLengthText, Mode=OneWay}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </Grid>
 
                             <TextBox
@@ -104,7 +85,7 @@
                                     AutomationProperties.Name="提取路径"
                                     Click="ExtractFullPathsButton_Click"
                                     Content="提取路径"
-                                    Style="{ThemeResource AccentButtonStyle}"
+                                    Style="{StaticResource AuroraPrimaryButtonStyle}"
                                     ToolTipService.ToolTip="输出每行去除空白与成对双引号后的路径文本" />
                                 <Button
                                     x:Name="ExtractFileNamesButton"
@@ -122,18 +103,13 @@
 
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="纯文本处理：每行先去除首尾空白；若首尾是成对双引号（“…”）则去掉一对并再次去除空白。空行会被忽略；不校验路径是否存在，不改写分隔符，也不会把相对路径转成绝对路径。" />
                         </StackPanel>
                     </Border>
 
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardStyle}">
                         <StackPanel Spacing="10">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -150,7 +126,7 @@
                                     VerticalAlignment="Center"
                                     Text="{x:Bind ViewModel.PathResultSummary, Mode=OneWay}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     TextWrapping="Wrap" />
                                 <Button
                                     Grid.Column="2"
@@ -181,12 +157,7 @@
 
                 <!--  模式二：文件哈希  -->
                 <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.HashModeVisibility, Mode=OneWay}">
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="12">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -199,7 +170,7 @@
                                     VerticalAlignment="Center"
                                     Text="{x:Bind ViewModel.HashInputLengthText, Mode=OneWay}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </Grid>
 
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -216,7 +187,7 @@
                                     Click="ComputeHashButton_Click"
                                     Content="计算哈希"
                                     IsEnabled="{x:Bind ViewModel.CanCompute, Mode=OneWay}"
-                                    Style="{ThemeResource AccentButtonStyle}"
+                                    Style="{StaticResource AuroraPrimaryButtonStyle}"
                                     ToolTipService.ToolTip="逐个异步流式计算 SHA-256 与 MD5" />
                                 <Button
                                     x:Name="CancelHashButton"
@@ -253,26 +224,21 @@
                             <TextBlock
                                 Text="{x:Bind ViewModel.HashLimitHint}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap" />
 
                             <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HashProgressVisibility, Mode=OneWay}">
                                 <TextBlock
                                     Text="{x:Bind ViewModel.HashProgressText, Mode=OneWay}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     TextWrapping="Wrap" />
                                 <ProgressBar Maximum="100" Value="{x:Bind ViewModel.HashProgressValue, Mode=OneWay}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
 
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardStyle}">
                         <StackPanel Spacing="10">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -286,7 +252,7 @@
                                     VerticalAlignment="Center"
                                     Text="{x:Bind ViewModel.HashSummaryText, Mode=OneWay}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     TextWrapping="Wrap" />
                                 <Button
                                     Grid.Column="2"
@@ -299,7 +265,7 @@
 
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="哈希按文件实际内容计算；每个成功文件同时给出 SHA-256 与 MD5。MD5 已标注为非安全用途，仅用于完整性校验或兼容旧校验值。" />
 
@@ -307,7 +273,7 @@
                                 Text="{x:Bind ViewModel.HashEmptyHint, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.HashEmptyVisibility, Mode=OneWay}"
                                 Style="{StaticResource BodyTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap" />
 
                             <ItemsControl
@@ -315,13 +281,8 @@
                                 Visibility="{x:Bind ViewModel.HashResultsVisibility, Mode=OneWay}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border
-                                            Margin="0,0,0,8"
-                                            Padding="12,10"
-                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="6">
+                                        <Border Style="{StaticResource AuroraInsetStyle}"
+                                            Margin="0,0,0,8">
                                             <StackPanel Spacing="8">
                                                 <Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions>
@@ -337,7 +298,7 @@
                                                         <TextBlock
                                                             Text="{Binding PathText}"
                                                             Style="{StaticResource CaptionTextBlockStyle}"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                             IsTextSelectionEnabled="True"
                                                             TextWrapping="Wrap" />
                                                     </StackPanel>
@@ -346,7 +307,7 @@
                                                         VerticalAlignment="Top"
                                                         Text="{Binding SizeText}"
                                                         Style="{StaticResource CaptionTextBlockStyle}"
-                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                 </Grid>
 
                                                 <StackPanel Spacing="6" Visibility="{Binding SuccessVisibility}">
@@ -360,7 +321,7 @@
                                                             VerticalAlignment="Top"
                                                             Text="SHA-256"
                                                             Style="{StaticResource CaptionTextBlockStyle}"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                         <TextBlock
                                                             Grid.Column="1"
                                                             FontFamily="Consolas"
@@ -385,7 +346,7 @@
                                                             VerticalAlignment="Top"
                                                             Text="MD5（非安全用途）"
                                                             Style="{StaticResource CaptionTextBlockStyle}"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                         <TextBlock
                                                             Grid.Column="1"
                                                             FontFamily="Consolas"
@@ -416,32 +377,27 @@
                         </StackPanel>
                     </Border>
 
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="6">
                             <TextBlock Text="限制与说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="• 单文件不超过 256 MiB；一次最多 32 个文件。超出数量会在开始前提示；超出大小的文件单独标记为错误，不中断其他文件。" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="• 哈希按 64 KiB 缓冲区分块流式计算，异步读取不阻塞界面；取消后保留已完成的结果。单个文件不存在、不可读或不是普通文件时，只影响该文件。" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="• 符号链接（重解析点）按目标文件内容计算，大小限制同样作用于目标；指向文件夹的链接会被拒绝。" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="• 计算在本地完成，不联网，不修改文件，也不保存结果。MD5 不是安全算法，不能用于密码、签名或防篡改等安全用途。" />
                         </StackPanel>

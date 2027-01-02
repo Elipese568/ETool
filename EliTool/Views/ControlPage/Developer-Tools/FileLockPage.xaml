@@ -11,31 +11,22 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="文件占用检测图标"
-                        Source="ms-appx:///Assets/Control/Image/FileLocks.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="文件占用检测图标" Source="ms-appx:///Assets/Control/Image/FileLocks.png" />
+                    </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -44,12 +35,7 @@
                 <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" Severity="Informational" />
 
                 <!--  输入卡片  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -62,7 +48,7 @@
                                 VerticalAlignment="Center"
                                 Text="{x:Bind ViewModel.PathLengthText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                         </Grid>
 
                         <TextBox
@@ -90,7 +76,7 @@
                                 Click="ScanButton_Click"
                                 Content="扫描占用"
                                 IsEnabled="{x:Bind ViewModel.CanScan, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="只读调用 Restart Manager，列出占用该文件的进程" />
                             <Button
                                 x:Name="CancelButton"
@@ -111,14 +97,14 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.PathHint}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
 
                         <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.ProgressVisibility, Mode=OneWay}">
                             <TextBlock
                                 Text="{x:Bind ViewModel.ProgressText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap" />
                             <ProgressBar IsIndeterminate="True" />
                         </StackPanel>
@@ -126,12 +112,7 @@
                 </Border>
 
                 <!--  结果卡片  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -144,7 +125,7 @@
                                 VerticalAlignment="Center"
                                 Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap" />
                         </Grid>
 
@@ -152,7 +133,7 @@
                             Text="{x:Bind ViewModel.EmptyHint, Mode=OneWay}"
                             Visibility="{x:Bind ViewModel.EmptyVisibility, Mode=OneWay}"
                             Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
 
                         <InfoBar
@@ -167,13 +148,8 @@
                             Visibility="{x:Bind ViewModel.ResultsVisibility, Mode=OneWay}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border
-                                        Margin="0,0,0,8"
-                                        Padding="12,10"
-                                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
+                                        Margin="0,0,0,8">
                                         <StackPanel Spacing="8">
                                             <Grid ColumnSpacing="12">
                                                 <Grid.ColumnDefinitions>
@@ -220,7 +196,7 @@
                                                         Visibility="{Binding NormalBadgeVisibility}">
                                                         <TextBlock
                                                             Text="普通进程"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                             Style="{StaticResource CaptionTextBlockStyle}" />
                                                     </Border>
                                                     <Border
@@ -231,21 +207,21 @@
                                                         Visibility="{Binding UnknownBadgeVisibility}">
                                                         <TextBlock
                                                             Text="未知进程"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                             Style="{StaticResource CaptionTextBlockStyle}" />
                                                     </Border>
                                                     <TextBlock
                                                         VerticalAlignment="Center"
                                                         Text="{Binding ProcessIdText}"
                                                         Style="{StaticResource CaptionTextBlockStyle}"
-                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                 </StackPanel>
                                             </Grid>
 
                                             <TextBlock
                                                 Text="{Binding RiskReason}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                 TextWrapping="Wrap" />
 
                                             <Grid ColumnSpacing="8">
@@ -257,7 +233,7 @@
                                                     VerticalAlignment="Top"
                                                     Text="可执行路径"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                 <TextBlock
                                                     Grid.Column="1"
                                                     FontFamily="Consolas"
@@ -275,7 +251,7 @@
                                                     VerticalAlignment="Top"
                                                     Text="锁定文件"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                                 <TextBlock
                                                     Grid.Column="1"
                                                     FontFamily="Consolas"
@@ -288,7 +264,7 @@
                                                 Text="{Binding ServiceText}"
                                                 Visibility="{Binding ServiceVisibility}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                 TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Border>
@@ -299,12 +275,7 @@
                 </Border>
 
                 <!--  说明与限制  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="8">
                         <TextBlock Text="说明与限制" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <InfoBar
@@ -316,16 +287,16 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.ScopeNotice}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.FileOnlyNotice}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="权限说明：普通权限下受保护进程可能不可见，或只能得到 PID 与应用名而读不到可执行路径；以管理员身份运行 ETool 通常可以扩大可见范围。本页不会请求提权，也不会修改系统设置。" />
                     </StackPanel>

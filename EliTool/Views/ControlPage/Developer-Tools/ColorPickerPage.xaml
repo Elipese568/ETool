@@ -12,36 +12,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="取色与色值转换图标"
-                        Source="ms-appx:///Assets/Control/Image/ColorPicker.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="取色与色值转换图标" Source="ms-appx:///Assets/Control/Image/ColorPicker.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -54,12 +45,7 @@
                     Severity="Informational" />
 
                 <!--  当前颜色与手工输入  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="16">
                             <Grid.ColumnDefinitions>
@@ -90,11 +76,11 @@
                                     Text="{x:Bind ViewModel.CurrentHexText, Mode=OneWay}"
                                     TextWrapping="Wrap" />
                                 <TextBlock
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.CurrentAlphaText, Mode=OneWay}" />
                                 <TextBlock
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="色块只用于预览，不改动工具页背景。下方八种格式与图片取色共享这一个当前颜色。"
                                     TextWrapping="Wrap" />
@@ -128,7 +114,7 @@
                         </Grid>
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="输入即解析：支持 #RGB、#RGBA、#RRGGBB、#RRGGBBAA、0xRRGGBB(AA)，以及 rgb()/rgba()/hsl()/hsla() 的逗号语法和 CSS4 空格/斜杠语法；越界或格式错误会在上方用 InfoBar 报告，且不会替换上一次有效的当前颜色。最多 512 个字符。"
                             TextWrapping="Wrap" />
@@ -136,12 +122,7 @@
                 </Border>
 
                 <!--  图片取色  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
@@ -155,7 +136,7 @@
                                     Text="图片取色"
                                     Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.ImageInfoText, Mode=OneWay}"
                                     TextWrapping="Wrap" />
@@ -184,17 +165,13 @@
                         </Grid>
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.SamplePointText, Mode=OneWay}"
                             TextWrapping="Wrap" />
 
-                        <Border
-                            Height="420"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
+                        <Border Style="{StaticResource AuroraCardStyle}"
+                            Height="420">
                             <Grid>
                                 <Image
                                     x:Name="PreviewImage"
@@ -207,7 +184,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     IsHitTestVisible="False"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     Text="选择或粘贴图片后，在此处点击取色"
@@ -230,7 +207,7 @@
                         </Border>
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="点击预览图片取色：先把 Stretch=Uniform 预览中的点击位置按留边与缩放反算回原图像素，再用同一份已按 EXIF 方向归一化的 BGRA 像素采样。加载失败时保留当前颜色与上一张图片，图片只在本机解码、不会上传。" />
                     </StackPanel>
@@ -242,7 +219,7 @@
                         Text="八种颜色格式"
                         Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="文本随当前颜色即时刷新；每个格式右侧的“复制”只把该行文本写入剪贴板。"
                         TextWrapping="Wrap" />
@@ -255,12 +232,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="core:ColorFormatEntry">
-                                <Border
-                                    Padding="16,10,12,10"
-                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="8">
+                                <Border Style="{StaticResource AuroraCardStyle}">
                                     <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="116" />
@@ -288,7 +260,7 @@
                                                 Text="{x:Bind Value}"
                                                 TextWrapping="Wrap" />
                                             <TextBlock
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
                                                 Text="{x:Bind Description}"
                                                 TextWrapping="Wrap" />
@@ -309,28 +281,23 @@
                 </StackPanel>
 
                 <!--  规则说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock
                             Text="格式与取整约定"
                             Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="HEX：不透明输出 #RRGGBB，半透明输出 #RRGGBBAA；HEX_0x 固定输出 0xRRGGBBAA（R 在高字节，A 在低字节），DEC 是同一 32 位值的无符号十进制。RGBA 的 alpha 按 0–1、最多 3 位小数输出；HSL / HSV 含透明度时分别写作 hsla / hsva；CMYK 只描述颜色通道、不含 alpha。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="取整：所有 .5 的中点按远离零取整，不使用银行家舍入。HSL / HSV 色相输出为整数度，取整到 360 时回绕为 0；饱和度、亮度、HSV 明度与 CMYK 输出为整数百分比。解析 RGB 通道、百分比与 alpha 时先检查范围，再按同一规则取整；越界输入直接拒绝，不做截断。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="解析：rgb()/rgba() 的 RGB 通道可为 0–255 数值或 0%–100% 百分比；hsl()/hsla() 的饱和度与亮度必须带 %，色相为 0–360°（可带 deg、rad、grad、turn）；alpha 可为 0–1 数值或 0%–100% 百分比。兼容 rgb/rgba/hsl/hsla 别名，支持逗号语法或 CSS4 空格/斜杠语法，但两种语法不混用。手动输入不解析 HSV / CMYK 文本。"
                             TextWrapping="Wrap" />

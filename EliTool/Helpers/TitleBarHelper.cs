@@ -1,11 +1,11 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
 using Windows.UI;
-using Windows.UI.ViewManagement;
 
 namespace EliTool.Helpers;
 
@@ -26,96 +26,65 @@ internal class TitleBarHelper
 
     public static void UpdateTitleBar(ElementTheme theme)
     {
-        if (App.MainWindow.ExtendsContentIntoTitleBar)
+        if (!App.MainWindow.ExtendsContentIntoTitleBar) return;
+
+        var root = App.MainWindow.Content as FrameworkElement;
+        if (theme == ElementTheme.Default)
+            theme = root?.ActualTheme ?? ElementTheme.Default;
+        if (theme == ElementTheme.Default)
+            theme = Application.Current.RequestedTheme == ApplicationTheme.Light ? ElementTheme.Light : ElementTheme.Dark;
+
+        var dark = theme == ElementTheme.Dark;
+        var foreground = dark ? Colors.White : Colors.Black;
+        var inactiveForeground = dark ? Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x66, 0x00, 0x00, 0x00);
+        var hoverBackground = dark ? Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x1F, 0x00, 0x00, 0x00);
+        var pressedBackground = dark ? Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x33, 0x00, 0x00, 0x00);
+
+        // WinUI's caption buttons in a custom title bar read these resources; keep them in sync
+        // for the app title text and as a fallback for hosts that ignore AppWindow.TitleBar colors.
+        Application.Current.Resources["WindowCaptionForeground"] = new SolidColorBrush(foreground);
+        Application.Current.Resources["WindowCaptionForegroundDisabled"] = new SolidColorBrush(inactiveForeground);
+        Application.Current.Resources["WindowCaptionButtonBackgroundPointerOver"] = new SolidColorBrush(hoverBackground);
+        Application.Current.Resources["WindowCaptionButtonBackgroundPressed"] = new SolidColorBrush(pressedBackground);
+        Application.Current.Resources["WindowCaptionButtonStrokePointerOver"] = new SolidColorBrush(foreground);
+        Application.Current.Resources["WindowCaptionButtonStrokePressed"] = new SolidColorBrush(foreground);
+        Application.Current.Resources["WindowCaptionBackground"] = new SolidColorBrush(Colors.Transparent);
+        Application.Current.Resources["WindowCaptionBackgroundDisabled"] = new SolidColorBrush(Colors.Transparent);
+
+        // Direct AppWindow colors are authoritative for the three caption buttons in WinUI 3.
+        // The old resource-only approach could leave them white in a light theme.
+        if (App.MainWindow.AppWindow is { } appWindow)
         {
-            if (theme == ElementTheme.Default)
-            {
-                var uiSettings = new UISettings();
-                var background = uiSettings.GetColorValue(UIColorType.Background);
+            var titleBar = appWindow.TitleBar;
+            titleBar.ButtonForegroundColor = foreground;
+            titleBar.ButtonInactiveForegroundColor = inactiveForeground;
+            titleBar.ButtonHoverForegroundColor = foreground;
+            titleBar.ButtonPressedForegroundColor = foreground;
+            titleBar.ButtonBackgroundColor = Colors.Transparent;
+            titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
+            titleBar.ButtonHoverBackgroundColor = hoverBackground;
+            titleBar.ButtonPressedBackgroundColor = pressedBackground;
+        }
 
-                theme = background == Colors.White ? ElementTheme.Light : ElementTheme.Dark;
-            }
+        if (App.AppTitlebar is TextBlock titleText)
+            titleText.Foreground = new SolidColorBrush(foreground);
 
-            if (theme == ElementTheme.Default)
-            {
-                theme = Application.Current.RequestedTheme == ApplicationTheme.Light ? ElementTheme.Light : ElementTheme.Dark;
-            }
-
-            Application.Current.Resources["WindowCaptionForeground"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Colors.White),
-                ElementTheme.Light => new SolidColorBrush(Colors.Black),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionForegroundDisabled"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
-                ElementTheme.Light => new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x00, 0x00)),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionButtonBackgroundPointerOver"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
-                ElementTheme.Light => new SolidColorBrush(Color.FromArgb(0x33, 0x00, 0x00, 0x00)),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionButtonBackgroundPressed"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
-                ElementTheme.Light => new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x00, 0x00)),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionButtonStrokePointerOver"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Colors.White),
-                ElementTheme.Light => new SolidColorBrush(Colors.Black),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionButtonStrokePressed"] = theme switch
-            {
-                ElementTheme.Dark => new SolidColorBrush(Colors.White),
-                ElementTheme.Light => new SolidColorBrush(Colors.Black),
-                _ => new SolidColorBrush(Colors.Transparent)
-            };
-
-            Application.Current.Resources["WindowCaptionBackground"] = new SolidColorBrush(Colors.Transparent);
-            Application.Current.Resources["WindowCaptionBackgroundDisabled"] = new SolidColorBrush(Colors.Transparent);
-
-            var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow);
-            if (hwnd == GetActiveWindow())
-            {
-                SendMessage(hwnd, WMACTIVATE, WAINACTIVE, IntPtr.Zero);
-                SendMessage(hwnd, WMACTIVATE, WAACTIVE, IntPtr.Zero);
-            }
-            else
-            {
-                SendMessage(hwnd, WMACTIVATE, WAACTIVE, IntPtr.Zero);
-                SendMessage(hwnd, WMACTIVATE, WAINACTIVE, IntPtr.Zero);
-            }
+        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow);
+        if (hwnd == GetActiveWindow())
+        {
+            SendMessage(hwnd, WMACTIVATE, WAINACTIVE, IntPtr.Zero);
+            SendMessage(hwnd, WMACTIVATE, WAACTIVE, IntPtr.Zero);
+        }
+        else
+        {
+            SendMessage(hwnd, WMACTIVATE, WAACTIVE, IntPtr.Zero);
+            SendMessage(hwnd, WMACTIVATE, WAINACTIVE, IntPtr.Zero);
         }
     }
 
     public static void ApplySystemThemeToCaptionButtons()
     {
-        var res = Application.Current.Resources;
-        var frame = App.AppTitlebar as FrameworkElement;
-        if (frame != null)
-        {
-            if (frame.ActualTheme == ElementTheme.Dark)
-            {
-                res["WindowCaptionForeground"] = Colors.White;
-            }
-            else
-            {
-                res["WindowCaptionForeground"] = Colors.Black;
-            }
-
-            UpdateTitleBar(frame.ActualTheme);
-        }
+        if (App.MainWindow.Content is FrameworkElement root)
+            UpdateTitleBar(root.ActualTheme);
     }
 }

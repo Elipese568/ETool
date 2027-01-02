@@ -12,36 +12,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="计算器与单位换算图标"
-                        Source="ms-appx:///Assets/Control/Image/Calculator.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="计算器与单位换算图标" Source="ms-appx:///Assets/Control/Image/Calculator.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -54,12 +45,7 @@
                     Severity="Informational" />
 
                 <!--  输入区  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <toolkit:Segmented
                             x:Name="ModeSegmented"
@@ -98,7 +84,7 @@
                                 AutomationProperties.Name="计算"
                                 Click="CalculateButton_Click"
                                 Content="计算"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="按 Enter 也可计算" />
 
                             <Button
@@ -114,7 +100,7 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.ModeHint, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
 
                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -122,7 +108,7 @@
                                 VerticalAlignment="Center"
                                 Text="示例"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             <Button
                                 Padding="10,4"
                                 AutomationProperties.Name="示例 2^10"
@@ -158,12 +144,7 @@
                 </Border>
 
                 <!--  结果区  -->
-                <Border
-                    Padding="20,16"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -194,25 +175,20 @@
 
                         <TextBlock
                             Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             IsTextSelectionEnabled="True"
                             Text="{x:Bind ViewModel.ResultEquationText, Mode=OneWay}"
                             TextWrapping="Wrap" />
 
                         <!--  非负整数结果的其他进制：辅助、可单独复制  -->
-                        <Border
+                        <Border Style="{StaticResource AuroraInsetStyle}"
                             Margin="0,4,0,0"
-                            Padding="12,10"
-                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="6"
                             Visibility="{x:Bind ViewModel.AuxiliaryVisibility, Mode=OneWay}">
                             <StackPanel Spacing="8">
                                 <TextBlock
                                     Text="同一数值的其他进制（可分别复制）"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
 
                                 <Grid ColumnSpacing="8" RowSpacing="8">
                                     <Grid.RowDefinitions>
@@ -224,14 +200,9 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <Border
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
                                         Grid.Row="0"
-                                        Grid.Column="0"
-                                        Padding="10,6"
-                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                        Grid.Column="0">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -242,7 +213,7 @@
                                                 VerticalAlignment="Center"
                                                 Text="DEC"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
@@ -260,14 +231,9 @@
                                         </Grid>
                                     </Border>
 
-                                    <Border
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
                                         Grid.Row="0"
-                                        Grid.Column="1"
-                                        Padding="10,6"
-                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                        Grid.Column="1">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -278,7 +244,7 @@
                                                 VerticalAlignment="Center"
                                                 Text="HEX"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
@@ -296,14 +262,9 @@
                                         </Grid>
                                     </Border>
 
-                                    <Border
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
                                         Grid.Row="1"
-                                        Grid.Column="0"
-                                        Padding="10,6"
-                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                        Grid.Column="0">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -314,7 +275,7 @@
                                                 VerticalAlignment="Center"
                                                 Text="BIN"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
@@ -332,14 +293,9 @@
                                         </Grid>
                                     </Border>
 
-                                    <Border
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
                                         Grid.Row="1"
-                                        Grid.Column="1"
-                                        Padding="10,6"
-                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                        Grid.Column="1">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -350,7 +306,7 @@
                                                 VerticalAlignment="Center"
                                                 Text="OCT"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
@@ -374,12 +330,7 @@
                 </Border>
 
                 <!--  本页历史（仅内存）  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="8">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -401,13 +352,13 @@
                         <TextBlock
                             Text="按 Enter 或点击“计算”后，成功的算式会记录在这里，最多保留 20 条；关闭页面或应用后不保留。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
 
                         <TextBlock
                             Text="暂无历史。"
                             Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Visibility="{x:Bind ViewModel.HistoryEmptyVisibility, Mode=OneWay}" />
 
                         <ItemsControl
@@ -415,13 +366,8 @@
                             Visibility="{x:Bind ViewModel.HistoryVisibility, Mode=OneWay}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border
-                                        Margin="0,0,0,6"
-                                        Padding="10,8"
-                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="6">
+                                    <Border Style="{StaticResource AuroraInsetStyle}"
+                                        Margin="0,0,0,6">
                                         <Grid ColumnSpacing="10">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -433,7 +379,7 @@
                                                     FontFamily="Consolas"
                                                     IsTextSelectionEnabled="True"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="{Binding Expression}"
                                                     TextWrapping="Wrap" />
                                                 <TextBlock
@@ -464,39 +410,34 @@
                 </Border>
 
                 <!--  语法说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock
                             Text="语法说明"
                             Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="运算符：+ - * / ^（^ 右结合）、括号、一元正负号；隐式乘法支持 2(3+4)、2pi、2π、(1+2)(3+4)、2(3+4)^2。百分号是后缀 ÷100：50% = 0.5，20% of 300 = 60；加减法中的裸百分数按左值计算，例如 100 + 10% = 110、100 - 10% = 90。" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="函数：sqrt, cbrt, abs, sign, round, floor, ceil, trunc, sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, exp, ln, log, log10, log2, pow, min, max；常量：pi, tau, e。sin / cos / tan 等三角函数使用弧度；round 对半值向远离零方向舍入。" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="进制：字面量可写 0x / 0b / 0o，例如 0xFF + 1、0b1010 * 2。用“表达式 to hex”（也可写 bin / oct / dec，连接词 in / as 亦可）转换非负整数；结果同时给出 DEC、HEX、BIN、OCT，由任意精度整数转换，不受 32 位限制。负数、小数不能作为进制转换的目标值。" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="单位：写成“数值 单位 to 目标单位”，例如 10 km to mi、32 F to C、1 GiB to MB、100 C to F。支持存储（按 1024 进制，KB 与 KiB 等值）、长度、重量、时间、温度（C / F / K）；仅同组单位可换算，不含货币、速度、面积或复合单位。" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap"
                             Text="表达式最长 160 个字符；单行输入，按 Enter 或点击“计算”记入历史。空输入、非法表达式、除零、溢出与非有限结果都会在上方状态条给出中文提示，不会抛出异常。" />
                     </StackPanel>

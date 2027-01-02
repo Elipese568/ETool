@@ -11,26 +11,15 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12">
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
                         <TextBlock
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -45,11 +34,10 @@
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -62,12 +50,7 @@
                     Severity="Informational" />
 
                 <!--  操作栏  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="10">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -101,7 +84,7 @@
                                 Click="ApplyButton_Click"
                                 Content="应用"
                                 IsEnabled="{x:Bind ViewModel.IsApplyEnabled, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="按当前输入与操作生成结果" />
                             <CheckBox
                                 x:Name="IgnoreCaseCheckBox"
@@ -116,7 +99,7 @@
                         </Grid>
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="修改输入或切换选项后需再次点击“应用”；旧结果会保留并标明为上一次结果。"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -139,7 +122,7 @@
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.InputLengthText, Mode=OneWay}" />
                         </Grid>
@@ -169,7 +152,7 @@
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="换行统一为 LF" />
                         </Grid>
@@ -192,12 +175,7 @@
                 </Grid>
 
                 <!--  计数摘要与操作按钮  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock
                             Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
@@ -226,37 +204,32 @@
                 </Border>
 
                 <!--  规则说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock Text="规则说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="换行：CRLF、CR 与 LF 都识别为换行并统一输出为 LF；末尾的一个换行符是行终止符，不会额外产生空行（输出会原样补回），中间的空行保留为一行。空文本是 0 行，仅含一个换行符的文本是 1 个空行。"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="去重：按行保序，保留首次出现；默认区分大小写（Ordinal），可勾选忽略大小写（OrdinalIgnoreCase，仍保留首次出现时的写法）。行内容不会裁剪空白。"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="排序：StringComparer.Ordinal（UTF-16 代码单元升序，不是区域字典序，也不是数字大小）；空行参与排序并排在最前；行尾换行符保留在末尾。"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="命名：只转换每行去掉行首缩进与行尾空白后的中间标识符，缩进与尾部空白原样保留；拆词支持小写→大写、连续大写缩写边界（HTTPServer → HTTP + Server）、下划线/连字符/空格等分隔符与字母↔数字边界（my-HTTP_v2 → my, HTTP, v, 2）。"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="大小写：所有命名风格与“ASCII 大写/小写”都只改变 ASCII 字母 A–Z / a–z，非 ASCII 字母、中文、符号与 emoji 原样保留；命名风格中的分隔符会被替换成目标风格的连接符或被移除。"
                             TextWrapping="Wrap" />
                         <TextBlock

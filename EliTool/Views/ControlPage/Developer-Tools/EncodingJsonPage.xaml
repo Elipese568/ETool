@@ -11,26 +11,15 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12">
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
                         <FontIcon
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -44,11 +33,10 @@
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -62,12 +50,7 @@
                     CloseButtonClick="StatusBar_CloseButtonClick" />
 
                 <!--  输入区  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -98,7 +81,7 @@
                                 Margin="0,0,0,6"
                                 VerticalAlignment="Bottom"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Text="输入后即时预览；内容较长时点击“转换”。"
                                 TextWrapping="Wrap" />
 
@@ -111,7 +94,7 @@
                                     AutomationProperties.Name="转换"
                                     Click="ConvertButton_Click"
                                     Content="转换"
-                                    Style="{ThemeResource AccentButtonStyle}"
+                                    Style="{StaticResource AuroraPrimaryButtonStyle}"
                                     ToolTipService.ToolTip="对当前输入执行所选操作" />
                                 <Button
                                     AutomationProperties.Name="清空输入"
@@ -139,18 +122,13 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.DescriptionText, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
                 <!--  输出区  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -188,23 +166,18 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
                 <!--  说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Text="全部处理都在本机完成，不联网，也不会上传输入内容。切换操作会保留输入并重新计算；输入超过 65,536 个字符时暂停即时预览，点击“转换”即可生成结果。复制与清空只影响本页与剪贴板。"
                             TextWrapping="Wrap" />
                     </StackPanel>

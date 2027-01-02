@@ -11,36 +11,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="文本清理与统计图标"
-                        Source="ms-appx:///Assets/Control/Image/TextCleanup.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="文本清理与统计图标" Source="ms-appx:///Assets/Control/Image/TextCleanup.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -53,12 +44,7 @@
                     Severity="Informational" />
 
                 <!--  清理选项  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock Text="清理选项" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Grid ColumnSpacing="24" RowSpacing="4">
@@ -105,7 +91,7 @@
                         <TextBlock
                             Text="固定顺序：统一换行 → 移除 Markdown → 合并硬折行 → 压缩空白 → 标点归一化 → 去首尾空白。默认只勾选“去首尾空白”，其余操作请按需开启。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -114,7 +100,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button
                         x:Name="CleanButton"
-                        Style="{ThemeResource AccentButtonStyle}"
+                        Style="{StaticResource AuroraPrimaryButtonStyle}"
                         AutomationProperties.Name="清理文本"
                         Click="CleanButton_Click"
                         Content="清理"
@@ -163,7 +149,7 @@
                                 VerticalAlignment="Center"
                                 Text="{x:Bind ViewModel.InputLengthText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                         </Grid>
                         <TextBox
                             x:Name="InputBox"
@@ -195,7 +181,7 @@
                                 VerticalAlignment="Center"
                                 Text="统计见下方"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                         </Grid>
                         <TextBox
                             x:Name="OutputBox"
@@ -215,12 +201,7 @@
                 </Grid>
 
                 <!--  统计摘要（只读卡）  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock Text="结果统计" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Grid ColumnSpacing="12">
@@ -239,7 +220,7 @@
                                 <TextBlock
                                     Text="字符"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="2">
                                 <TextBlock
@@ -249,7 +230,7 @@
                                 <TextBlock
                                     Text="非空白字符"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2" Spacing="2">
                                 <TextBlock
@@ -259,7 +240,7 @@
                                 <TextBlock
                                     Text="词"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </StackPanel>
                             <StackPanel Grid.Column="3" Spacing="2">
                                 <TextBlock
@@ -269,7 +250,7 @@
                                 <TextBlock
                                     Text="行"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </StackPanel>
                             <StackPanel Grid.Column="4" Spacing="2">
                                 <TextBlock
@@ -279,13 +260,13 @@
                                 <TextBlock
                                     Text="UTF-8 字节"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             </StackPanel>
                         </Grid>
                         <TextBlock
                             Text="{x:Bind ViewModel.StatisticsSummary, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.StatisticsNote}"
@@ -296,33 +277,28 @@
                 </Border>
 
                 <!--  规则与上限说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock Text="规则与上限" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
                             Text="硬折行：段落内单个换行合为一行；空行分段（连续多个空行合并为一个）。英文行尾连字符在下一行以 ASCII 字母或数字开头时去掉并直接拼合；中文、中文标点相邻时不插空格，其余边界补一个空格。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="标点：按全文 CJK 字母与拉丁字母数量自动选择全角或半角（相等时不变）。不改数字之间的千分位逗号、小数点与时间冒号，也不改网址、邮箱、盘符路径与行内代码中的标点；只转换标点字符本身，不增删空格。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="Markdown：支持标题、粗体/斜体/删除线、行内代码、围栏代码块（保留代码内容）、链接与图片（保留文字）、引用、有序/无序/任务列表、分隔线、自动链接、HTML 注释与常用标签；HTML 实体会解码。未闭合的标记按普通文本保留，表格等其它语法暂不处理。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="统计：字符 = Unicode 标量值（代理对算一个）；非空白字符 = 去掉 Unicode 空白后的字符数；词 = 汉字逐字 + 拉丁/数字连续串按词（如 don't、3.14、1,234、12:30 各算一个词）；行 = 末行没有换行也算一行，末尾换行不额外算空行；字节 = UTF-8 编码长度。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="上限：最多 2,097,152 个 UTF-16 码元（约 2 MiB）。超限时不会清理并会提示。换行始终统一为 LF；所有处理都在本机同步完成，不联网、不保存输入。"

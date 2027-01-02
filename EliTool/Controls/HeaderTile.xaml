@@ -11,10 +11,11 @@
     Height="220"
     mc:Ignorable="d">
 
-    <Grid
-        Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
-        BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
-        CornerRadius="8">
+   <Grid
+        Background="{ThemeResource AuroraCardBackgroundBrush}"
+        BorderBrush="{ThemeResource AuroraBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="{StaticResource AuroraCardCornerRadius}">
         <Grid.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.ThemeDictionaries>
@@ -56,14 +57,14 @@
                     <RowDefinition Height="56" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <FontIcon
-                    Grid.RowSpan="3"
-                    Margin="-12"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom"
-                    FontSize="16"
-                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                    Glyph="&#xE8A7;" />
+               <FontIcon
+                   Grid.RowSpan="3"
+                   Margin="-12"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   FontSize="16"
+                    Foreground="{ThemeResource AuroraTextTertiaryBrush}"
+                   Glyph="&#xE8A7;" />
                 <ContentPresenter
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
@@ -73,16 +74,16 @@
                     Grid.Row="1"
                     Orientation="Vertical"
                     Spacing="4">
-                    <TextBlock
-                        x:Name="TitleText"
-                        FontSize="18"
-                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                        Style="{StaticResource BodyTextBlockStyle}"
-                        Text="{x:Bind Title, Mode=OneWay}" />
-                    <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="{x:Bind Description, Mode=OneWay}" />
+                   <TextBlock
+                       x:Name="TitleText"
+                       FontSize="18"
+                        Foreground="{ThemeResource AuroraTextPrimaryBrush}"
+                       Style="{StaticResource BodyTextBlockStyle}"
+                       Text="{x:Bind Title, Mode=OneWay}" />
+                   <TextBlock
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Text="{x:Bind Description, Mode=OneWay}" />
                 </StackPanel>
             </Grid>
         </HyperlinkButton>

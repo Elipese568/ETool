@@ -13,33 +13,24 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="图片标注图标"
-                        Source="ms-appx:///Assets/Control/Image/ImageAnnotate.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="图片标注图标" Source="ms-appx:///Assets/Control/Image/ImageAnnotate.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
-                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource BodyTextBlockStyle}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             Text="{x:Bind ViewModel.PageSubtitle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -53,12 +44,7 @@
                     Severity="Informational" />
 
                 <!--  导入与图片信息  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock Text="1 · 导入图片" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
@@ -67,7 +53,7 @@
                             Text="{x:Bind ViewModel.ImageSummary, Mode=OneWay}"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.AnnotationSummary, Mode=OneWay}"
                             TextWrapping="Wrap" />
@@ -88,12 +74,12 @@
                                 ToolTipService.ToolTip="读取剪贴板中的图片作为标注底图" />
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.ViewportText, Mode=OneWay}" />
                         </StackPanel>
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="导入会替换当前图片并清空标注。上限：编码数据 64 MB、总像素 16 MP、单边 4096 像素；超过上限会提示先缩小，不会自动降采样。导入失败时保留当前图片与标注。"
                             TextWrapping="Wrap" />
@@ -101,12 +87,7 @@
                 </Border>
 
                 <!--  工具与属性  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <TextBlock Text="2 · 选择工具与属性" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <StackPanel
@@ -200,7 +181,7 @@
                         </StackPanel>
                         <TextBlock
                             AutomationProperties.Name="当前工具提示"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.ToolHint, Mode=OneWay}"
                             TextWrapping="Wrap" />
@@ -254,7 +235,7 @@
                                     Value="{x:Bind ViewModel.LineWidth, Mode=TwoWay}" />
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.LineWidthText, Mode=OneWay}" />
                             </StackPanel>
@@ -277,7 +258,7 @@
                                 Grid.Column="2"
                                 Grid.ColumnSpan="2"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="文字与序号字号按图片短边自动取 16–96 像素；换行会替换为空格。马赛克/模糊的强度也由线宽换算。"
                                 TextWrapping="Wrap" />
@@ -318,18 +299,13 @@
                                 Click="ExportButton_Click"
                                 Content="导出 PNG…"
                                 IsEnabled="{x:Bind ViewModel.CanExport, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="另存为新的 PNG 文件；建议文件名带 annotated- 前缀，且拒绝覆盖原图" />
                         </StackPanel>
 
                         <!--  裁剪确认条：仅当有待确认裁剪时可见  -->
-                        <Border
+                        <Border Style="{StaticResource AuroraInsetStyle}"
                             x:Name="CropBar"
-                            Padding="12,8"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="6"
                             Visibility="{x:Bind ViewModel.CropBarVisibility, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <TextBlock
@@ -343,7 +319,7 @@
                                     Click="ApplyCropButton_Click"
                                     Content="应用裁剪"
                                     IsEnabled="{x:Bind ViewModel.CanApplyCrop, Mode=OneWay}"
-                                    Style="{ThemeResource AccentButtonStyle}" />
+                                    Style="{StaticResource AuroraPrimaryButtonStyle}" />
                                 <Button
                                     x:Name="CancelCropButton"
                                     AutomationProperties.Name="取消裁剪"
@@ -356,12 +332,7 @@
                 </Border>
 
                 <!--  画布  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock Text="3 · 在画布上标注（自动适应，坐标按源图像素）" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Border
@@ -391,11 +362,11 @@
                                     <FontIcon
                                         HorizontalAlignment="Center"
                                         FontSize="36"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Glyph="&#xEB9F;" />
                                     <TextBlock
                                         HorizontalAlignment="Center"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{StaticResource BodyTextBlockStyle}"
                                         Text="尚未导入图片。点击“选择图片…”或“粘贴图片”开始。"
                                         TextWrapping="Wrap" />
@@ -403,7 +374,7 @@
                             </Grid>
                         </Border>
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="画布自动等比居中，不做手动缩放或平移。撤销/重做与清空只影响标注；裁剪会更新文档尺寸与坐标系，可撤销。导出与复制都按当前文档的原始像素尺寸重新绘制，而不是截取屏幕预览。"
                             TextWrapping="Wrap" />
@@ -411,31 +382,26 @@
                 </Border>
 
                 <!--  说明与限制  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock Text="说明与限制" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="12 个工具：矩形、椭圆、直线、箭头、画笔、文字、序号、高亮、马赛克、模糊、橡皮擦、裁剪。所有处理都在本机完成，不联网、不写入临时文件；只有点击“导出 PNG…”并确认保存位置才会写文件。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="橡皮擦按“整条标注”删除：按住拖动会擦除碰到的整条标注（不改动原图像素），一次拖动只占一步撤销。序号自动递增（取已有序号最大值 + 1，清空后从 1 重新开始）。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="马赛克与模糊是真实的像素处理：马赛克对框选区域做块平均，模糊对框选区域做盒式模糊；两者都基于原图像素，不随后续新增的其它标注变化。裁剪先拖出区域再点“应用裁剪”确认，未确认前不能编辑、导出或复制。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="限制：本版不含 CurvedText、Inpaint/智能消除、BeautyShell、TextReplace、Watermark、放大镜，也不含手动缩放/平移、旋转、sidecar 可再编辑工程或自定义线型；GIF 只取首帧。导出的 PNG 不保留可再编辑的标注数据。"
                             TextWrapping="Wrap" />

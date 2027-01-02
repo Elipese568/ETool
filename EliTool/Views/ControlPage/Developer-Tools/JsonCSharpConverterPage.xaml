@@ -5,7 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
-    xmlns:ui="using:CommunityToolkit.WinUI" 
+    xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:viewmodels="using:EliTool.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:JsonCSharpConverterViewModel}"
     xmlns:controls="using:EliTool.Controls"
     xmlns:markup="using:EliTool.Helpers"
@@ -17,26 +17,44 @@
     <Grid x:Name="ContentArea">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <controls:OperatorBar Grid.Row="0" PageLink="e-gallery://Views/ControlPage/DeveloperTools/JsonCSharpConverterPage">
+        <!--  标题区  -->
+        <Grid Grid.Row="0" Margin="40,20,40,0" Style="{StaticResource AuroraPageHeaderStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource AuroraIconTileStyle}">
+                <Image Style="{StaticResource AuroraPageIconStyle}"
+                       AutomationProperties.Name="JSON到C#实体类转换器图标"
+                       Source="ms-appx:///Assets/Control/Image/JSON-TO-CS.png" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <TextBlock Style="{StaticResource AuroraPageTitleStyle}" Text="JSON 到 C# 实体类转换器" />
+                <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}"
+                           Text="自定义选项从 JSON 生成 C# 实体类 · 全部在本机完成" />
+            </StackPanel>
+        </Grid>
+        <controls:OperatorBar Grid.Row="1" Margin="40,12,40,0" PageLink="e-gallery://Views/ControlPage/DeveloperTools/JsonCSharpConverterPage">
             <controls:OperatorBar.Documentations>
-                <controls:KeyValuePairStringItem Key="C# documentation" 
+                <controls:KeyValuePairStringItem Key="C# documentation"
                                                  Value="https://learn.microsoft.com/zh-cn/dotnet/csharp/"/>
-                <controls:KeyValuePairStringItem Key="JSON documentation" 
+                <controls:KeyValuePairStringItem Key="JSON documentation"
                                                  Value="https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Objects/JSON"/>
             </controls:OperatorBar.Documentations>
-            
+
             <controls:OperatorBar.GithubSources>
-                <controls:KeyValuePairStringItem Key="C# source behind-code" 
+                <controls:KeyValuePairStringItem Key="C# source behind-code"
                                                  Value="https://github.com/BETTEY-developers/ETool/blob/master/EliTool/Views/ControlPage/Developer-Tools/JsonCSharpConverterPage.xaml"/>
-                <controls:KeyValuePairStringItem Key="C# source viewmodel code (Recommended)" 
+                <controls:KeyValuePairStringItem Key="C# source viewmodel code (Recommended)"
                                                  Value="https://github.com/BETTEY-developers/ETool/blob/master/EliTool/ViewModels/JsonCSharpConverterViewModel.cs"/>
-                <controls:KeyValuePairStringItem Key="XAML source code" 
+                <controls:KeyValuePairStringItem Key="XAML source code"
                                                  Value="https://github.com/BETTEY-developers/ETool/blob/master/EliTool/Views/ControlPage/Developer-Tools/JsonCSharpConverterPage.xaml.cs"/>
             </controls:OperatorBar.GithubSources>
         </controls:OperatorBar>
-        <Grid Grid.Row="1" Padding="0,0,0,50" RowSpacing="15">
+        <Grid Grid.Row="2" Padding="40,12,40,36" RowSpacing="15">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
@@ -73,22 +91,22 @@
                     <toolkit:SegmentedItem Content="C#"
                                     ToolTipService.ToolTip="C# view" />
                 </toolkit:Segmented>
-                <TextBox VerticalAlignment="Top" 
-                         MinWidth="160" 
-                         x:Name="Namespace" 
-                         Text="{x:Bind ViewModel.Namespace,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                <TextBox VerticalAlignment="Top"
+                         MinWidth="160"
+                         x:Name="Namespace"
+                         Text="{x:Bind ViewModel.Namespace,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                          PlaceholderText="命名空间"/>
-                <Button Style="{ThemeResource AccentButtonStyle}" Command="{x:Bind ViewModel.OpenWithFileCommand}">从文件读取</Button>
-                <Button Style="{ThemeResource AccentButtonStyle}" Command="{x:Bind ViewModel.SaveWithFileCommand}">保存到文件</Button>
+                <Button Style="{StaticResource AuroraPrimaryButtonStyle}" Command="{x:Bind ViewModel.OpenWithFileCommand}">从文件读取</Button>
+                <Button Style="{StaticResource AuroraPrimaryButtonStyle}" Command="{x:Bind ViewModel.SaveWithFileCommand}">保存到文件</Button>
             </StackPanel>
 
-            <TextBox Text="{x:Bind ViewModel.InputString,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
-                     DataContext="viewmodel:JsonCSharpConverterViewModel" 
-                     x:FieldModifier="Public" 
-                     TextWrapping="Wrap"  
-                     HorizontalAlignment="Stretch" 
-                     VerticalAlignment="Stretch" 
-                     x:Name="CodeTextBox" 
+            <TextBox Text="{x:Bind ViewModel.InputString,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                     DataContext="viewmodel:JsonCSharpConverterViewModel"
+                     x:FieldModifier="Public"
+                     TextWrapping="Wrap"
+                     HorizontalAlignment="Stretch"
+                     VerticalAlignment="Stretch"
+                     x:Name="CodeTextBox"
                      Grid.Row="3"/>
 
             <toolkit:SettingsExpander HeaderIcon="Setting"
@@ -97,86 +115,86 @@
                                       Grid.Row="4"
                                       VerticalAlignment="Bottom">
                 <StackPanel Orientation="Horizontal" Spacing="5">
-                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/SummonTest" 
-                            x:Name="SummonTest" 
+                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/SummonTest"
+                            x:Name="SummonTest"
                             Command="{x:Bind ViewModel.SummonTestCommand}"/>
-                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/CopyCS" 
-                            x:Name="CopyCS" 
+                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/CopyCS"
+                            x:Name="CopyCS"
                             Command="{x:Bind ViewModel.CopyInputCommand}"/>
-                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/ClearInput" 
-                            x:Name="ClearContent" 
-                            Command="{x:Bind ViewModel.ClearInputCommand}" 
-                            Style="{ThemeResource AccentButtonStyle}"/>
-                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/ResetOption" 
-                            x:Name="ResetOption" Command="{x:Bind ViewModel.ResetOptionCommand}" 
+                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/ClearInput"
+                            x:Name="ClearContent"
+                            Command="{x:Bind ViewModel.ClearInputCommand}"
+                            Style="{StaticResource AuroraPrimaryButtonStyle}"/>
+                    <Button x:Uid="ms-resource:///JsonCSharpConverterPage/ResetOption"
+                            x:Name="ResetOption" Command="{x:Bind ViewModel.ResetOptionCommand}"
                             Style="{ThemeResource WarningButtonStyle}"/>
                 </StackPanel>
-                
+
                 <toolkit:SettingsExpander.Items>
                     <toolkit:SettingsCard>
                         <toolkit:SettingsCard.Header>
                             <ToggleSwitch x:Uid="ms-resource:///JsonCSharpConverterPage/NeedDoc"
-                                          IsOn="{x:Bind ViewModel.NeedDoc,Mode=TwoWay}" 
+                                          IsOn="{x:Bind ViewModel.NeedDoc,Mode=TwoWay}"
                                           x:Name="NeedDoc"/>
                         </toolkit:SettingsCard.Header>
-                        
+
                         <StackPanel Orientation="Horizontal">
-                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}" 
-                                      IsChecked="{x:Bind ViewModel.NeedValueDoc,Mode=TwoWay}" 
+                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}"
+                                      IsChecked="{x:Bind ViewModel.NeedValueDoc,Mode=TwoWay}"
                                       x:Uid="ms-resource:///JsonCSharpConverterPage/NeedValueDoc"
                                       x:Name="NeedValueDoc"/>
-                            
-                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}" 
-                                      IsChecked="{x:Bind ViewModel.NeedKeyDoc,Mode=TwoWay}" 
+
+                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}"
+                                      IsChecked="{x:Bind ViewModel.NeedKeyDoc,Mode=TwoWay}"
                                       x:Uid="ms-resource:///JsonCSharpConverterPage/NeedKeyDoc"
                                       x:Name="NeedKeyDoc"/>
-                            
-                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}" 
-                                      IsChecked="{x:Bind ViewModel.NeedRawString,Mode=TwoWay}" 
+
+                            <CheckBox IsEnabled="{Binding ElementName=NeedDoc,Path=IsOn}"
+                                      IsChecked="{x:Bind ViewModel.NeedRawString,Mode=TwoWay}"
                                       x:Uid="ms-resource:///JsonCSharpConverterPage/NeedRawStringDoc"
                                       x:Name="NeedRawString"/>
                         </StackPanel>
                     </toolkit:SettingsCard>
-                    
+
                     <toolkit:SettingsCard>
                         <toolkit:SettingsCard.Header>
-                            <ToggleSwitch HorizontalAlignment="Right" 
-                                          IsOn="{x:Bind ViewModel.NeedAutoRename,Mode=TwoWay}" 
+                            <ToggleSwitch HorizontalAlignment="Right"
+                                          IsOn="{x:Bind ViewModel.NeedAutoRename,Mode=TwoWay}"
                                           x:Name="NeedAutoRename"
                                           x:Uid="ms-resource:///JsonCSharpConverterPage/NeedAutoRename"/>
                         </toolkit:SettingsCard.Header>
-                        
+
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <CheckBox IsEnabled="{Binding ElementName=NeedAutoRename,Path=IsOn}" 
-                                      IsChecked="{x:Bind ViewModel.NeedAutoFrontName,Mode=TwoWay}" 
+                            <CheckBox IsEnabled="{Binding ElementName=NeedAutoRename,Path=IsOn}"
+                                      IsChecked="{x:Bind ViewModel.NeedAutoFrontName,Mode=TwoWay}"
                                       x:Name="AutoAddToFront">
-                                <TextBox x:Name="FrontContent" 
-                                         IsEnabled="{Binding ElementName=AutoAddToFront,Path=IsChecked}" 
-                                         Text="{x:Bind ViewModel.AutoFrontName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                                <TextBox x:Name="FrontContent"
+                                         IsEnabled="{Binding ElementName=AutoAddToFront,Path=IsChecked}"
+                                         Text="{x:Bind ViewModel.AutoFrontName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                          x:Uid="ms-resource:///JsonCSharpConverterPage/FrontContent"/>
                             </CheckBox>
-                            
-                            <CheckBox IsEnabled="{Binding ElementName=NeedAutoRename,Path=IsOn}" 
-                                      IsChecked="{x:Bind ViewModel.NeedAutoReplace,Mode=TwoWay}" 
+
+                            <CheckBox IsEnabled="{Binding ElementName=NeedAutoRename,Path=IsOn}"
+                                      IsChecked="{x:Bind ViewModel.NeedAutoReplace,Mode=TwoWay}"
                                       x:Name="AutoReplace">
-                                <TextBox x:Name="ReplaceContent" 
-                                         IsEnabled="{Binding ElementName=AutoReplace,Path=IsChecked}" 
-                                         Text="{x:Bind ViewModel.AutoReplace,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                                <TextBox x:Name="ReplaceContent"
+                                         IsEnabled="{Binding ElementName=AutoReplace,Path=IsChecked}"
+                                         Text="{x:Bind ViewModel.AutoReplace,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                          x:Uid="ms-resource:///JsonCSharpConverterPage/ReplaceContent"/>
                             </CheckBox>
                         </StackPanel>
                     </toolkit:SettingsCard>
-                    
+
                     <toolkit:SettingsCard>
                         <toolkit:SettingsCard.Header>
-                            <ToggleSwitch HorizontalAlignment="Right" 
-                                          IsOn="{x:Bind ViewModel.NeedClassExname,Mode=TwoWay}" 
+                            <ToggleSwitch HorizontalAlignment="Right"
+                                          IsOn="{x:Bind ViewModel.NeedClassExname,Mode=TwoWay}"
                                           x:Uid="ms-resource:///JsonCSharpConverterPage/NeedExName"
                                           x:Name="NeedExname"/>
                         </toolkit:SettingsCard.Header>
-                        
-                        <TextBox Text="{x:Bind ViewModel.ClassExname,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
-                                 IsEnabled="{Binding ElementName=NeedExname,Path=IsOn}" 
+
+                        <TextBox Text="{x:Bind ViewModel.ClassExname,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding ElementName=NeedExname,Path=IsOn}"
                                  x:Uid="ms-resource:///JsonCSharpConverterPage/ExName"
                                  x:Name="ExName"/>
                     </toolkit:SettingsCard>

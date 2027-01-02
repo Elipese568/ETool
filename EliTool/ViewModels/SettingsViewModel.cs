@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Reflection;
 using System.Windows.Input;
 
@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using EliTool.Contracts.Services;
 using EliTool.Helpers;
+using EliTool.Views;
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -33,6 +34,37 @@ public partial class SettingsViewModel : ObservableRecipient
         {
             _themeSelectorService.SetThemeAsync((ElementTheme)value);
             OnPropertyChanged(nameof(ElementTheme));
+        }
+    }
+
+    /// <summary>深色主题下是否显示 Aurora 背景光晕；默认关（LocalSettings 无值时返回 false）。</summary>
+    public bool DarkBackgroundGradientEnabled
+    {
+        get
+        {
+            try
+            {
+                return ApplicationData.Current.LocalSettings.Values.TryGetValue(ShellPage.DarkBackgroundGradientSettingKey, out var value)
+                       && value is bool enabled && enabled;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+        set
+        {
+            try
+            {
+                ApplicationData.Current.LocalSettings.Values[ShellPage.DarkBackgroundGradientSettingKey] = value;
+            }
+            catch (Exception)
+            {
+                // 设置写入失败时仍让当前会话的开关生效。
+            }
+
+            OnPropertyChanged(nameof(DarkBackgroundGradientEnabled));
+            ShellPage.Instance?.SetDarkBackgroundGradientEnabled(value);
         }
     }
 

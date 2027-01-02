@@ -9,30 +9,28 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="32,20,32,40" Spacing="20" MaxWidth="1100" HorizontalAlignment="Stretch">
-                <Grid ColumnSpacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Image Width="56" Height="56" VerticalAlignment="Top" Stretch="Uniform"
-                           Source="ms-appx:///Assets/Control/Image/WindowsExperience.png"/>
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" Source="ms-appx:///Assets/Control/Image/WindowsExperience.png" />
+                    </Border>
                     <StackPanel Grid.Column="1" Spacing="4">
-                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}"/>
-                        <TextBlock Text="{x:Bind ViewModel.PageSubtitle}" Style="{StaticResource BodyTextBlockStyle}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource AuroraPageTitleStyle}"/>
+                        <TextBlock Text="{x:Bind ViewModel.PageSubtitle}" Style="{StaticResource AuroraPageSubtitleStyle}" TextWrapping="Wrap"/>
                     </StackPanel>
                     <Button Grid.Column="2" VerticalAlignment="Top" Content="{x:Bind ViewModel.RefreshText}" Click="RefreshButton_Click"/>
                 </Grid>
 
-                <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
-                        CornerRadius="8" Padding="16,12">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{x:Bind ViewModel.LocalOnlyNote}" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}"/>
-                        <TextBlock Text="{x:Bind ViewModel.RestoreNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-                        <TextBlock Text="{x:Bind ViewModel.RestartNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock Text="{x:Bind ViewModel.RestoreNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource AuroraTextSecondaryBrush}"/>
+                        <TextBlock Text="{x:Bind ViewModel.RestartNote}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource AuroraTextSecondaryBrush}"/>
                     </StackPanel>
                 </Border>
 
@@ -49,9 +47,7 @@
                                     </ItemsRepeater.Layout>
                                     <ItemsRepeater.ItemTemplate>
                                         <DataTemplate x:DataType="viewmodels:WindowsExperienceItemViewModel">
-                                            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
-                                                    CornerRadius="8" Padding="16,14">
+                                            <Border Style="{StaticResource AuroraCardStyle}">
                                                 <Grid RowSpacing="10">
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto"/>
@@ -65,13 +61,12 @@
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}"
                                                                    TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                                        <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                                                CornerRadius="12" Padding="10,4" VerticalAlignment="Center">
+                                                        <Border Style="{StaticResource AuroraCardSecondaryStyle}" Grid.Column="1" VerticalAlignment="Center">
                                                             <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" FontSize="12"/>
                                                         </Border>
                                                     </Grid>
                                                     <TextBlock Grid.Row="1" Text="{x:Bind Description}" Style="{StaticResource BodyTextBlockStyle}"
-                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                                                               Foreground="{ThemeResource AuroraTextSecondaryBrush}" TextWrapping="Wrap"/>
                                                     <Grid Grid.Row="2" ColumnSpacing="10">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*"/>

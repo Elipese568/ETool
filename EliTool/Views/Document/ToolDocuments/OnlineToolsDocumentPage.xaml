@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.Document.OnlineToolsDocumentPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,11 +6,12 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid x:Name="ContentArea" Padding="10">
-        <StackPanel Spacing="10">
+    <Grid x:Name="ContentArea">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Style="{StaticResource AuroraPageRootStyle}">
             <StackPanel>
-                <TextBlock Style="{ThemeResource TitleTextBlockStyle}">动态工具文档</TextBlock>
-                <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}">最后修改于2023/9/17</TextBlock>
+                <TextBlock Style="{StaticResource AuroraPageTitleStyle}">动态工具文档</TextBlock>
+                <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}">最后修改于2023/9/17</TextBlock>
             </StackPanel>
 
             <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}">概述</TextBlock>
@@ -32,10 +33,10 @@
             <TextBlock>这样的提示用于提示用户这个工具为在线工具，如无此提示，虽有可能是在线工具，但也可能是其他类型工具</TextBlock>
 
             <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}">总结</TextBlock>
-            <Grid BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+            <Grid BorderBrush="{ThemeResource AuroraBorderBrush}"
                   BorderThickness="1"
                   CornerRadius="{ThemeResource GridViewItemCornerRadius}"
-                  Background="{ThemeResource LayerFillColorDefaultBrush}"
+                  Background="{ThemeResource AuroraCardSecondaryBackgroundBrush}"
                   RowSpacing="20" ColumnSpacing="20" Padding="8">
                 <Grid.RowDefinitions>
                     <RowDefinition/>
@@ -49,40 +50,40 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Border -->
-                <Border Grid.Row="0" 
-                        Height="1" 
-                        Margin="-8" 
-                        VerticalAlignment="Bottom" 
-                        Grid.ColumnSpan="3" 
-                        BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+                <Border Grid.Row="0"
+                        Height="1"
+                        Margin="-8"
+                        VerticalAlignment="Bottom"
+                        Grid.ColumnSpan="3"
+                        BorderBrush="{ThemeResource AuroraBorderBrush}"
                         BorderThickness="1"/>
-                <Border Grid.Row="1" 
-                        Height="1" 
-                        Margin="-8" 
-                        VerticalAlignment="Bottom" 
-                        Grid.ColumnSpan="3" 
-                        BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+                <Border Grid.Row="1"
+                        Height="1"
+                        Margin="-8"
+                        VerticalAlignment="Bottom"
+                        Grid.ColumnSpan="3"
+                        BorderBrush="{ThemeResource AuroraBorderBrush}"
                         BorderThickness="1"/>
-                <Border Grid.RowSpan="3" 
+                <Border Grid.RowSpan="3"
                         Grid.Column="0"
-                        Width="1" 
-                        Margin="-8" 
+                        Width="1"
+                        Margin="-8"
                         HorizontalAlignment="Right"
-                        BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+                        BorderBrush="{ThemeResource AuroraBorderBrush}"
                         BorderThickness="1"/>
-                <Border Grid.RowSpan="3" 
+                <Border Grid.RowSpan="3"
                         Grid.Column="1"
-                        Width="1" 
-                        Margin="-8" 
+                        Width="1"
+                        Margin="-8"
                         HorizontalAlignment="Right"
-                        BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+                        BorderBrush="{ThemeResource AuroraBorderBrush}"
                         BorderThickness="1"/>
-                <Border Grid.RowSpan="3" 
+                <Border Grid.RowSpan="3"
                         Grid.Column="2"
-                        Width="1" 
-                        Margin="-8" 
+                        Width="1"
+                        Margin="-8"
                         HorizontalAlignment="Right"
-                        BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" 
+                        BorderBrush="{ThemeResource AuroraBorderBrush}"
                         BorderThickness="1"/>
 
                 <!-- Row 0 -->
@@ -102,5 +103,6 @@
                 <FontIcon Grid.Row="2" Grid.Column="2" Glyph="&#xEC61;" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
             </Grid>
         </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

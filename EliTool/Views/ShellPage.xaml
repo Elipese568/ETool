@@ -5,9 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:helpers="using:EliTool.Helpers"
-    xmlns:behaviors="using:EliTool.Behaviors"
     xmlns:models="using:EliTool.Models"
-    xmlns:i="using:Microsoft.Xaml.Interactivity"
     Loaded="OnLoaded">
     <Page.Resources>
         <ResourceDictionary>
@@ -20,9 +18,13 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
             <DataTemplate x:Key="All-SearchItem" x:DataType="models:ToolInfo">
-                <Grid Padding="16">
-                    <Image Height="20" Width="20" Source="{x:Bind HeaderImageSource}" HorizontalAlignment="Left"/>
-                    <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="{x:Bind Title}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <Grid Padding="12,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Height="20" Width="20" Source="{x:Bind HeaderImageSource}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Margin="10,0,0,0" Style="{ThemeResource BodyTextBlockStyle}" Text="{x:Bind Title}" VerticalAlignment="Center" />
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="Segmented-SearchItem" x:DataType="models:ToolInfo">
@@ -58,24 +60,18 @@
             IsSettingsVisible="True"
             ExpandedModeThresholdWidth="1280"
             DisplayModeChanged="NavigationViewControl_DisplayModeChanged"
-            Header="{x:Bind ((ContentControl)ViewModel.Selected).Content, Mode=OneWay}"
             x:FieldModifier="public">
+            <!--  页面自带标题区，shell 不再重复显示 NavigationView Header（消除双标题）  -->
             <NavigationView.AutoSuggestBox>
                 <AutoSuggestBox PlaceholderText="{helpers:ResourceMarkup ResourceKey=Shell_SearchBox_PlaceholderText}"
                                 QueryIcon="Find"
+                                Margin="0,0,0,8"
                                 QuerySubmitted="AutoSuggestBox_QuerySubmitted"
                                 TextChanged="AutoSuggestBox_TextChanged"
                                 ItemTemplate="{x:Bind GetItemTemplate()}">
                 </AutoSuggestBox>
             </NavigationView.AutoSuggestBox>
             <NavigationView.MenuItems>
-                <!--
-                TODO: Update item titles by updating <x:Uid>.Content entries in Strings/en-us/Resources.resw.
-                https://docs.microsoft.com/windows/uwp/app-resources/localize-strings-ui-manifest#refer-to-a-string-resource-identifier-from-xaml
-            
-                TODO: Update item icons by updating FontIcon.Glyph properties.
-                https://docs.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font#icon-list
-                -->
                 <NavigationViewItem x:Uid="Shell_Main" helpers:NavigationHelper.NavigateTo="EliTool.ViewModels.MainViewModel">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/ETool.png"/>
@@ -103,30 +99,35 @@
                 </NavigationViewItem>
                 <NavigationViewItemSeparator/>
             </NavigationView.MenuItems>
-            <NavigationView.HeaderTemplate>
-                <DataTemplate>
-                    <Grid>
-                        <TextBlock
-                            Text="{Binding}"
-                            Style="{ThemeResource TitleTextBlockStyle}" />
-                    </Grid>
-                </DataTemplate>
-            </NavigationView.HeaderTemplate>
-            <i:Interaction.Behaviors>
-                <behaviors:NavigationViewHeaderBehavior
-                    DefaultHeader="{x:Bind ((ContentControl)ViewModel.Selected).Content, Mode=OneWay}">
-                    <behaviors:NavigationViewHeaderBehavior.DefaultHeaderTemplate>
-                        <DataTemplate>
-                            <Grid>
-                                <TextBlock
-                                    Text="{Binding}"
-                                    Style="{ThemeResource TitleTextBlockStyle}" />
-                            </Grid>
-                        </DataTemplate>
-                    </behaviors:NavigationViewHeaderBehavior.DefaultHeaderTemplate>
-                </behaviors:NavigationViewHeaderBehavior>
-            </i:Interaction.Behaviors>
-            <Grid Padding="{StaticResource NavigationViewPageContentMargin}">
+
+            <!--  主内容区：Aurora 页面底色 + 顶部品牌光晕；页面自身负责页边距  -->
+                <Grid Background="{ThemeResource AuroraPageBackgroundBrush}">
+
+                <Grid x:Name="AuroraGlowPrimary"
+                      IsHitTestVisible="False"
+                      VerticalAlignment="Top"
+                      Height="380"
+                      Visibility="Collapsed">
+                    <Grid.Background>
+                        <RadialGradientBrush Center="0.12,0" GradientOrigin="0.12,0" RadiusX="0.75" RadiusY="1.1">
+                            <GradientStop Color="{ThemeResource AuroraGlowPrimaryColor}" Offset="0" />
+                            <GradientStop Color="#003D8BF2" Offset="1" />
+                        </RadialGradientBrush>
+                    </Grid.Background>
+                </Grid>
+                <Grid x:Name="AuroraGlowSecondary"
+                      IsHitTestVisible="False"
+                      VerticalAlignment="Top"
+                      Height="380"
+                      Visibility="Collapsed">
+                    <Grid.Background>
+                        <RadialGradientBrush Center="0.88,0" GradientOrigin="0.88,0" RadiusX="0.7" RadiusY="1.0">
+                            <GradientStop Color="{ThemeResource AuroraGlowSecondaryColor}" Offset="0" />
+                            <GradientStop Color="#005E62E8" Offset="1" />
+                        </RadialGradientBrush>
+                    </Grid.Background>
+                </Grid>
+
                 <Frame x:Name="NavigationFrame">
                     <Frame.ContentTransitions>
                         <TransitionCollection>
