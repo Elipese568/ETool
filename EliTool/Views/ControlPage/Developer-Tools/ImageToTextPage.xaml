@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
     xmlns:viewmodels="using:EliTool.ViewModels"
     d:DataContext="{d:DesignInstance Type=viewmodels:ImageToTextViewModel}"
     mc:Ignorable="d"
@@ -284,6 +285,20 @@
                             TextWrapping="Wrap"
                             Visibility="{x:Bind ViewModel.ResultEmptyVisibility, Mode=OneWay}" />
 
+                        <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.ResultViewSelectorVisibility, Mode=OneWay}">
+                            <TextBlock
+                                Text="结果视图"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <toolkit:Segmented
+                                x:Name="ResultViewSegmented"
+                                HorizontalAlignment="Left"
+                                SelectedIndex="0"
+                                SelectionChanged="ResultViewSegmented_SelectionChanged">
+                                <toolkit:SegmentedItem Content="纯文本" ToolTipService.ToolTip="查看完整 OCR 文本与逐行结果" />
+                                <toolkit:SegmentedItem Content="表格" ToolTipService.ToolTip="按 OCR 行的坐标聚类重建简单表格，并导出 Markdown / CSV" />
+                            </toolkit:Segmented>
+                        </StackPanel>
+
                         <!--  完整文本：只读、可选中、可 Ctrl+C，也提供“复制全部”按钮  -->
                         <TextBox
                             x:Name="ResultTextBox"
@@ -297,10 +312,10 @@
                             ScrollViewer.VerticalScrollBarVisibility="Auto"
                             Text="{x:Bind ViewModel.ResultText, Mode=OneWay}"
                             TextWrapping="Wrap"
-                            Visibility="{x:Bind ViewModel.ResultVisibility, Mode=OneWay}" />
+                            Visibility="{x:Bind ViewModel.TextResultVisibility, Mode=OneWay}" />
 
                         <!--  逐行列表：每行可单独复制  -->
-                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ResultLinesVisibility, Mode=OneWay}">
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.TextResultLinesVisibility, Mode=OneWay}">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -361,6 +376,54 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
+
+                        <!--  表格：由 OCR 行坐标聚类重建（简单表格） -->
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.TableResultVisibility, Mode=OneWay}">
+                            <TextBlock
+                                Text="{x:Bind ViewModel.TableSummary, Mode=OneWay}"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.TableHint, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                            <TextBox
+                                x:Name="TablePreviewTextBox"
+                                MinHeight="160"
+                                MaxHeight="380"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="OCR 表格 Markdown 预览"
+                                FontFamily="Consolas"
+                                FontSize="13"
+                                IsReadOnly="True"
+                                IsSpellCheckEnabled="False"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Text="{x:Bind ViewModel.TablePreviewText, Mode=OneWay}"
+                                TextWrapping="NoWrap"
+                                Visibility="{x:Bind ViewModel.TablePreviewVisibility, Mode=OneWay}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.TablePreviewVisibility, Mode=OneWay}">
+                                <Button
+                                    x:Name="CopyTableMarkdownButton"
+                                    AutomationProperties.Name="复制表格 Markdown"
+                                    Click="CopyTableMarkdownButton_Click"
+                                    Content="复制 Markdown"
+                                    ToolTipService.ToolTip="把重建的表格复制为 Markdown 表格文本" />
+                                <Button
+                                    x:Name="CopyTableCsvButton"
+                                    AutomationProperties.Name="复制表格 CSV"
+                                    Click="CopyTableCsvButton_Click"
+                                    Content="复制 CSV"
+                                    ToolTipService.ToolTip="把重建的表格复制为带引号的 CSV 文本" />
+                                <Button
+                                    x:Name="SaveTableCsvButton"
+                                    AutomationProperties.Name="另存表格 CSV"
+                                    Click="SaveTableCsvButton_Click"
+                                    Content="另存 CSV…"
+                                    ToolTipService.ToolTip="把表格保存为 UTF-8 BOM 的 CSV 文件" />
+                            </StackPanel>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -393,7 +456,7 @@
                         <TextBlock
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Text="限制：只输出文字，不保留表格、版面或坐标；手写、艺术字、竖排文字、低清晰度或复杂背景的图片识别率有限。Windows OCR 本身不能中途取消，点击“取消”会在当前识别步骤完成后丢弃结果。"
+                            Text="限制：表格模式按 OCR 行的坐标聚类，仅适合简单表格；合并单元格、多行单元格、多栏或竖排可能误判，复杂版面请使用纯文本。手写、艺术字、低清晰度或复杂背景的图片识别率有限。Windows OCR 本身不能中途取消，点击“取消”会在当前识别步骤完成后丢弃结果。"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
