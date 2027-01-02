@@ -90,6 +90,31 @@
           "Subtitle": "Pick colors from images or parse color values and convert HEX, RGB, HSL and more",
           "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
           "PageViewModel": "EliTool.ViewModels.ColorPickerViewModel"
+        },
+        {
+          "Title": "Image to text",
+          "Subtitle": "Recognize text in images with the local Windows OCR engine",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageToText.png",
+          "PageViewModel": "EliTool.ViewModels.ImageToTextViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "LanguageTools",
+      "Title": "Language & translation",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+      "ToolInfos": [
+        {
+          "Title": "Translation compare",
+          "Subtitle": "Call OpenAI-compatible and Ollama endpoints side by side with prompt presets and glossary",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationCompareViewModel"
+        },
+        {
+          "Title": "Translation library & dictionary",
+          "Subtitle": "Review translation history, vocabulary and an English dictionary; export CSV or Anki",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationHistory.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationLibraryViewModel"
         }
       ]
     },

@@ -19,6 +19,9 @@ Elipese Tool Gallery — 一个基于 WinUI 3 的 Windows 桌面小工具箱。�
 | 开发人员工具 | 简繁转换 | 使用 Windows LCMapStringEx 离线简繁互转，支持自动/简→繁/繁→简 |
 | 开发人员工具 | 短语模板沙盒 | 手动展开 19 个日期/时间/UUID/剪贴板等宏，实时预览，不注册全局热键 |
 | 图片与识别 | 取色与色值转换 | 从图片取色或解析 HEX/RGB/HSL，输出 HEX/RGB/RGBA/HEX_0x/HSL/HSV/CMYK/DEC 8 种格式 |
+| 语言与翻译 | 多引擎翻译对照 | OpenAI 兼容接口与 Ollama 并排翻译，提示词预设（精准/学术/口语/代码/润色）、≤120 条术语表、取消/超时 |
+| 语言与翻译 | 翻译记录与词典 | 本地翻译历史（可选保存）、生词本、CSV/Anki 导出、Free Dictionary API 英文词典（手动查询） |
+| 图片与识别 | 图片转文字 | Windows 本地 OCR，图片选择/剪贴板粘贴、语言选择、行/段落结果与复制 |
 | Windows 体验 | Windows 体验整理 | 按类别关闭 Windows 的推荐内容、提示和个性化体验；共 9 项，操作 HKCU 的 12 个 DWORD 值，可逐项关闭或恢复 |
 
 工具入口包括首页卡片、侧栏分类与全局搜索。界面支持浅色 / 深色主题以及简体中文 / English。

@@ -90,6 +90,31 @@
           "Subtitle": "从图片取色或解析色值，转换 HEX / RGB / HSL 等格式",
           "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
           "PageViewModel": "EliTool.ViewModels.ColorPickerViewModel"
+        },
+        {
+          "Title": "图片转文字",
+          "Subtitle": "用 Windows 本地 OCR 从图片中识别文字",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageToText.png",
+          "PageViewModel": "EliTool.ViewModels.ImageToTextViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "LanguageTools",
+      "Title": "语言与翻译",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+      "ToolInfos": [
+        {
+          "Title": "多引擎翻译对照",
+          "Subtitle": "同时调用 OpenAI 兼容接口与 Ollama 对照译文，并支持提示词预设与术语表",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationCompareViewModel"
+        },
+        {
+          "Title": "翻译记录与词典",
+          "Subtitle": "查看翻译历史、生词本与英文词典，支持 CSV / Anki 导出",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationHistory.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationLibraryViewModel"
         }
       ]
     },

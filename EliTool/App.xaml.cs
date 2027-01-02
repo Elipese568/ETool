@@ -108,6 +108,12 @@ public partial class App : Application
             services.AddTransient<Views.ControlPage.DeveloperTools.CalculatorPage>();
             services.AddTransient<ColorPickerViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.ColorPickerPage>();
+            services.AddTransient<ImageToTextViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ImageToTextPage>();
+            services.AddTransient<TranslationLibraryViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.TranslationLibraryPage>();
+            services.AddTransient<TranslationCompareViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.TranslationComparePage>();
             services.AddTransient<SnippetSandboxViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.SnippetSandboxPage>();
             services.AddTransient<ChineseScriptViewModel>();
@@ -147,6 +153,9 @@ public partial class App : Application
         ser.AddDependence<TimestampConverterViewModel, Views.ControlPage.DeveloperTools.TimestampConverterPage>();
         ser.AddDependence<CalculatorViewModel, Views.ControlPage.DeveloperTools.CalculatorPage>();
         ser.AddDependence<ColorPickerViewModel, Views.ControlPage.DeveloperTools.ColorPickerPage>();
+        ser.AddDependence<ImageToTextViewModel, Views.ControlPage.DeveloperTools.ImageToTextPage>();
+        ser.AddDependence<TranslationLibraryViewModel, Views.ControlPage.DeveloperTools.TranslationLibraryPage>();
+        ser.AddDependence<TranslationCompareViewModel, Views.ControlPage.DeveloperTools.TranslationComparePage>();
         ser.AddDependence<SnippetSandboxViewModel, Views.ControlPage.DeveloperTools.SnippetSandboxPage>();
         ser.AddDependence<ChineseScriptViewModel, Views.ControlPage.DeveloperTools.ChineseScriptPage>();
         ser.AddDependence<FileHashViewModel, Views.ControlPage.DeveloperTools.FileHashPage>();
