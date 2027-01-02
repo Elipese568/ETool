@@ -96,6 +96,24 @@
           "Subtitle": "用 Windows 本地 OCR 从图片中识别文字",
           "HeaderImage": "ms-appx:///Assets/Control/Image/ImageToText.png",
           "PageViewModel": "EliTool.ViewModels.ImageToTextViewModel"
+        },
+        {
+          "Title": "图片标注",
+          "Subtitle": "矩形、箭头、文字、高亮、马赛克等标注，支持撤销与 PNG 导出",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageAnnotate.png",
+          "PageViewModel": "EliTool.ViewModels.ImageAnnotateViewModel"
+        },
+        {
+          "Title": "拼图工作台",
+          "Subtitle": "将最多 9 张图片拼成竖排、横排或网格，调整间距、圆角与背景",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Collage.png",
+          "PageViewModel": "EliTool.ViewModels.CollageViewModel"
+        },
+        {
+          "Title": "图片查看器",
+          "Subtitle": "浏览同级图片，缩放、平移并切换上一张 / 下一张",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageViewer.png",
+          "PageViewModel": "EliTool.ViewModels.ImageViewerViewModel"
         }
       ]
     },

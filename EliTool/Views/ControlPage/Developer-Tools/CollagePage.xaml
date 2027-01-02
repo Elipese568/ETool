@@ -1,0 +1,419 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.CollagePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:CollageViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="拼图工作台图标"
+                        Source="ms-appx:///Assets/Control/Image/Collage.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：提示 / 成功 / 错误  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsClosable="True"
+                    IsOpen="False"
+                    Severity="Informational" />
+
+                <!--  图片列表  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="图片" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.ImageCountText, Mode=OneWay}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}" />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="添加图片"
+                                Click="AddImagesButton_Click"
+                                Content="添加图片…"
+                                IsEnabled="{x:Bind ViewModel.CanAddImages, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="选择一个或多个本地图片（最多 9 张）" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="清空图片列表"
+                                Click="ClearImagesButton_Click"
+                                Content="清空"
+                                IsEnabled="{x:Bind ViewModel.CanClearImages, Mode=OneWay}"
+                                ToolTipService.ToolTip="清空图片列表（不会删除原图文件）" />
+                        </Grid>
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LimitText, Mode=OneWay}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.EmptyImagesText}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.EmptyImagesVisibility, Mode=OneWay}" />
+
+                        <ListView
+                            x:Name="ImageList"
+                            MaxHeight="430"
+                            AutomationProperties.Name="已添加的图片列表"
+                            IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                            ItemsSource="{x:Bind ViewModel.Images, Mode=OneWay}"
+                            SelectionMode="None"
+                            Visibility="{x:Bind ViewModel.ImagesVisibility, Mode=OneWay}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:CollageImageItem">
+                                    <Grid Padding="0,6" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            Width="64"
+                                            Height="64"
+                                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="4">
+                                            <Image
+                                                AutomationProperties.Name="{x:Bind Name}"
+                                                Source="{x:Bind Thumbnail}"
+                                                Stretch="UniformToFill" />
+                                        </Border>
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="2">
+                                            <TextBlock
+                                                Text="{x:Bind Name}"
+                                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Text="{x:Bind DetailText, Mode=OneWay}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            Orientation="Horizontal"
+                                            Spacing="6">
+                                            <Button
+                                                AutomationProperties.Name="旋转 90 度"
+                                                Click="RotateImageButton_Click"
+                                                Content="旋转 90°"
+                                                ToolTipService.ToolTip="顺时针旋转这张图片 90°" />
+                                            <Button
+                                                AutomationProperties.Name="上移"
+                                                Click="MoveImageUpButton_Click"
+                                                Content="上移"
+                                                ToolTipService.ToolTip="把这张图片前移一位" />
+                                            <Button
+                                                AutomationProperties.Name="下移"
+                                                Click="MoveImageDownButton_Click"
+                                                Content="下移"
+                                                ToolTipService.ToolTip="把这张图片后移一位" />
+                                            <Button
+                                                AutomationProperties.Name="移除图片"
+                                                Click="RemoveImageButton_Click"
+                                                Content="移除"
+                                                ToolTipService.ToolTip="从列表移除（不会删除原图文件）" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <!--  布局与样式  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="布局与样式" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="16" RowSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Spacing="4">
+                                    <TextBlock
+                                        Text="布局"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ComboBox
+                                        x:Name="LayoutComboBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        AutomationProperties.Name="拼图布局"
+                                        ItemsSource="{x:Bind ViewModel.LayoutOptions, Mode=OneWay}"
+                                        SelectedIndex="{x:Bind ViewModel.SelectedLayoutIndex, Mode=OneWay}"
+                                        SelectionChanged="LayoutComboBox_SelectionChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock
+                                        Text="背景"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ComboBox
+                                        x:Name="BackgroundComboBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        AutomationProperties.Name="拼图背景"
+                                        ItemsSource="{x:Bind ViewModel.BackgroundOptions, Mode=OneWay}"
+                                        SelectedIndex="{x:Bind ViewModel.SelectedBackgroundIndex, Mode=OneWay}"
+                                        SelectionChanged="BackgroundComboBox_SelectionChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="4">
+                                    <TextBlock
+                                        Text="投影"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ToggleSwitch
+                                        x:Name="ShadowToggleSwitch"
+                                        AutomationProperties.Name="图片投影"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        IsOn="{x:Bind ViewModel.DropShadow, Mode=TwoWay}"
+                                        OffContent="关"
+                                        OnContent="开" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Spacing="4">
+                                    <TextBlock
+                                        Text="间距"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ComboBox
+                                        x:Name="GapComboBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        AutomationProperties.Name="图片间距"
+                                        ItemsSource="{x:Bind ViewModel.GapOptions, Mode=OneWay}"
+                                        SelectedIndex="{x:Bind ViewModel.SelectedGapIndex, Mode=OneWay}"
+                                        SelectionChanged="GapComboBox_SelectionChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                                    <TextBlock
+                                        Text="内边距"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ComboBox
+                                        x:Name="PaddingComboBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        AutomationProperties.Name="画布内边距"
+                                        ItemsSource="{x:Bind ViewModel.PaddingOptions, Mode=OneWay}"
+                                        SelectedIndex="{x:Bind ViewModel.SelectedPaddingIndex, Mode=OneWay}"
+                                        SelectionChanged="PaddingComboBox_SelectionChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="2" Spacing="4">
+                                    <TextBlock
+                                        Text="圆角"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <ComboBox
+                                        x:Name="CornerRadiusComboBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                        AutomationProperties.Name="图片圆角"
+                                        ItemsSource="{x:Bind ViewModel.CornerRadiusOptions, Mode=OneWay}"
+                                        SelectedIndex="{x:Bind ViewModel.SelectedCornerRadiusIndex, Mode=OneWay}"
+                                        SelectionChanged="CornerRadiusComboBox_SelectionChanged" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  实时预览与导出  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="实时预览" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="画布尺寸"
+                                Text="{x:Bind ViewModel.CanvasSummaryText, Mode=OneWay}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}" />
+                        </Grid>
+
+                        <Border
+                            Height="540"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <Grid>
+                                <canvas:CanvasControl
+                                    x:Name="PreviewCanvas"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    AutomationProperties.Name="拼图实时预览画布"
+                                    ClearColor="Transparent"
+                                    CreateResources="PreviewCanvas_CreateResources"
+                                    Draw="PreviewCanvas_Draw"
+                                    UseSharedDevice="True" />
+                                <TextBlock
+                                    Margin="24"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    IsHitTestVisible="False"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.EmptyPreviewText}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ViewModel.EmptyPreviewVisibility, Mode=OneWay}" />
+                                <ProgressRing
+                                    Width="36"
+                                    Height="36"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LayoutSummaryText, Mode=OneWay}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                AutomationProperties.Name="另存 PNG"
+                                Click="ExportButton_Click"
+                                Content="另存 PNG…"
+                                IsEnabled="{x:Bind ViewModel.CanExport, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="选择保存位置并写入 PNG；不会修改原图" />
+                            <Button
+                                AutomationProperties.Name="复制图像"
+                                Click="CopyImageButton_Click"
+                                Content="复制图像"
+                                IsEnabled="{x:Bind ViewModel.CanExport, Mode=OneWay}"
+                                ToolTipService.ToolTip="把合成结果作为位图写入剪贴板" />
+                            <ProgressRing
+                                Width="20"
+                                Height="20"
+                                VerticalAlignment="Center"
+                                IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="导出时重新读取原图，并再次校验画布上限"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  规则说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="布局与上限约定" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Text="垂直排列：所有图片使用同一列宽（取各图旋转后最大宽度，超限时等比缩小），高度按各自旋转后的宽高比换算。水平排列：所有图片使用同一行高，宽度按比例换算。网格：2/3/4 列上限，实际列数取 min(列数上限, 图片张数)，行数 = ceil(张数 ÷ 列数)，最后一行左对齐；每张图在方格内等比 contain 居中，不裁剪、不拉伸。"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="每张图片都可单独顺时针旋转 90°，旋转后宽高互换并重新参与布局。画布上限：最长边 8000 像素、总像素 3200 万；自然尺寸超限时会缩小参考尺寸，间距与内边距保持不变。添加时按文件头读取尺寸并遵循 EXIF 方向，单张上限 16 MP、单边 16384 像素、文件 32 MB，所有图片合计 144 MP；添加后若源文件被替换（尺寸变化）导出会拒绝并提示。"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="内存保护：列表只保留最长边 1280 像素的预览位图；另存/复制时才从原文件逐张重新解码并绘制，单张解码后立即释放。导出前再次校验画布上限，超出时直接拒绝并说明。透明背景导出为真正的 alpha 透明，预览中显示棋盘格；阴影、圆角、渐变均在预览与导出中共用同一套绘制代码。全部处理在本机完成，不联网。"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -110,6 +110,12 @@ public partial class App : Application
             services.AddTransient<Views.ControlPage.DeveloperTools.ColorPickerPage>();
             services.AddTransient<ImageToTextViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.ImageToTextPage>();
+            services.AddTransient<ImageViewerViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ImageViewerPage>();
+            services.AddTransient<CollageViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.CollagePage>();
+            services.AddTransient<ImageAnnotateViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ImageAnnotatePage>();
             services.AddTransient<TranslationLibraryViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.TranslationLibraryPage>();
             services.AddTransient<TranslationCompareViewModel>();
@@ -154,6 +160,9 @@ public partial class App : Application
         ser.AddDependence<CalculatorViewModel, Views.ControlPage.DeveloperTools.CalculatorPage>();
         ser.AddDependence<ColorPickerViewModel, Views.ControlPage.DeveloperTools.ColorPickerPage>();
         ser.AddDependence<ImageToTextViewModel, Views.ControlPage.DeveloperTools.ImageToTextPage>();
+        ser.AddDependence<ImageViewerViewModel, Views.ControlPage.DeveloperTools.ImageViewerPage>();
+        ser.AddDependence<CollageViewModel, Views.ControlPage.DeveloperTools.CollagePage>();
+        ser.AddDependence<ImageAnnotateViewModel, Views.ControlPage.DeveloperTools.ImageAnnotatePage>();
         ser.AddDependence<TranslationLibraryViewModel, Views.ControlPage.DeveloperTools.TranslationLibraryPage>();
         ser.AddDependence<TranslationCompareViewModel, Views.ControlPage.DeveloperTools.TranslationComparePage>();
         ser.AddDependence<SnippetSandboxViewModel, Views.ControlPage.DeveloperTools.SnippetSandboxPage>();

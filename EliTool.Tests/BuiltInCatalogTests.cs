@@ -20,7 +20,7 @@ public class BuiltInCatalogTests
             .SelectMany(group => group.GetProperty("ToolInfos").EnumerateArray())
             .ToArray();
 
-        Assert.Equal(17, tools.Length);
+        Assert.Equal(20, tools.Length);
         Assert.All(tools, tool =>
         {
             Assert.False(string.IsNullOrWhiteSpace(tool.GetProperty("Title").GetString()));

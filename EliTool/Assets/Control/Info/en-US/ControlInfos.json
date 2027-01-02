@@ -96,6 +96,24 @@
           "Subtitle": "Recognize text in images with the local Windows OCR engine",
           "HeaderImage": "ms-appx:///Assets/Control/Image/ImageToText.png",
           "PageViewModel": "EliTool.ViewModels.ImageToTextViewModel"
+        },
+        {
+          "Title": "Image annotate",
+          "Subtitle": "Annotate images with shapes, text, highlights and blur; undo and export PNG",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageAnnotate.png",
+          "PageViewModel": "EliTool.ViewModels.ImageAnnotateViewModel"
+        },
+        {
+          "Title": "Collage studio",
+          "Subtitle": "Combine up to nine images with layouts, spacing, corners and backgrounds",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Collage.png",
+          "PageViewModel": "EliTool.ViewModels.CollageViewModel"
+        },
+        {
+          "Title": "Image viewer",
+          "Subtitle": "Browse sibling images with zoom, pan and previous/next navigation",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageViewer.png",
+          "PageViewModel": "EliTool.ViewModels.ImageViewerViewModel"
         }
       ]
     },
