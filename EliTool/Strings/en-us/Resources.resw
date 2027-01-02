@@ -321,4 +321,10 @@
   <data name="WindowsExperience_Item_TailoredExperiences_Description" xml:space="preserve">
     <value>Turns off tips, ads and suggestions tailored using diagnostic data.</value>
   </data>
+  <data name="Settings_DarkBackgroundGradient.Header" xml:space="preserve">
+    <value>Dark-mode background gradient</value>
+  </data>
+  <data name="Settings_DarkBackgroundGradient.Description" xml:space="preserve">
+    <value>Show the Aurora background glow in dark theme (off by default)</value>
+  </data>
 </root>

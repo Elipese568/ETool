@@ -378,4 +378,10 @@
   <data name="WindowsExperience_Item_TailoredExperiences_Description" xml:space="preserve">
     <value>关闭根据诊断数据为你定制的提示、广告和建议。</value>
   </data>
+  <data name="Settings_DarkBackgroundGradient.Header" xml:space="preserve">
+    <value>深色模式背景渐变</value>
+  </data>
+  <data name="Settings_DarkBackgroundGradient.Description" xml:space="preserve">
+    <value>在深色主题下显示 Aurora 品牌背景光晕（默认关闭）</value>
+  </data>
 </root>

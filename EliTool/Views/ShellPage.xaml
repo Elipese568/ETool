@@ -103,7 +103,11 @@
             <!--  主内容区：Aurora 页面底色 + 顶部品牌光晕；页面自身负责页边距  -->
                 <Grid Background="{ThemeResource AuroraPageBackgroundBrush}">
 
-                <Grid IsHitTestVisible="False" VerticalAlignment="Top" Height="380">
+                <Grid x:Name="AuroraGlowPrimary"
+                      IsHitTestVisible="False"
+                      VerticalAlignment="Top"
+                      Height="380"
+                      Visibility="Collapsed">
                     <Grid.Background>
                         <RadialGradientBrush Center="0.12,0" GradientOrigin="0.12,0" RadiusX="0.75" RadiusY="1.1">
                             <GradientStop Color="{ThemeResource AuroraGlowPrimaryColor}" Offset="0" />
@@ -111,7 +115,11 @@
                         </RadialGradientBrush>
                     </Grid.Background>
                 </Grid>
-                <Grid IsHitTestVisible="False" VerticalAlignment="Top" Height="380">
+                <Grid x:Name="AuroraGlowSecondary"
+                      IsHitTestVisible="False"
+                      VerticalAlignment="Top"
+                      Height="380"
+                      Visibility="Collapsed">
                     <Grid.Background>
                         <RadialGradientBrush Center="0.88,0" GradientOrigin="0.88,0" RadiusX="0.7" RadiusY="1.0">
                             <GradientStop Color="{ThemeResource AuroraGlowSecondaryColor}" Offset="0" />

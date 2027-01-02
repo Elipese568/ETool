@@ -22,7 +22,10 @@ public sealed partial class ShellPage : Page
 
     public static ShellPage Instance { get; private set; } = null!;
 
+    public const string DarkBackgroundGradientSettingKey = "AuroraDarkBackgroundGradient";
+
     private bool _catalogMenuInitialized;
+    private bool _darkBackgroundGradientEnabled;
 
     public ShellPage()
     {
@@ -38,7 +41,40 @@ public sealed partial class ShellPage : Page
         App.MainWindow.SetTitleBar(AppTitleBar);
         App.MainWindow.Activated += MainWindow_Activated;
         AppTitleBarText.Text = "AppDisplayName".GetLocalized();
+        ActualThemeChanged += ShellPage_ActualThemeChanged;
         Instance = this;
+        _darkBackgroundGradientEnabled = ReadDarkBackgroundGradientSetting();
+        UpdateAuroraGlowVisibility();
+    }
+
+    private void ShellPage_ActualThemeChanged(FrameworkElement sender, object args) => UpdateAuroraGlowVisibility();
+
+    /// <summary>从设置页即时应用深色背景光晕开关；只有深色主题且开关开启才显示。</summary>
+    public void SetDarkBackgroundGradientEnabled(bool enabled)
+    {
+        _darkBackgroundGradientEnabled = enabled;
+        UpdateAuroraGlowVisibility();
+    }
+
+    private static bool ReadDarkBackgroundGradientSetting()
+    {
+        try
+        {
+            return ApplicationData.Current.LocalSettings.Values.TryGetValue(DarkBackgroundGradientSettingKey, out var value)
+                   && value is bool enabled && enabled;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    private void UpdateAuroraGlowVisibility()
+    {
+        var visible = _darkBackgroundGradientEnabled && ActualTheme == ElementTheme.Dark;
+        var visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        if (AuroraGlowPrimary is not null) AuroraGlowPrimary.Visibility = visibility;
+        if (AuroraGlowSecondary is not null) AuroraGlowSecondary.Visibility = visibility;
     }
 
     private void OnLoaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
@@ -50,7 +86,8 @@ public sealed partial class ShellPage : Page
 
         NavigationViewControl.Header = null;
         AddCatalogToNavigation();
-
+        _darkBackgroundGradientEnabled = ReadDarkBackgroundGradientSetting();
+        UpdateAuroraGlowVisibility();
     }
 
     private void AddCatalogToNavigation()

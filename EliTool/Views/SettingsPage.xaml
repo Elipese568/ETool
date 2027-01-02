@@ -58,6 +58,14 @@
                 </ComboBox>
             </toolkit:SettingsCard>
 
+            <toolkit:SettingsCard x:Uid="Settings_DarkBackgroundGradient">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE790;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ToggleSwitch AutomationProperties.Name="深色模式背景渐变"
+                              IsOn="{x:Bind ViewModel.DarkBackgroundGradientEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </toolkit:SettingsCard>
+
             <toolkit:SettingsCard x:Uid="Settings_SearchItem_Type">
                 <toolkit:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xEA37;" />

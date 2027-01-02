@@ -1,4 +1,4 @@
-﻿using EliTool.Contracts.Services;
+using EliTool.Contracts.Services;
 using EliTool.Helpers;
 
 using Microsoft.UI.Xaml;
@@ -38,7 +38,8 @@ public class ThemeSelectorService : IThemeSelectorService
         {
             rootElement.RequestedTheme = Theme;
 
-            TitleBarHelper.UpdateTitleBar(Theme);
+            // Use the resolved theme after applying RequestedTheme so follow-system picks the real caption colors.
+            TitleBarHelper.UpdateTitleBar(rootElement.ActualTheme);
         }
 
         await Task.CompletedTask;
