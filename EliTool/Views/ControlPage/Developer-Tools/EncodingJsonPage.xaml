@@ -1,0 +1,215 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.EncodingJsonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:EncodingJsonViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="26"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            Glyph="&#xE943;" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入为温和提示，处理失败为错误，复制成功为成功  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational"
+                    CloseButtonClick="StatusBar_CloseButtonClick" />
+
+                <!--  输入区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox
+                                x:Name="OperationComboBox"
+                                Width="224"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="操作模式"
+                                Header="操作"
+                                SelectedIndex="0"
+                                SelectionChanged="OperationComboBox_SelectionChanged">
+                                <ComboBoxItem Content="Base64 编码" />
+                                <ComboBoxItem Content="Base64 解码" />
+                                <ComboBoxItem Content="URL 编码" />
+                                <ComboBoxItem Content="URL 解码" />
+                                <ComboBoxItem Content="URL 提取" />
+                                <ComboBoxItem Content="JSON 美化" />
+                                <ComboBoxItem Content="JSON 压缩" />
+                            </ComboBox>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="0,0,0,6"
+                                VerticalAlignment="Bottom"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="输入后即时预览；内容较长时点击“转换”。"
+                                TextWrapping="Wrap" />
+
+                            <StackPanel
+                                Grid.Column="2"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    AutomationProperties.Name="转换"
+                                    Click="ConvertButton_Click"
+                                    Content="转换"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="对当前输入执行所选操作" />
+                                <Button
+                                    AutomationProperties.Name="清空输入"
+                                    Click="ClearButton_Click"
+                                    Content="清空"
+                                    ToolTipService.ToolTip="清空输入与结果" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBox
+                            x:Name="InputBox"
+                            Height="200"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="输入文本"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Header="{x:Bind ViewModel.InputHeader, Mode=OneWay}"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="{x:Bind ViewModel.InputPlaceholder, Mode=OneWay}"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.DescriptionText, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  输出区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{x:Bind ViewModel.OutputHeader, Mode=OneWay}" />
+                            <Button
+                                Grid.Column="1"
+                                AutomationProperties.Name="复制结果"
+                                Click="CopyButton_Click"
+                                Content="复制"
+                                IsEnabled="{x:Bind ViewModel.HasOutput, Mode=OneWay}"
+                                ToolTipService.ToolTip="复制结果到剪贴板" />
+                        </Grid>
+
+                        <TextBox
+                            x:Name="OutputBox"
+                            Height="200"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="处理结果"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            IsReadOnly="True"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="{x:Bind ViewModel.OutputPlaceholder, Mode=OneWay}"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.OutputText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="全部处理都在本机完成，不联网，也不会上传输入内容。切换操作会保留输入并重新计算；输入超过 65,536 个字符时暂停即时预览，点击“转换”即可生成结果。复制与清空只影响本页与剪贴板。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

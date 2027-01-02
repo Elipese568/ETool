@@ -1,0 +1,274 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.ImageViewerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ImageViewerViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="图片查看器图标"
+                        Source="ms-appx:///Assets/Control/Image/ImageViewer.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Style="{StaticResource TitleTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PageTitle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：解码失败为 Error，降采样/多帧为 Informational，同级目录枚举失败为 Warning  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.IsStatusOpen, Mode=TwoWay}"
+                    Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                    Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay}"
+                    Title="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" />
+
+                <Border
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel>
+
+                        <!--  工具条：打开与同级切换在第一行，缩放相关在第二行，窄窗口也不会互相挤压  -->
+                        <StackPanel Padding="16,14" Spacing="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    Command="{x:Bind ViewModel.OpenCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanOpen, Mode=OneWay}"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="选择一张本机图片，同时载入所在文件夹的受支持图片列表">
+                                    <TextBlock Text="打开图片…" />
+                                </Button>
+                                <Border
+                                    Width="1"
+                                    Height="24"
+                                    Margin="4,0"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Button
+                                    Command="{x:Bind ViewModel.GoPreviousCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanNavigate, Mode=OneWay}"
+                                    ToolTipService.ToolTip="上一张（到第一张后环绕到末张）">
+                                    <TextBlock Text="上一张" />
+                                </Button>
+                                <TextBlock
+                                    MinWidth="112"
+                                    VerticalAlignment="Center"
+                                    Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.IndexText, Mode=OneWay}"
+                                    TextAlignment="Center" />
+                                <Button
+                                    Command="{x:Bind ViewModel.GoNextCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanNavigate, Mode=OneWay}"
+                                    ToolTipService.ToolTip="下一张（到末张后环绕到第一张）">
+                                    <TextBlock Text="下一张" />
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    Click="FitButton_Click"
+                                    IsEnabled="{x:Bind ViewModel.CanZoom, Mode=OneWay}"
+                                    ToolTipService.ToolTip="缩放到整张图片刚好可见（允许放大，上限 800%）">
+                                    <TextBlock Text="适配窗口" />
+                                </Button>
+                                <Button
+                                    Click="ActualSizeButton_Click"
+                                    IsEnabled="{x:Bind ViewModel.CanZoom, Mode=OneWay}"
+                                    ToolTipService.ToolTip="按 1:1 显示（100%）">
+                                    <TextBlock Text="100%" />
+                                </Button>
+                                <Border
+                                    Width="1"
+                                    Height="24"
+                                    Margin="4,0"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Button
+                                    Command="{x:Bind ViewModel.ZoomOutCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanZoom, Mode=OneWay}"
+                                    ToolTipService.ToolTip="缩小（每档约 ×0.8，下限 25%）">
+                                    <TextBlock Text="缩小 −" />
+                                </Button>
+                                <TextBlock
+                                    MinWidth="72"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="16"
+                                    Text="{x:Bind ViewModel.ZoomPercentText, Mode=OneWay}"
+                                    TextAlignment="Center" />
+                                <Button
+                                    Command="{x:Bind ViewModel.ZoomInCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanZoom, Mode=OneWay}"
+                                    ToolTipService.ToolTip="放大（每档 ×1.25，上限 800%）">
+                                    <TextBlock Text="放大 +" />
+                                </Button>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="缩放范围 25%–800%" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--  当前图片信息  -->
+                        <Border
+                            Padding="16,10"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                            BorderThickness="0,1,0,1">
+                            <StackPanel Spacing="4">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.FileName, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource BodyTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.IndexText, Mode=OneWay}" />
+                                </Grid>
+                                <TextBlock
+                                    Style="{ThemeResource BodyTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.MetaLineText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!--  查看区域：ScrollViewer + 按缩放设定尺寸的 Image；滚轮缩放与拖动平移在 code-behind 中处理  -->
+                        <Grid Height="560">
+                            <ScrollViewer
+                                x:Name="ViewerScrollViewer"
+                                HorizontalContentAlignment="Center"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalContentAlignment="Center"
+                                VerticalScrollBarVisibility="Auto"
+                                AutomationProperties.Name="图片查看区域"
+                                Background="Transparent"
+                                SizeChanged="ViewerScrollViewer_SizeChanged">
+                                <Image
+                                    x:Name="ViewerImage"
+                                    Width="{x:Bind ViewModel.RenderWidth, Mode=OneWay}"
+                                    Height="{x:Bind ViewModel.RenderHeight, Mode=OneWay}"
+                                    AutomationProperties.Name="当前图片"
+                                    Source="{x:Bind ViewModel.ImageSource, Mode=OneWay}"
+                                    Stretch="Fill" />
+                            </ScrollViewer>
+
+                            <!--  空状态  -->
+                            <StackPanel
+                                MaxWidth="460"
+                                Padding="24"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False"
+                                Spacing="10"
+                                Visibility="{x:Bind ViewModel.EmptyVisibility, Mode=OneWay}">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{ThemeResource SubtitleTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.EmptyStateTitle, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{ThemeResource BodyTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.EmptyStateText, Mode=OneWay}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Text="候选格式：PNG、JPEG、BMP、GIF、TIFF、WebP、HEIC/HEIF、AVIF、ICO、JXR/WDP 及部分 RAW 扩展名；最终以系统解码器能否解码为准。"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <!--  加载中  -->
+                            <Border
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                IsHitTestVisible="False"
+                                Opacity="0.92"
+                                Visibility="{x:Bind ViewModel.BusyVisibility, Mode=OneWay}">
+                                <StackPanel
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="10">
+                                    <ProgressRing
+                                        Width="36"
+                                        Height="36"
+                                        HorizontalAlignment="Center"
+                                        IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                                    <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="正在解码图片…" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!--  大图降采样说明（仅在降采样时显示）  -->
+                        <Border
+                            Padding="16,8"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                            BorderThickness="0,1,0,0"
+                            Visibility="{x:Bind ViewModel.DownsampleVisibility, Mode=OneWay}">
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.DownsampleText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </Border>
+
+                        <!--  操作与限制说明  -->
+                        <StackPanel Padding="16,10,16,14" Spacing="4">
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="操作：滚轮缩放（以鼠标位置为锚点），按住鼠标左键拖动平移，也可使用滚动条。上一张 / 下一张在同一文件夹内按文件名自然排序并环绕切换（2 排在 10 前）。"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="限制：文件 ≤ 128 MB；源图单边 ≤ 16384 像素且总像素 ≤ 50 MP；超过显示上限（单边 8192 像素 / 16 MP）时等比降采样后再解码。动图与多帧图仅显示首帧；SVG 不支持；HEIC、AVIF、RAW 等取决于系统已安装的解码器。本页只读，不会保存或覆盖原图。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

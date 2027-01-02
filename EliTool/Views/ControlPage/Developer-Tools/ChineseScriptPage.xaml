@@ -1,0 +1,237 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.ChineseScriptPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ChineseScriptViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="简繁转换图标"
+                        Source="ms-appx:///Assets/Control/Image/ChineseScript.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入为温和提示，超限/系统失败为错误，转换/复制成功为成功提示  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational" />
+
+                <!--  方向选择  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="转换方向" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ComboBox
+                                x:Name="DirectionComboBox"
+                                Width="240"
+                                AutomationProperties.Name="转换方向"
+                                SelectedIndex="0"
+                                SelectionChanged="DirectionComboBox_SelectionChanged">
+                                <ComboBoxItem Content="自动判断" />
+                                <ComboBoxItem Content="简体 → 繁体" />
+                                <ComboBoxItem Content="繁体 → 简体" />
+                            </ComboBox>
+                            <Button
+                                x:Name="SwapDirectionButton"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="交换转换方向"
+                                Click="SwapDirectionButton_Click"
+                                Content="交换方向"
+                                IsEnabled="{x:Bind ViewModel.CanSwapDirection, Mode=OneWay}"
+                                ToolTipService.ToolTip="在「简体 → 繁体」与「繁体 → 简体」之间切换；自动模式下由系统判断方向" />
+                        </StackPanel>
+                        <TextBlock
+                            Text="{x:Bind ViewModel.ModeHint, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  操作按钮  -->
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        x:Name="ConvertButton"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        AutomationProperties.Name="转换简繁"
+                        Click="ConvertButton_Click"
+                        Content="转换"
+                        ToolTipService.ToolTip="按当前方向转换输入文本" />
+                    <Button
+                        x:Name="ClearButton"
+                        AutomationProperties.Name="清空输入和结果"
+                        Click="ClearButton_Click"
+                        Content="清空"
+                        ToolTipService.ToolTip="清空输入、结果与提示（保留当前方向）" />
+                    <Button
+                        x:Name="CopyOutputButton"
+                        AutomationProperties.Name="复制转换结果"
+                        Click="CopyOutputButton_Click"
+                        Content="复制结果"
+                        IsEnabled="{x:Bind ViewModel.HasOutput, Mode=OneWay}"
+                        ToolTipService.ToolTip="把转换结果复制到剪贴板" />
+                    <Button
+                        x:Name="SwapTextButton"
+                        AutomationProperties.Name="交换输入与结果"
+                        Click="SwapTextButton_Click"
+                        Content="交换输入/结果"
+                        IsEnabled="{x:Bind ViewModel.HasOutput, Mode=OneWay}"
+                        ToolTipService.ToolTip="把输入与只读结果对调" />
+                    <Button
+                        x:Name="ReplaceInputButton"
+                        AutomationProperties.Name="用转换结果替换输入"
+                        Click="ReplaceInputButton_Click"
+                        Content="用结果替换输入"
+                        IsEnabled="{x:Bind ViewModel.HasOutput, Mode=OneWay}"
+                        ToolTipService.ToolTip="把结果写回输入框，便于继续转换" />
+                </StackPanel>
+
+                <!--  左输入右输出双栏  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="6">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="输入"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Text="{x:Bind ViewModel.InputLengthText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                        <TextBox
+                            x:Name="InputBox"
+                            Height="340"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="待转换的文本"
+                            FontFamily="Consolas"
+                            FontSize="14"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="{x:Bind ViewModel.InputPlaceholder}"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="转换结果（只读）"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Text="逐字映射，不改变地区用词"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                        <TextBox
+                            x:Name="OutputBox"
+                            Height="340"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="转换结果"
+                            FontFamily="Consolas"
+                            FontSize="14"
+                            IsReadOnly="True"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="{x:Bind ViewModel.OutputPlaceholder}"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.OutputText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  引擎、自动规则与限制说明  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="转换引擎与规则" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.EngineNote}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.AutoModeNote}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LimitationNote}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LimitNote}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

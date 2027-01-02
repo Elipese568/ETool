@@ -1,0 +1,507 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.CalculatorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:CalculatorViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="计算器与单位换算图标"
+                        Source="ms-appx:///Assets/Control/Image/Calculator.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入为温和提示，解析失败为错误，复制/计算成功为成功提示  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational" />
+
+                <!--  输入区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <toolkit:Segmented
+                            x:Name="ModeSegmented"
+                            SelectedIndex="0"
+                            SelectionChanged="ModeSegmented_SelectionChanged">
+                            <toolkit:SegmentedItem Content="科学" ToolTipService.ToolTip="科学计算" />
+                            <toolkit:SegmentedItem Content="进制" ToolTipService.ToolTip="进制转换" />
+                            <toolkit:SegmentedItem Content="单位" ToolTipService.ToolTip="单位换算" />
+                        </toolkit:Segmented>
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox
+                                x:Name="InputBox"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="表达式或单位换算"
+                                FontFamily="Consolas"
+                                FontSize="18"
+                                Header="表达式或单位换算"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                KeyDown="InputBox_KeyDown"
+                                PlaceholderText="{x:Bind ViewModel.InputPlaceholder, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="NoWrap" />
+
+                            <Button
+                                Grid.Column="1"
+                                Margin="0,0,0,1"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="计算"
+                                Click="CalculateButton_Click"
+                                Content="计算"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="按 Enter 也可计算" />
+
+                            <Button
+                                Grid.Column="2"
+                                Margin="0,0,0,1"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="清空输入"
+                                Click="ClearButton_Click"
+                                Content="清空"
+                                ToolTipService.ToolTip="清空输入与当前结果（历史保留）" />
+                        </Grid>
+
+                        <TextBlock
+                            Text="{x:Bind ViewModel.ModeHint, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="示例"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <Button
+                                Padding="10,4"
+                                AutomationProperties.Name="示例 2^10"
+                                Click="ExampleButton_Click"
+                                Content="2^10"
+                                Tag="2^10" />
+                            <Button
+                                Padding="10,4"
+                                AutomationProperties.Name="示例 2(3+4)"
+                                Click="ExampleButton_Click"
+                                Content="2(3+4)"
+                                Tag="2(3+4)" />
+                            <Button
+                                Padding="10,4"
+                                AutomationProperties.Name="示例 20% of 300"
+                                Click="ExampleButton_Click"
+                                Content="20% of 300"
+                                Tag="20% of 300" />
+                            <Button
+                                Padding="10,4"
+                                AutomationProperties.Name="示例 10 km to mi"
+                                Click="ExampleButton_Click"
+                                Content="10 km to mi"
+                                Tag="10 km to mi" />
+                            <Button
+                                Padding="10,4"
+                                AutomationProperties.Name="示例 32 F to C"
+                                Click="ExampleButton_Click"
+                                Content="32 F to C"
+                                Tag="32 F to C" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  结果区  -->
+                <Border
+                    Padding="20,16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="结果"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <Button
+                                Grid.Column="1"
+                                AutomationProperties.Name="复制结果"
+                                Click="CopyResultButton_Click"
+                                Content="复制结果"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                ToolTipService.ToolTip="复制大号结果文本" />
+                        </Grid>
+
+                        <TextBlock
+                            AutomationProperties.Name="计算结果"
+                            FontFamily="Consolas"
+                            FontSize="40"
+                            FontWeight="SemiBold"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.ResultDisplayText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.ResultEquationText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+
+                        <!--  非负整数结果的其他进制：辅助、可单独复制  -->
+                        <Border
+                            Margin="0,4,0,0"
+                            Padding="12,10"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Visibility="{x:Bind ViewModel.AuxiliaryVisibility, Mode=OneWay}">
+                            <StackPanel Spacing="8">
+                                <TextBlock
+                                    Text="同一数值的其他进制（可分别复制）"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                                <Grid ColumnSpacing="8" RowSpacing="8">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Padding="10,6"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Text="DEC"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                FontFamily="Consolas"
+                                                IsTextSelectionEnabled="True"
+                                                Text="{x:Bind ViewModel.DecimalAuxText, Mode=OneWay}"
+                                                TextWrapping="Wrap" />
+                                            <Button
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="复制十进制结果"
+                                                Click="CopyAuxiliaryButton_Click"
+                                                Content="复制"
+                                                Tag="dec" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Border
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Padding="10,6"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Text="HEX"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                FontFamily="Consolas"
+                                                IsTextSelectionEnabled="True"
+                                                Text="{x:Bind ViewModel.HexadecimalAuxText, Mode=OneWay}"
+                                                TextWrapping="Wrap" />
+                                            <Button
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="复制十六进制结果"
+                                                Click="CopyAuxiliaryButton_Click"
+                                                Content="复制"
+                                                Tag="hex" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Border
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Padding="10,6"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Text="BIN"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                FontFamily="Consolas"
+                                                IsTextSelectionEnabled="True"
+                                                Text="{x:Bind ViewModel.BinaryAuxText, Mode=OneWay}"
+                                                TextWrapping="Wrap" />
+                                            <Button
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="复制二进制结果"
+                                                Click="CopyAuxiliaryButton_Click"
+                                                Content="复制"
+                                                Tag="bin" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Border
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Padding="10,6"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Text="OCT"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                FontFamily="Consolas"
+                                                IsTextSelectionEnabled="True"
+                                                Text="{x:Bind ViewModel.OctalAuxText, Mode=OneWay}"
+                                                TextWrapping="Wrap" />
+                                            <Button
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="复制八进制结果"
+                                                Click="CopyAuxiliaryButton_Click"
+                                                Content="复制"
+                                                Tag="oct" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!--  本页历史（仅内存）  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="本页历史（仅本次打开有效）"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <Button
+                                Grid.Column="1"
+                                AutomationProperties.Name="清空历史"
+                                Click="ClearHistoryButton_Click"
+                                Content="清空历史"
+                                IsEnabled="{x:Bind ViewModel.HasHistory, Mode=OneWay}" />
+                        </Grid>
+
+                        <TextBlock
+                            Text="按 Enter 或点击“计算”后，成功的算式会记录在这里，最多保留 20 条；关闭页面或应用后不保留。"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Text="暂无历史。"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Visibility="{x:Bind ViewModel.HistoryEmptyVisibility, Mode=OneWay}" />
+
+                        <ItemsControl
+                            ItemsSource="{x:Bind ViewModel.History, Mode=OneWay}"
+                            Visibility="{x:Bind ViewModel.HistoryVisibility, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Margin="0,0,0,6"
+                                        Padding="10,8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="2">
+                                                <TextBlock
+                                                    FontFamily="Consolas"
+                                                    IsTextSelectionEnabled="True"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Text="{Binding Expression}"
+                                                    TextWrapping="Wrap" />
+                                                <TextBlock
+                                                    FontFamily="Consolas"
+                                                    FontSize="15"
+                                                    IsTextSelectionEnabled="True"
+                                                    Text="{Binding ResultText}"
+                                                    TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <Button
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="把历史算式填入输入框"
+                                                Click="HistoryReuseButton_Click"
+                                                Content="填入" />
+                                            <Button
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="复制历史结果"
+                                                Click="HistoryCopyButton_Click"
+                                                Content="复制" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!--  语法说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="语法说明"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="运算符：+ - * / ^（^ 右结合）、括号、一元正负号；隐式乘法支持 2(3+4)、2pi、2π、(1+2)(3+4)、2(3+4)^2。百分号是后缀 ÷100：50% = 0.5，20% of 300 = 60；加减法中的裸百分数按左值计算，例如 100 + 10% = 110、100 - 10% = 90。" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="函数：sqrt, cbrt, abs, sign, round, floor, ceil, trunc, sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, exp, ln, log, log10, log2, pow, min, max；常量：pi, tau, e。sin / cos / tan 等三角函数使用弧度；round 对半值向远离零方向舍入。" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="进制：字面量可写 0x / 0b / 0o，例如 0xFF + 1、0b1010 * 2。用“表达式 to hex”（也可写 bin / oct / dec，连接词 in / as 亦可）转换非负整数；结果同时给出 DEC、HEX、BIN、OCT，由任意精度整数转换，不受 32 位限制。负数、小数不能作为进制转换的目标值。" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="单位：写成“数值 单位 to 目标单位”，例如 10 km to mi、32 F to C、1 GiB to MB、100 C to F。支持存储（按 1024 进制，KB 与 KiB 等值）、长度、重量、时间、温度（C / F / K）；仅同组单位可换算，不含货币、速度、面积或复合单位。" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="表达式最长 160 个字符；单行输入，按 Enter 或点击“计算”记入历史。空输入、非法表达式、除零、溢出与非有限结果都会在上方状态条给出中文提示，不会抛出异常。" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

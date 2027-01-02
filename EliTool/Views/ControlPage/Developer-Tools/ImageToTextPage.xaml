@@ -1,0 +1,403 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.ImageToTextPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ImageToTextViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="图片转文字图标"
+                        Source="ms-appx:///Assets/Control/Image/ImageToText.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：由页面根据 ViewModel 的 StatusKind 同步 Severity / Message / IsOpen  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational" />
+
+                <!--  图片与识别控制  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="图片"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.SourceText, Mode=OneWay}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                        </Grid>
+
+                        <!--  预览区：未选图时显示占位提示  -->
+                        <Border
+                            Height="300"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <Grid>
+                                <Image
+                                    x:Name="PreviewImage"
+                                    Margin="8"
+                                    AutomationProperties.Name="图片预览"
+                                    Source="{x:Bind ViewModel.PreviewImage, Mode=OneWay}"
+                                    Stretch="Uniform"
+                                    Visibility="{x:Bind ViewModel.PreviewVisibility, Mode=OneWay}" />
+                                <StackPanel
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="8"
+                                    Visibility="{x:Bind ViewModel.ImageEmptyVisibility, Mode=OneWay}">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontSize="36"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Glyph="&#xEB9F;" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        Text="尚未选择图片。点击“选择图片…”或“粘贴图片”开始。"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="PickImageButton"
+                                AutomationProperties.Name="选择图片"
+                                Click="PickImageButton_Click"
+                                Content="选择图片…"
+                                IsEnabled="{x:Bind ViewModel.CanChangeImage, Mode=OneWay}"
+                                ToolTipService.ToolTip="从本机选择一张图片（PNG / JPG / BMP / GIF / TIFF 等）" />
+                            <Button
+                                x:Name="PasteImageButton"
+                                AutomationProperties.Name="粘贴图片"
+                                Click="PasteImageButton_Click"
+                                Content="粘贴图片"
+                                IsEnabled="{x:Bind ViewModel.CanChangeImage, Mode=OneWay}"
+                                ToolTipService.ToolTip="读取剪贴板中的图片" />
+                            <Button
+                                x:Name="ClearImageButton"
+                                AutomationProperties.Name="清除图片"
+                                Click="ClearImageButton_Click"
+                                Content="清除图片"
+                                IsEnabled="{x:Bind ViewModel.CanChangeImage, Mode=OneWay}"
+                                ToolTipService.ToolTip="清除当前图片与识别结果" />
+                        </StackPanel>
+
+                        <!--  语言选择 + 识别 / 取消  -->
+                        <Grid ColumnSpacing="12" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="识别语言"
+                                Style="{StaticResource BodyTextBlockStyle}" />
+
+                            <ComboBox
+                                x:Name="LanguageComboBox"
+                                Grid.Column="1"
+                                MinWidth="280"
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.Name="识别语言"
+                                DisplayMemberPath="DisplayName"
+                                ItemsSource="{x:Bind ViewModel.Languages, Mode=OneWay}"
+                                SelectedIndex="{x:Bind ViewModel.SelectedLanguageIndex, Mode=OneWay}"
+                                SelectionChanged="LanguageComboBox_SelectionChanged" />
+
+                            <Button
+                                x:Name="RecognizeButton"
+                                Grid.Column="2"
+                                AutomationProperties.Name="识别文字"
+                                Click="RecognizeButton_Click"
+                                Content="{x:Bind ViewModel.RecognizeButtonText, Mode=OneWay}"
+                                IsEnabled="{x:Bind ViewModel.CanRecognize, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="用本机 Windows OCR 识别当前图片中的文字" />
+
+                            <Button
+                                x:Name="CancelButton"
+                                Grid.Column="3"
+                                AutomationProperties.Name="取消识别"
+                                Click="CancelButton_Click"
+                                Content="{x:Bind ViewModel.CancelButtonText, Mode=OneWay}"
+                                IsEnabled="{x:Bind ViewModel.CanCancel, Mode=OneWay}"
+                                ToolTipService.ToolTip="请求取消正在进行的识别（Windows OCR 会先完成当前步骤）" />
+
+                            <StackPanel
+                                Grid.Row="1"
+                                Grid.ColumnSpan="4"
+                                Orientation="Horizontal"
+                                Spacing="10"
+                                Visibility="{x:Bind ViewModel.ProgressVisibility, Mode=OneWay}">
+                                <ProgressRing
+                                    Width="18"
+                                    Height="18"
+                                    VerticalAlignment="Center"
+                                    IsActive="{x:Bind ViewModel.IsProgressActive, Mode=OneWay}" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.ProgressText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.LanguageHint}"
+                            TextWrapping="Wrap" />
+
+                        <!--  无 OCR 语言包时的友好安装提示  -->
+                        <InfoBar
+                            IsClosable="False"
+                            IsOpen="True"
+                            Message="{x:Bind ViewModel.LanguagePackHint}"
+                            Severity="Warning"
+                            Title="未检测到 OCR 语言包"
+                            Visibility="{x:Bind ViewModel.NoLanguagePackVisibility, Mode=OneWay}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  识别结果  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock
+                                    Text="识别结果"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.ResultSummary, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button
+                                x:Name="CopyAllButton"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="复制全部识别结果"
+                                Click="CopyAllButton_Click"
+                                Content="复制全部"
+                                IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                ToolTipService.ToolTip="把完整识别文本写入剪贴板" />
+                            <Button
+                                x:Name="ClearResultButton"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="清空识别结果"
+                                Click="ClearResultButton_Click"
+                                Content="清空结果"
+                                IsEnabled="{x:Bind ViewModel.CanClearResult, Mode=OneWay}"
+                                ToolTipService.ToolTip="只清空识别结果，保留当前图片" />
+                        </Grid>
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.ResultMetaText, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.ResultMetaVisibility, Mode=OneWay}" />
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{x:Bind ViewModel.ResultEmptyHint, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.ResultEmptyVisibility, Mode=OneWay}" />
+
+                        <!--  完整文本：只读、可选中、可 Ctrl+C，也提供“复制全部”按钮  -->
+                        <TextBox
+                            x:Name="ResultTextBox"
+                            MinHeight="180"
+                            MaxHeight="420"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="识别结果文本"
+                            FontSize="14"
+                            IsReadOnly="True"
+                            IsSpellCheckEnabled="False"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.ResultText, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.ResultVisibility, Mode=OneWay}" />
+
+                        <!--  逐行列表：每行可单独复制  -->
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ResultLinesVisibility, Mode=OneWay}">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Text="逐行结果（可单行复制）"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    AutomationProperties.Name="合并段落内换行"
+                                    IsOn="{x:Bind ViewModel.MergeWrappedLines, Mode=TwoWay}"
+                                    OffContent="保留原始换行"
+                                    OnContent="合并段落内换行"
+                                    ToolTipService.ToolTip="开启后，同一段落内的多行会合并成一行：中文直接相连，英文之间补一个空格" />
+                            </Grid>
+
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.ResultLines, Mode=OneWay}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,6"
+                                            Padding="10,6"
+                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="6">
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    MinWidth="24"
+                                                    VerticalAlignment="Top"
+                                                    FontFamily="Consolas"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Text="{Binding NumberText}" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    IsTextSelectionEnabled="True"
+                                                    Text="{Binding Text}"
+                                                    TextWrapping="Wrap" />
+                                                <Button
+                                                    Grid.Column="2"
+                                                    VerticalAlignment="Center"
+                                                    AutomationProperties.Name="复制该行"
+                                                    Click="CopyLineButton_Click"
+                                                    Content="复制"
+                                                    ToolTipService.ToolTip="复制这一行文本" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  说明与限制  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="说明"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="本页使用 Windows 自带的 Windows.Media.Ocr 在本机识别文字，不联网、不上传图片，也不保存图片或识别结果；关闭页面后结果即丢弃。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="支持 PNG、JPG、JPEG、BMP、GIF、TIFF、HEIC、WebP 等系统解码器可解码的图片。最长边超过 4096 像素的图片会等比缩小后再识别；过小的图片会自动放大；超过 64 MB 的图片或超过 1 亿像素的图片会提示先缩小。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="识别语言只列出本机已安装的 Windows OCR 语言包；“自动”跟随 Windows 用户语言设置。语言包在“设置 → 时间和语言 → 语言和区域 → 语言选项 → 可选功能”中安装“光学字符识别”。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="限制：只输出文字，不保留表格、版面或坐标；手写、艺术字、竖排文字、低清晰度或复杂背景的图片识别率有限。Windows OCR 本身不能中途取消，点击“取消”会在当前识别步骤完成后丢弃结果。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

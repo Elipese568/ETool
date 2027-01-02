@@ -1,0 +1,447 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.ImageAnnotatePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ImageAnnotateViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="图片标注图标"
+                        Source="ms-appx:///Assets/Control/Image/ImageAnnotate.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：页面按 ViewModel.StatusKind 同步 Severity / Message / IsOpen  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsClosable="True"
+                    IsOpen="False"
+                    Severity="Informational" />
+
+                <!--  导入与图片信息  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="1 · 导入图片" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            AutomationProperties.Name="当前图片信息"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{x:Bind ViewModel.ImageSummary, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.AnnotationSummary, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="PickImageButton"
+                                AutomationProperties.Name="选择图片"
+                                Click="PickImageButton_Click"
+                                Content="选择图片…"
+                                IsEnabled="{x:Bind ViewModel.CanPickImage, Mode=OneWay}"
+                                ToolTipService.ToolTip="从本机选择一张图片（PNG / JPG / BMP / GIF / TIFF / WebP 等系统解码器支持的格式）" />
+                            <Button
+                                x:Name="PasteImageButton"
+                                AutomationProperties.Name="粘贴图片"
+                                Click="PasteImageButton_Click"
+                                Content="粘贴图片"
+                                IsEnabled="{x:Bind ViewModel.CanPickImage, Mode=OneWay}"
+                                ToolTipService.ToolTip="读取剪贴板中的图片作为标注底图" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.ViewportText, Mode=OneWay}" />
+                        </StackPanel>
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="导入会替换当前图片并清空标注。上限：编码数据 64 MB、总像素 16 MP、单边 4096 像素；超过上限会提示先缩小，不会自动降采样。导入失败时保留当前图片与标注。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  工具与属性  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="2 · 选择工具与属性" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel
+                            x:Name="ToolsPanel"
+                            Orientation="Horizontal"
+                            Spacing="4">
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="矩形工具"
+                                        Click="ToolButton_Click"
+                                        Content="矩形"
+                                        Tag="Rectangle" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="椭圆工具"
+                                        Click="ToolButton_Click"
+                                        Content="椭圆"
+                                        Tag="Ellipse" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="直线工具"
+                                        Click="ToolButton_Click"
+                                        Content="直线"
+                                        Tag="Line" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="箭头工具"
+                                        Click="ToolButton_Click"
+                                        Content="箭头"
+                                        Tag="Arrow" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="画笔工具"
+                                        Click="ToolButton_Click"
+                                        Content="画笔"
+                                        Tag="Pen" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="文字工具"
+                                        Click="ToolButton_Click"
+                                        Content="文字"
+                                        Tag="Text" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="序号工具"
+                                        Click="ToolButton_Click"
+                                        Content="序号"
+                                        Tag="Number" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="高亮工具"
+                                        Click="ToolButton_Click"
+                                        Content="高亮"
+                                        Tag="Highlight" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="马赛克工具"
+                                        Click="ToolButton_Click"
+                                        Content="马赛克"
+                                        Tag="Mosaic" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="模糊工具"
+                                        Click="ToolButton_Click"
+                                        Content="模糊"
+                                        Tag="Blur" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="橡皮擦工具"
+                                        Click="ToolButton_Click"
+                                        Content="橡皮擦"
+                                        Tag="Eraser" />
+                                    <ToggleButton
+                                        MinWidth="0"
+                                        Padding="10,6"
+                                        AutomationProperties.Name="裁剪工具"
+                                        Click="ToolButton_Click"
+                                        Content="裁剪"
+                                        Tag="Crop" />
+                        </StackPanel>
+                        <TextBlock
+                            AutomationProperties.Name="当前工具提示"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.ToolHint, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+
+                        <Grid ColumnSpacing="16" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="颜色" Style="{StaticResource BodyTextBlockStyle}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <ComboBox
+                                    x:Name="ColorComboBox"
+                                    MinWidth="150"
+                                    AutomationProperties.Name="标注颜色"
+                                    DisplayMemberPath="DisplayText"
+                                    ItemsSource="{x:Bind ViewModel.Colors}"
+                                    SelectedIndex="{x:Bind ViewModel.SelectedColorIndex, Mode=TwoWay}" />
+                                <Border
+                                    Width="32"
+                                    Height="32"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.Name="当前颜色预览"
+                                    Background="{x:Bind ViewModel.SelectedBrush, Mode=OneWay}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4" />
+                            </StackPanel>
+                            <TextBlock
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Text="线宽"
+                                Style="{StaticResource BodyTextBlockStyle}" />
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                                <Slider
+                                    x:Name="LineWidthSlider"
+                                    Width="190"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.Name="线宽"
+                                    LargeChange="4"
+                                    Maximum="24"
+                                    Minimum="2"
+                                    SmallChange="1"
+                                    StepFrequency="1"
+                                    Value="{x:Bind ViewModel.LineWidth, Mode=TwoWay}" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.LineWidthText, Mode=OneWay}" />
+                            </StackPanel>
+                            <TextBlock
+                                Grid.Row="1"
+                                VerticalAlignment="Center"
+                                Text="文字内容"
+                                Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBox
+                                x:Name="TextInputBox"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                AutomationProperties.Name="文字标注内容"
+                                IsSpellCheckEnabled="False"
+                                MaxLength="120"
+                                PlaceholderText="输入单行文字后点击画布放置"
+                                Text="{x:Bind ViewModel.TextInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Grid.ColumnSpan="2"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="文字与序号字号按图片短边自动取 16–96 像素；换行会替换为空格。马赛克/模糊的强度也由线宽换算。"
+                                TextWrapping="Wrap" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="UndoButton"
+                                AutomationProperties.Name="撤销"
+                                Click="UndoButton_Click"
+                                Content="撤销"
+                                IsEnabled="{x:Bind ViewModel.CanUndo, Mode=OneWay}"
+                                ToolTipService.ToolTip="撤销上一步（最多 50 步）" />
+                            <Button
+                                x:Name="RedoButton"
+                                AutomationProperties.Name="重做"
+                                Click="RedoButton_Click"
+                                Content="重做"
+                                IsEnabled="{x:Bind ViewModel.CanRedo, Mode=OneWay}"
+                                ToolTipService.ToolTip="重做最近撤销的一步" />
+                            <Button
+                                x:Name="ClearButton"
+                                AutomationProperties.Name="清空标注"
+                                Click="ClearButton_Click"
+                                Content="清空标注"
+                                IsEnabled="{x:Bind ViewModel.CanClear, Mode=OneWay}"
+                                ToolTipService.ToolTip="清空全部标注（可撤销恢复），不改动图片" />
+                            <Button
+                                x:Name="CopyImageButton"
+                                AutomationProperties.Name="复制图像"
+                                Click="CopyImageButton_Click"
+                                Content="复制图像"
+                                IsEnabled="{x:Bind ViewModel.CanCopy, Mode=OneWay}"
+                                ToolTipService.ToolTip="按当前文档像素尺寸合成并复制 PNG 图像到剪贴板" />
+                            <Button
+                                x:Name="ExportButton"
+                                AutomationProperties.Name="导出 PNG"
+                                Click="ExportButton_Click"
+                                Content="导出 PNG…"
+                                IsEnabled="{x:Bind ViewModel.CanExport, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="另存为新的 PNG 文件；建议文件名带 annotated- 前缀，且拒绝覆盖原图" />
+                        </StackPanel>
+
+                        <!--  裁剪确认条：仅当有待确认裁剪时可见  -->
+                        <Border
+                            x:Name="CropBar"
+                            Padding="12,8"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Visibility="{x:Bind ViewModel.CropBarVisibility, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.PendingCropText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                                <Button
+                                    x:Name="ApplyCropButton"
+                                    AutomationProperties.Name="应用裁剪"
+                                    Click="ApplyCropButton_Click"
+                                    Content="应用裁剪"
+                                    IsEnabled="{x:Bind ViewModel.CanApplyCrop, Mode=OneWay}"
+                                    Style="{ThemeResource AccentButtonStyle}" />
+                                <Button
+                                    x:Name="CancelCropButton"
+                                    AutomationProperties.Name="取消裁剪"
+                                    Click="CancelCropButton_Click"
+                                    Content="取消裁剪"
+                                    IsEnabled="{x:Bind ViewModel.CanApplyCrop, Mode=OneWay}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!--  画布  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="3 · 在画布上标注（自动适应，坐标按源图像素）" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <Border
+                            Height="600"
+                            Background="{ThemeResource LayerFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <Grid>
+                                <canvas:CanvasControl
+                                    x:Name="AnnotationCanvas"
+                                    AutomationProperties.Name="图片标注画布"
+                                    ClearColor="Transparent"
+                                    Draw="AnnotationCanvas_Draw"
+                                    PointerCanceled="AnnotationCanvas_PointerCanceled"
+                                    PointerCaptureLost="AnnotationCanvas_PointerCaptureLost"
+                                    PointerMoved="AnnotationCanvas_PointerMoved"
+                                    PointerPressed="AnnotationCanvas_PointerPressed"
+                                    PointerReleased="AnnotationCanvas_PointerReleased"
+                                    SizeChanged="AnnotationCanvas_SizeChanged" />
+                                <StackPanel
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    IsHitTestVisible="False"
+                                    Spacing="8"
+                                    Visibility="{x:Bind ViewModel.NoImageVisibility, Mode=OneWay}">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontSize="36"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Glyph="&#xEB9F;" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        Text="尚未导入图片。点击“选择图片…”或“粘贴图片”开始。"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="画布自动等比居中，不做手动缩放或平移。撤销/重做与清空只影响标注；裁剪会更新文档尺寸与坐标系，可撤销。导出与复制都按当前文档的原始像素尺寸重新绘制，而不是截取屏幕预览。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  说明与限制  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="说明与限制" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="12 个工具：矩形、椭圆、直线、箭头、画笔、文字、序号、高亮、马赛克、模糊、橡皮擦、裁剪。所有处理都在本机完成，不联网、不写入临时文件；只有点击“导出 PNG…”并确认保存位置才会写文件。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="橡皮擦按“整条标注”删除：按住拖动会擦除碰到的整条标注（不改动原图像素），一次拖动只占一步撤销。序号自动递增（取已有序号最大值 + 1，清空后从 1 重新开始）。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="马赛克与模糊是真实的像素处理：马赛克对框选区域做块平均，模糊对框选区域做盒式模糊；两者都基于原图像素，不随后续新增的其它标注变化。裁剪先拖出区域再点“应用裁剪”确认，未确认前不能编辑、导出或复制。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="限制：本版不含 CurvedText、Inpaint/智能消除、BeautyShell、TextReplace、Watermark、放大镜，也不含手动缩放/平移、旋转、sidecar 可再编辑工程或自定义线型；GIF 只取首帧。导出的 PNG 不保留可再编辑的标注数据。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -23,6 +23,154 @@
           "Subtitle": "Convert images between different formats",
           "HeaderImage": "ms-appx:///Assets/Control/Image/PictureConverter.png",
           "PageViewModel": "EliTool.ViewModels.PictureConverterViewModel"
+        },
+        {
+          "Title": "Text cleanup & stats",
+          "Subtitle": "Clean text, remove Markdown, normalize punctuation and count words, lines and bytes",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TextCleanup.png",
+          "PageViewModel": "EliTool.ViewModels.TextCleanupViewModel"
+        },
+        {
+          "Title": "Lines & naming",
+          "Subtitle": "Dedupe or sort lines, and convert camelCase, snake_case and other naming styles",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/LineTransform.png",
+          "PageViewModel": "EliTool.ViewModels.LineTransformViewModel"
+        },
+        {
+          "Title": "Encoding & JSON",
+          "Subtitle": "Encode or decode Base64 and URLs, extract URLs, and format or minify JSON",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/EncodingJson.png",
+          "PageViewModel": "EliTool.ViewModels.EncodingJsonViewModel"
+        },
+        {
+          "Title": "Timestamp converter",
+          "Subtitle": "Convert between Unix seconds or milliseconds and local date-time text",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TimestampConverter.png",
+          "PageViewModel": "EliTool.ViewModels.TimestampConverterViewModel"
+        },
+        {
+          "Title": "Calculator & units",
+          "Subtitle": "Evaluate expressions, convert number bases and common units",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Calculator.png",
+          "PageViewModel": "EliTool.ViewModels.CalculatorViewModel"
+        },
+        {
+          "Title": "Regex & templates",
+          "Subtitle": "Safe regex replace, variable interpolation and wrapping templates",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/RegexTemplate.png",
+          "PageViewModel": "EliTool.ViewModels.RegexTemplateViewModel"
+        },
+        {
+          "Title": "Paths & file hashes",
+          "Subtitle": "Extract paths or file names and stream SHA-256 / MD5 hashes",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileHash.png",
+          "PageViewModel": "EliTool.ViewModels.FileHashViewModel"
+        },
+        {
+          "Title": "Chinese script converter",
+          "Subtitle": "Offline Simplified ↔ Traditional Chinese conversion",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ChineseScript.png",
+          "PageViewModel": "EliTool.ViewModels.ChineseScriptViewModel"
+        },
+        {
+          "Title": "Snippet template sandbox",
+          "Subtitle": "Manually expand date, UUID and other template macros without global hotkeys",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/SnippetSandbox.png",
+          "PageViewModel": "EliTool.ViewModels.SnippetSandboxViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "ImageTools",
+      "Title": "Images & recognition",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+      "ToolInfos": [
+        {
+          "Title": "Color picker & formats",
+          "Subtitle": "Pick colors from images or parse color values and convert HEX, RGB, HSL and more",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+          "PageViewModel": "EliTool.ViewModels.ColorPickerViewModel"
+        },
+        {
+          "Title": "Image to text",
+          "Subtitle": "Recognize text in images with the local Windows OCR engine",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageToText.png",
+          "PageViewModel": "EliTool.ViewModels.ImageToTextViewModel"
+        },
+        {
+          "Title": "Image annotate",
+          "Subtitle": "Annotate images with shapes, text, highlights and blur; undo and export PNG",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageAnnotate.png",
+          "PageViewModel": "EliTool.ViewModels.ImageAnnotateViewModel"
+        },
+        {
+          "Title": "Collage studio",
+          "Subtitle": "Combine up to nine images with layouts, spacing, corners and backgrounds",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Collage.png",
+          "PageViewModel": "EliTool.ViewModels.CollageViewModel"
+        },
+        {
+          "Title": "Image viewer",
+          "Subtitle": "Browse sibling images with zoom, pan and previous/next navigation",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ImageViewer.png",
+          "PageViewModel": "EliTool.ViewModels.ImageViewerViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "LanguageTools",
+      "Title": "Language & translation",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+      "ToolInfos": [
+        {
+          "Title": "Translation compare",
+          "Subtitle": "Call OpenAI-compatible and Ollama endpoints side by side with prompt presets and glossary",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationCompare.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationCompareViewModel"
+        },
+        {
+          "Title": "Translation library & dictionary",
+          "Subtitle": "Review translation history, vocabulary and an English dictionary; export CSV or Anki",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TranslationHistory.png",
+          "PageViewModel": "EliTool.ViewModels.TranslationLibraryViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "Productivity",
+      "Title": "Productivity",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+      "ToolInfos": [
+        {
+          "Title": "To-do lists",
+          "Subtitle": "Local lists, tasks, due dates, steps and tags with natural-language quick add",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+          "PageViewModel": "EliTool.ViewModels.TodoViewModel"
+        },
+        {
+          "Title": "Clipboard workbench",
+          "Subtitle": "Manually read the current clipboard, then manage, search, merge and copy entries",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ClipboardWorkbench.png",
+          "PageViewModel": "EliTool.ViewModels.ClipboardWorkbenchViewModel"
+        },
+        {
+          "Title": "File preview",
+          "Subtitle": "Read-only previews for text, code, Markdown, images and PDF",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FilePreview.png",
+          "PageViewModel": "EliTool.ViewModels.FilePreviewViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "SystemTools",
+      "Title": "System tools",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+      "ToolInfos": [
+        {
+          "Title": "File lock inspector",
+          "Subtitle": "Read-only view of processes locking a file, using the Restart Manager",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+          "PageViewModel": "EliTool.ViewModels.FileLockViewModel"
         }
       ]
     },
