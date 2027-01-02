@@ -26,7 +26,13 @@
         </ResourceDictionary>
     </Page.Resources>
     <Grid HorizontalAlignment="Stretch" Margin="-56,-24,-56,0" x:Name="ContentArea">
-        <StackPanel HorizontalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Visible">
+        <ScrollViewer x:Name="ContentScrollViewer"
+                      HorizontalScrollMode="Disabled"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollMode="Enabled"
+                      VerticalScrollBarVisibility="Auto"
+                      ZoomMode="Disabled">
+            <StackPanel HorizontalAlignment="Stretch">
             <Grid Height="auto" HorizontalAlignment="Stretch">
                 <Grid.Background>
                     <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
@@ -50,8 +56,11 @@
                         VerticalAlignment="Bottom"
                         HorizontalAlignment="Stretch"/>
             </Grid>
-            <GridView Margin="35" ItemTemplate="{StaticResource ControlItemInfoTemplate}" ItemsSource="{x:Bind ControlInfos}" IsItemClickEnabled="True" ItemClick="GridView_ItemClick">
+            <GridView Margin="35" ItemTemplate="{StaticResource ControlItemInfoTemplate}" ItemsSource="{x:Bind ControlInfos}" IsItemClickEnabled="True" ItemClick="GridView_ItemClick"
+                      ScrollViewer.VerticalScrollMode="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Disabled">
             </GridView>
-        </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
