@@ -137,6 +137,44 @@
       ]
     },
     {
+      "Id": "Productivity",
+      "Title": "Productivity",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+      "ToolInfos": [
+        {
+          "Title": "To-do lists",
+          "Subtitle": "Local lists, tasks, due dates, steps and tags with natural-language quick add",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+          "PageViewModel": "EliTool.ViewModels.TodoViewModel"
+        },
+        {
+          "Title": "Clipboard workbench",
+          "Subtitle": "Manually read the current clipboard, then manage, search, merge and copy entries",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ClipboardWorkbench.png",
+          "PageViewModel": "EliTool.ViewModels.ClipboardWorkbenchViewModel"
+        },
+        {
+          "Title": "File preview",
+          "Subtitle": "Read-only previews for text, code, Markdown, images and PDF",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FilePreview.png",
+          "PageViewModel": "EliTool.ViewModels.FilePreviewViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "SystemTools",
+      "Title": "System tools",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+      "ToolInfos": [
+        {
+          "Title": "File lock inspector",
+          "Subtitle": "Read-only view of processes locking a file, using the Restart Manager",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+          "PageViewModel": "EliTool.ViewModels.FileLockViewModel"
+        }
+      ]
+    },
+    {
       "Id": "WindowsExperience",
       "Title": "Windows experience",
       "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",

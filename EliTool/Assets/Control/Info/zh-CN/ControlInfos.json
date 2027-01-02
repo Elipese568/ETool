@@ -137,6 +137,44 @@
       ]
     },
     {
+      "Id": "Productivity",
+      "Title": "效率工具",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+      "ToolInfos": [
+        {
+          "Title": "待办清单",
+          "Subtitle": "本地清单、任务、到期、子步骤、标签与自然语言快速添加",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TodoList.png",
+          "PageViewModel": "EliTool.ViewModels.TodoViewModel"
+        },
+        {
+          "Title": "剪贴板工作台",
+          "Subtitle": "手动读取当前剪贴板，管理、搜索、合并并复制历史条目",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ClipboardWorkbench.png",
+          "PageViewModel": "EliTool.ViewModels.ClipboardWorkbenchViewModel"
+        },
+        {
+          "Title": "通用文件预览",
+          "Subtitle": "只读预览文本、代码、Markdown、图片与 PDF",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FilePreview.png",
+          "PageViewModel": "EliTool.ViewModels.FilePreviewViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "SystemTools",
+      "Title": "系统工具",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+      "ToolInfos": [
+        {
+          "Title": "文件占用检测",
+          "Subtitle": "使用 Restart Manager 只读查看占用文件的进程",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileLocks.png",
+          "PageViewModel": "EliTool.ViewModels.FileLockViewModel"
+        }
+      ]
+    },
+    {
       "Id": "WindowsExperience",
       "Title": "Windows 体验",
       "HeaderImage": "ms-appx:///Assets/Control/Image/WindowsExperience.png",

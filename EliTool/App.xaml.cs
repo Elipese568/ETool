@@ -112,6 +112,14 @@ public partial class App : Application
             services.AddTransient<Views.ControlPage.DeveloperTools.ImageToTextPage>();
             services.AddTransient<ImageViewerViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.ImageViewerPage>();
+            services.AddTransient<FilePreviewViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.FilePreviewPage>();
+            services.AddTransient<FileLockViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.FileLockPage>();
+            services.AddTransient<ClipboardWorkbenchViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ClipboardWorkbenchPage>();
+            services.AddTransient<TodoViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.TodoPage>();
             services.AddTransient<CollageViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.CollagePage>();
             services.AddTransient<ImageAnnotateViewModel>();
@@ -161,6 +169,10 @@ public partial class App : Application
         ser.AddDependence<ColorPickerViewModel, Views.ControlPage.DeveloperTools.ColorPickerPage>();
         ser.AddDependence<ImageToTextViewModel, Views.ControlPage.DeveloperTools.ImageToTextPage>();
         ser.AddDependence<ImageViewerViewModel, Views.ControlPage.DeveloperTools.ImageViewerPage>();
+        ser.AddDependence<FilePreviewViewModel, Views.ControlPage.DeveloperTools.FilePreviewPage>();
+        ser.AddDependence<FileLockViewModel, Views.ControlPage.DeveloperTools.FileLockPage>();
+        ser.AddDependence<ClipboardWorkbenchViewModel, Views.ControlPage.DeveloperTools.ClipboardWorkbenchPage>();
+        ser.AddDependence<TodoViewModel, Views.ControlPage.DeveloperTools.TodoPage>();
         ser.AddDependence<CollageViewModel, Views.ControlPage.DeveloperTools.CollagePage>();
         ser.AddDependence<ImageAnnotateViewModel, Views.ControlPage.DeveloperTools.ImageAnnotatePage>();
         ser.AddDependence<TranslationLibraryViewModel, Views.ControlPage.DeveloperTools.TranslationLibraryPage>();

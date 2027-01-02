@@ -1,0 +1,408 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.FilePreviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:FilePreviewViewModel}"
+    mc:Ignorable="d">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="通用文件预览图标"
+                        Source="ms-appx:///Assets/Control/Image/FilePreview.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Style="{StaticResource TitleTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PageTitle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：错误 / 不支持 / 已取消 / 渲染失败等  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.IsStatusOpen, Mode=TwoWay}"
+                    Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                    Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay}"
+                    Title="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" />
+
+                <!--  路径输入与文件选择  -->
+                <Border
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Padding="16,14" Spacing="10">
+                        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="文件路径" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox
+                                x:Name="PathBox"
+                                AutomationProperties.Name="文件路径"
+                                IsEnabled="{x:Bind ViewModel.CanLoad, Mode=OneWay}"
+                                IsSpellCheckEnabled="False"
+                                PlaceholderText="输入或粘贴本机文件的完整路径"
+                                Text="{x:Bind ViewModel.PathText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button
+                                Grid.Column="1"
+                                Command="{x:Bind ViewModel.LoadFromPathCommand}"
+                                IsEnabled="{x:Bind ViewModel.CanLoad, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                ToolTipService.ToolTip="按输入的路径只读预览">
+                                <TextBlock Text="预览" />
+                            </Button>
+                            <Button
+                                Grid.Column="2"
+                                Command="{x:Bind ViewModel.ChooseFileCommand}"
+                                IsEnabled="{x:Bind ViewModel.CanLoad, Mode=OneWay}"
+                                ToolTipService.ToolTip="用系统文件选择器选择任意文件；不支持的类型会给出提示">
+                                <TextBlock Text="选择文件…" />
+                            </Button>
+                        </Grid>
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="可选择任意文件：本页先按扩展名与内容分类，再决定是否支持预览；路径首尾成对的双引号会被忽略。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  文件信息（未知 / 不支持的类型也显示）  -->
+                <Border
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ViewModel.HasFileVisibility, Mode=OneWay}">
+                    <StackPanel Padding="16,12" Spacing="8">
+                        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="文件信息" />
+                        <Grid ColumnSpacing="12" RowSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="76" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="名称" />
+                            <TextBlock
+                                Grid.Column="1"
+                                IsTextSelectionEnabled="True"
+                                Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                Text="{x:Bind ViewModel.FileName, Mode=OneWay}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.FileName, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="大小" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                IsTextSelectionEnabled="True"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Text="{x:Bind ViewModel.FileSizeText, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="2"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="类型" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                IsTextSelectionEnabled="True"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Text="{x:Bind ViewModel.TypeText, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="3"
+                                VerticalAlignment="Top"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.DetailLabel, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                IsTextSelectionEnabled="True"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Text="{x:Bind ViewModel.DetailText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!--  文本截断 / 编码提示  -->
+                <InfoBar
+                    x:Name="NoticeBar"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.IsNoticeOpen, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.NoticeText, Mode=OneWay}"
+                    Severity="Warning"
+                    Title="{x:Bind ViewModel.NoticeTitle, Mode=OneWay}" />
+
+                <!--  预览区域：文本 / 图片 / PDF / 占位 / 忙碌遮罩  -->
+                <Border
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid MinHeight="360">
+                        <StackPanel>
+
+                            <!--  文本 / 代码 / Markdown：只读 TextBox，等宽字体  -->
+                            <StackPanel Visibility="{x:Bind ViewModel.TextPreviewVisibility, Mode=OneWay}">
+                                <Grid>
+                                    <TextBox
+                                        x:Name="TextPreviewBox"
+                                        Height="560"
+                                        AcceptsReturn="True"
+                                        AutomationProperties.Name="文本预览（只读）"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        FontFamily="Consolas"
+                                        FontSize="13"
+                                        IsReadOnly="True"
+                                        IsSpellCheckEnabled="False"
+                                        IsTextPredictionEnabled="False"
+                                        Padding="16,12"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                        Text="{x:Bind ViewModel.TextContent, Mode=OneWay}"
+                                        TextWrapping="NoWrap" />
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        Spacing="4"
+                                        Visibility="{x:Bind ViewModel.TextEmptyVisibility, Mode=OneWay}">
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                            Text="文件为空" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Text="没有可显示的文本（0 字节或仅含 BOM）。" />
+                                    </StackPanel>
+                                </Grid>
+                                <Border
+                                    Padding="16,8"
+                                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                    BorderThickness="0,1,0,0"
+                                    Visibility="{x:Bind ViewModel.MarkdownHintVisibility, Mode=OneWay}">
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="Markdown 仅以只读纯文本显示，不渲染标题、列表等富文本格式。"
+                                        TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+
+                            <!--  图片预览：等比适配 560 高的区域  -->
+                            <StackPanel Visibility="{x:Bind ViewModel.ImagePreviewVisibility, Mode=OneWay}">
+                                <Grid Height="560" Padding="16">
+                                    <Image
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="图片预览"
+                                        Source="{x:Bind ViewModel.ImageSource, Mode=OneWay}"
+                                        Stretch="Uniform" />
+                                </Grid>
+                                <Border
+                                    Padding="16,8"
+                                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                    BorderThickness="0,1,0,0">
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="图片按 EXIF 方向校正显示；动图 / 多帧图仅显示首帧；超过显示上限时会等比降采样。"
+                                        TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+
+                            <!--  PDF 预览：上一页 / 页码 / 下一页 + 当前页图像  -->
+                            <StackPanel Visibility="{x:Bind ViewModel.PdfPreviewVisibility, Mode=OneWay}">
+                                <StackPanel
+                                    Padding="16,12"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <Button
+                                        Command="{x:Bind ViewModel.PreviousPageCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanGoPrevious, Mode=OneWay}"
+                                        ToolTipService.ToolTip="渲染并显示上一页">
+                                        <TextBlock Text="上一页" />
+                                    </Button>
+                                    <TextBlock
+                                        MinWidth="110"
+                                        VerticalAlignment="Center"
+                                        Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.PdfPageText, Mode=OneWay}"
+                                        TextAlignment="Center" />
+                                    <Button
+                                        Command="{x:Bind ViewModel.NextPageCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanGoNext, Mode=OneWay}"
+                                        ToolTipService.ToolTip="渲染并显示下一页">
+                                        <TextBlock Text="下一页" />
+                                    </Button>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.PdfPageMetaText, Mode=OneWay}" />
+                                </StackPanel>
+                                <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Grid Height="560" Padding="16">
+                                    <Image
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="PDF 当前页预览"
+                                        Source="{x:Bind ViewModel.PdfPageImage, Mode=OneWay}"
+                                        Stretch="Uniform" />
+                                </Grid>
+                                <Border
+                                    Padding="16,8"
+                                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                    BorderThickness="0,1,0,0">
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="PDF 由 Windows.Data.Pdf 在本页内逐页渲染；加密或损坏的文件会给出中文提示。"
+                                        TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--  占位：初始提示 / 不支持 / 错误 / 已取消  -->
+                        <StackPanel
+                            MaxWidth="520"
+                            Padding="24,48"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="10"
+                            Visibility="{x:Bind ViewModel.PlaceholderVisibility, Mode=OneWay}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                Text="{x:Bind ViewModel.PlaceholderTitle, Mode=OneWay}"
+                                TextAlignment="Center" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Text="{x:Bind ViewModel.PlaceholderText, Mode=OneWay}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!--  忙碌遮罩：进度环 + 说明 + 取消  -->
+                        <Border
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            Opacity="0.94"
+                            Visibility="{x:Bind ViewModel.BusyVisibility, Mode=OneWay}">
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="12">
+                                <ProgressRing
+                                    Width="36"
+                                    Height="36"
+                                    HorizontalAlignment="Center"
+                                    IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Style="{ThemeResource BodyTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.BusyText, Mode=OneWay}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                                <Button
+                                    HorizontalAlignment="Center"
+                                    Command="{x:Bind ViewModel.CancelCommand}"
+                                    IsEnabled="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                                    ToolTipService.ToolTip="停止当前的读取 / 解码 / 渲染">
+                                    <TextBlock Text="取消" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!--  支持范围与限制  -->
+                <Border
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Padding="16,12" Spacing="6">
+                        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="支持范围与限制" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="支持：纯文本 / 代码 / Markdown（只读纯文本，不渲染富文本）、系统 WIC 能解码的常见图片、PDF。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="文本：按 BOM 识别 UTF-8 / UTF-16 / UTF-32；无 BOM 按 UTF-8 解码，非法字节以 � 替换；最多读取前 1 MB、显示前 5,000 行，超出会提示截断。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="图片：文件 ≤ 128 MB，源图单边 ≤ 16384 像素且总像素 ≤ 50 MP；超过显示上限（单边 8192 / 16 MP）时等比降采样。动图 / 多帧图只显示首帧；HEIC、AVIF、RAW 等取决于系统已安装的解码器。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="PDF：文件 ≤ 100 MB、最多 100 页；单页按约 1.5 倍 DIP 宽度渲染，最大 1600 像素宽；加密 PDF 需先解除密码。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="不支持：Office 文档、CAD / 3D、音视频、字体、压缩包 / 镜像等。本页不调用 Office/COM、不联网、不写入或修改原文件；Markdown 也不做富文本渲染。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
