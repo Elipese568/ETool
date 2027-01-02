@@ -1,0 +1,453 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.FileHashPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:FileHashViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="路径与文件哈希图标"
+                        Source="ms-appx:///Assets/Control/Image/FileHash.png"
+                        Stretch="Uniform" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.PageTitle}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入为温和提示，超限/失败为错误，成功为成功提示  -->
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" Severity="Informational" />
+
+                <!--  模式切换  -->
+                <Border
+                    Padding="12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <toolkit:Segmented
+                        x:Name="ModeSegmented"
+                        HorizontalAlignment="Left"
+                        SelectedIndex="0"
+                        SelectionChanged="ModeSegmented_SelectionChanged">
+                        <toolkit:SegmentedItem Content="路径 / 文件名" ToolTipService.ToolTip="从多行文本提取路径或文件名" />
+                        <toolkit:SegmentedItem Content="文件哈希" ToolTipService.ToolTip="对文件流式计算 SHA-256 与 MD5" />
+                    </toolkit:Segmented>
+                </Border>
+
+                <!--  模式一：文本路径 / 文件名提取  -->
+                <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.PathModeVisibility, Mode=OneWay}">
+                    <Border
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="文本路径 / 文件名提取" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind ViewModel.PathInputLengthText, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+
+                            <TextBox
+                                x:Name="PathInputBox"
+                                Height="240"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="待提取的路径文本"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="每行一个路径，例如 C:\Users\Public\report.txt"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Text="{x:Bind ViewModel.PathInputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Name="ExtractFullPathsButton"
+                                    AutomationProperties.Name="提取路径"
+                                    Click="ExtractFullPathsButton_Click"
+                                    Content="提取路径"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="输出每行去除空白与成对双引号后的路径文本" />
+                                <Button
+                                    x:Name="ExtractFileNamesButton"
+                                    AutomationProperties.Name="提取文件名"
+                                    Click="ExtractFileNamesButton_Click"
+                                    Content="提取文件名"
+                                    ToolTipService.ToolTip="输出每行路径的最后文件名或名称段" />
+                                <Button
+                                    x:Name="ClearPathButton"
+                                    AutomationProperties.Name="清空路径输入和结果"
+                                    Click="ClearPathButton_Click"
+                                    Content="清空"
+                                    ToolTipService.ToolTip="清空路径输入、提取结果与状态提示" />
+                            </StackPanel>
+
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="纯文本处理：每行先去除首尾空白；若首尾是成对双引号（“…”）则去掉一对并再次去除空白。空行会被忽略；不校验路径是否存在，不改写分隔符，也不会把相对路径转成绝对路径。" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind ViewModel.PathOutputHeader, Mode=OneWay}"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind ViewModel.PathResultSummary, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    TextWrapping="Wrap" />
+                                <Button
+                                    Grid.Column="2"
+                                    AutomationProperties.Name="复制提取结果"
+                                    Click="CopyPathOutputButton_Click"
+                                    Content="复制结果"
+                                    IsEnabled="{x:Bind ViewModel.HasPathOutput, Mode=OneWay}"
+                                    ToolTipService.ToolTip="复制提取结果（每行一条）" />
+                            </Grid>
+
+                            <TextBox
+                                x:Name="PathOutputBox"
+                                Height="260"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="提取结果"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                IsReadOnly="True"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="提取结果会显示在这里。"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Text="{x:Bind ViewModel.PathOutputText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!--  模式二：文件哈希  -->
+                <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.HashModeVisibility, Mode=OneWay}">
+                    <Border
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="文件哈希（SHA-256 与 MD5）" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind ViewModel.HashInputLengthText, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Name="PickFilesButton"
+                                    AutomationProperties.Name="选择文件"
+                                    Click="PickFilesButton_Click"
+                                    Content="选择文件…"
+                                    IsEnabled="{x:Bind ViewModel.CanEditHashInput, Mode=OneWay}"
+                                    ToolTipService.ToolTip="打开文件选择器，可一次选择多个文件；路径会填入下方列表" />
+                                <Button
+                                    x:Name="ComputeHashButton"
+                                    AutomationProperties.Name="计算哈希"
+                                    Click="ComputeHashButton_Click"
+                                    Content="计算哈希"
+                                    IsEnabled="{x:Bind ViewModel.CanCompute, Mode=OneWay}"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="逐个异步流式计算 SHA-256 与 MD5" />
+                                <Button
+                                    x:Name="CancelHashButton"
+                                    AutomationProperties.Name="取消哈希计算"
+                                    Click="CancelHashButton_Click"
+                                    Content="取消"
+                                    IsEnabled="{x:Bind ViewModel.CanCancel, Mode=OneWay}"
+                                    ToolTipService.ToolTip="停止正在进行的计算，保留已完成的结果" />
+                                <Button
+                                    x:Name="ClearHashButton"
+                                    AutomationProperties.Name="清空文件路径和哈希结果"
+                                    Click="ClearHashButton_Click"
+                                    Content="清空"
+                                    IsEnabled="{x:Bind ViewModel.CanEditHashInput, Mode=OneWay}"
+                                    ToolTipService.ToolTip="清空文件路径与已经计算的结果" />
+                            </StackPanel>
+
+                            <TextBox
+                                x:Name="HashInputBox"
+                                Height="200"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="待计算哈希的文件路径"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                Header="文件路径（每行一个；选择文件会自动填入，也可手动粘贴）"
+                                IsEnabled="{x:Bind ViewModel.CanEditHashInput, Mode=OneWay}"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="例如 C:\Users\Public\archive.zip"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Text="{x:Bind ViewModel.HashInputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Text="{x:Bind ViewModel.HashLimitHint}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+
+                            <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HashProgressVisibility, Mode=OneWay}">
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.HashProgressText, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    TextWrapping="Wrap" />
+                                <ProgressBar Maximum="100" Value="{x:Bind ViewModel.HashProgressValue, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Text="结果" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind ViewModel.HashSummaryText, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    TextWrapping="Wrap" />
+                                <Button
+                                    Grid.Column="2"
+                                    AutomationProperties.Name="复制全部哈希结果"
+                                    Click="CopyAllHashesButton_Click"
+                                    Content="复制全部"
+                                    IsEnabled="{x:Bind ViewModel.CanCopyHashResults, Mode=OneWay}"
+                                    ToolTipService.ToolTip="复制所有文件的 SHA-256 与 MD5，以及失败条目的错误" />
+                            </Grid>
+
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="哈希按文件实际内容计算；每个成功文件同时给出 SHA-256 与 MD5。MD5 已标注为非安全用途，仅用于完整性校验或兼容旧校验值。" />
+
+                            <TextBlock
+                                Text="{x:Bind ViewModel.HashEmptyHint, Mode=OneWay}"
+                                Visibility="{x:Bind ViewModel.HashEmptyVisibility, Mode=OneWay}"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+
+                            <ItemsControl
+                                ItemsSource="{x:Bind ViewModel.HashResults}"
+                                Visibility="{x:Bind ViewModel.HashResultsVisibility, Mode=OneWay}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,8"
+                                            Padding="12,10"
+                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="6">
+                                            <StackPanel Spacing="8">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Spacing="2">
+                                                        <TextBlock
+                                                            Text="{Binding DisplayName}"
+                                                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                            IsTextSelectionEnabled="True"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            Text="{Binding PathText}"
+                                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            IsTextSelectionEnabled="True"
+                                                            TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        VerticalAlignment="Top"
+                                                        Text="{Binding SizeText}"
+                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                </Grid>
+
+                                                <StackPanel Spacing="6" Visibility="{Binding SuccessVisibility}">
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Top"
+                                                            Text="SHA-256"
+                                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            FontFamily="Consolas"
+                                                            FontSize="13"
+                                                            IsTextSelectionEnabled="True"
+                                                            Text="{Binding Sha256Hex}"
+                                                            TextWrapping="Wrap" />
+                                                        <Button
+                                                            Grid.Column="2"
+                                                            VerticalAlignment="Top"
+                                                            AutomationProperties.Name="复制 SHA-256 哈希"
+                                                            Click="CopySha256Button_Click"
+                                                            Content="复制" />
+                                                    </Grid>
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Top"
+                                                            Text="MD5（非安全用途）"
+                                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            FontFamily="Consolas"
+                                                            FontSize="13"
+                                                            IsTextSelectionEnabled="True"
+                                                            Text="{Binding Md5Hex}"
+                                                            TextWrapping="Wrap" />
+                                                        <Button
+                                                            Grid.Column="2"
+                                                            VerticalAlignment="Top"
+                                                            AutomationProperties.Name="复制 MD5 哈希（非安全用途）"
+                                                            Click="CopyMd5Button_Click"
+                                                            Content="复制" />
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <TextBlock
+                                                    Text="{Binding ErrorMessage}"
+                                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                                    IsTextSelectionEnabled="True"
+                                                    TextWrapping="Wrap"
+                                                    Visibility="{Binding ErrorVisibility}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="限制与说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="• 单文件不超过 256 MiB；一次最多 32 个文件。超出数量会在开始前提示；超出大小的文件单独标记为错误，不中断其他文件。" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="• 哈希按 64 KiB 缓冲区分块流式计算，异步读取不阻塞界面；取消后保留已完成的结果。单个文件不存在、不可读或不是普通文件时，只影响该文件。" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="• 符号链接（重解析点）按目标文件内容计算，大小限制同样作用于目标；指向文件夹的链接会被拒绝。" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="• 计算在本地完成，不联网，不修改文件，也不保存结果。MD5 不是安全算法，不能用于密码、签名或防篡改等安全用途。" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

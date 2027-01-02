@@ -53,6 +53,43 @@
           "Subtitle": "科学计算、进制与常用单位换算",
           "HeaderImage": "ms-appx:///Assets/Control/Image/Calculator.png",
           "PageViewModel": "EliTool.ViewModels.CalculatorViewModel"
+        },
+        {
+          "Title": "正则替换与模板",
+          "Subtitle": "安全正则替换、变量插值和常用包裹模板",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/RegexTemplate.png",
+          "PageViewModel": "EliTool.ViewModels.RegexTemplateViewModel"
+        },
+        {
+          "Title": "路径与文件哈希",
+          "Subtitle": "提取路径或文件名，流式计算 SHA-256 / MD5",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileHash.png",
+          "PageViewModel": "EliTool.ViewModels.FileHashViewModel"
+        },
+        {
+          "Title": "简繁转换",
+          "Subtitle": "离线简体与繁体中文双向转换",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ChineseScript.png",
+          "PageViewModel": "EliTool.ViewModels.ChineseScriptViewModel"
+        },
+        {
+          "Title": "短语模板沙盒",
+          "Subtitle": "手动展开日期、UUID 等模板宏，不注册全局热键",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/SnippetSandbox.png",
+          "PageViewModel": "EliTool.ViewModels.SnippetSandboxViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "ImageTools",
+      "Title": "图片与识别",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+      "ToolInfos": [
+        {
+          "Title": "取色与色值转换",
+          "Subtitle": "从图片取色或解析色值，转换 HEX / RGB / HSL 等格式",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+          "PageViewModel": "EliTool.ViewModels.ColorPickerViewModel"
         }
       ]
     },

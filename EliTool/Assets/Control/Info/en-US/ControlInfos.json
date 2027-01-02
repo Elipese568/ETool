@@ -53,6 +53,43 @@
           "Subtitle": "Evaluate expressions, convert number bases and common units",
           "HeaderImage": "ms-appx:///Assets/Control/Image/Calculator.png",
           "PageViewModel": "EliTool.ViewModels.CalculatorViewModel"
+        },
+        {
+          "Title": "Regex & templates",
+          "Subtitle": "Safe regex replace, variable interpolation and wrapping templates",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/RegexTemplate.png",
+          "PageViewModel": "EliTool.ViewModels.RegexTemplateViewModel"
+        },
+        {
+          "Title": "Paths & file hashes",
+          "Subtitle": "Extract paths or file names and stream SHA-256 / MD5 hashes",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/FileHash.png",
+          "PageViewModel": "EliTool.ViewModels.FileHashViewModel"
+        },
+        {
+          "Title": "Chinese script converter",
+          "Subtitle": "Offline Simplified ↔ Traditional Chinese conversion",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ChineseScript.png",
+          "PageViewModel": "EliTool.ViewModels.ChineseScriptViewModel"
+        },
+        {
+          "Title": "Snippet template sandbox",
+          "Subtitle": "Manually expand date, UUID and other template macros without global hotkeys",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/SnippetSandbox.png",
+          "PageViewModel": "EliTool.ViewModels.SnippetSandboxViewModel"
+        }
+      ]
+    },
+    {
+      "Id": "ImageTools",
+      "Title": "Images & recognition",
+      "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+      "ToolInfos": [
+        {
+          "Title": "Color picker & formats",
+          "Subtitle": "Pick colors from images or parse color values and convert HEX, RGB, HSL and more",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/ColorPicker.png",
+          "PageViewModel": "EliTool.ViewModels.ColorPickerViewModel"
         }
       ]
     },

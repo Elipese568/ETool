@@ -1,0 +1,418 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.RegexTemplatePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:RegexTemplateViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="正则替换与模板图标"
+                        Source="ms-appx:///Assets/Control/Image/RegexTemplate.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  模式与操作  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox
+                                x:Name="ModeComboBox"
+                                Width="200"
+                                AutomationProperties.Name="处理模式"
+                                Header="模式"
+                                SelectedIndex="0"
+                                SelectionChanged="ModeComboBox_SelectionChanged">
+                                <ComboBoxItem Content="正则替换" />
+                                <ComboBoxItem Content="模板包裹" />
+                            </ComboBox>
+                            <StackPanel
+                                Grid.Column="1"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    x:Name="ExecuteButton"
+                                    AutomationProperties.Name="执行当前操作"
+                                    Click="ExecuteButton_Click"
+                                    Content="{x:Bind ViewModel.ExecuteButtonText, Mode=OneWay}"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="对当前输入执行一次（内容较长时也可用）" />
+                                <Button
+                                    x:Name="ClearButton"
+                                    AutomationProperties.Name="清空输入与结果"
+                                    Click="ClearButton_Click"
+                                    Content="清空"
+                                    ToolTipService.ToolTip="清空输入与结果；正则、替换文本、模板与选项保留" />
+                                <Button
+                                    x:Name="CopyButton"
+                                    AutomationProperties.Name="复制结果"
+                                    Click="CopyButton_Click"
+                                    Content="复制结果"
+                                    IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                    ToolTipService.ToolTip="把结果复制到剪贴板" />
+                                <Button
+                                    x:Name="ReplaceInputButton"
+                                    AutomationProperties.Name="用结果替换输入"
+                                    Click="ReplaceInputButton_Click"
+                                    Content="用结果替换输入"
+                                    IsEnabled="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                                    ToolTipService.ToolTip="把结果写回原文输入框，便于继续处理" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="在“正则替换”和“模板包裹”之间切换会保留输入并重新计算。输入后即时预览；内容较长时点击主按钮生成结果。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  状态条：空输入为温和提示，失败为错误，复制成功为成功  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Severity="Informational"
+                    CloseButtonClick="StatusBar_CloseButtonClick" />
+
+                <!--  原文输入区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="原文" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.InputLengthText, Mode=OneWay}" />
+                        </Grid>
+                        <TextBox
+                            x:Name="InputBox"
+                            Height="180"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="原文输入"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="{x:Bind ViewModel.InputPlaceholder, Mode=OneWay}"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="输入上限 1,000,000 个字符；超过 65,536 个字符时暂停即时预览，请点击主按钮生成结果。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  正则替换设置（仅正则模式可见）  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ViewModel.RegexPanelVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="正则替换设置" />
+                        <TextBox
+                            x:Name="PatternBox"
+                            AcceptsReturn="False"
+                            AutomationProperties.Name="正则表达式"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Header="正则表达式 (pattern)"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="例如：(\w+)-(\w+) 或 (?&lt;word&gt;[a-z]+)"
+                            Text="{x:Bind ViewModel.PatternText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="NoWrap" />
+                        <TextBox
+                            x:Name="ReplacementBox"
+                            AcceptsReturn="False"
+                            AutomationProperties.Name="替换文本"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Header="替换文本 (replacement)"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="例如：$2-$1 或 ${name}；留空表示删除所有匹配"
+                            Text="{x:Bind ViewModel.ReplacementText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="NoWrap" />
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <CheckBox
+                                x:Name="IgnoreCaseCheckBox"
+                                Content="忽略大小写 (IgnoreCase)"
+                                IsChecked="{x:Bind ViewModel.IgnoreCase, Mode=TwoWay}"
+                                ToolTipService.ToolTip="不区分大小写（区域无关）" />
+                            <CheckBox
+                                x:Name="MultilineCheckBox"
+                                Grid.Column="1"
+                                Content="多行模式 (Multiline)"
+                                IsChecked="{x:Bind ViewModel.Multiline, Mode=TwoWay}"
+                                ToolTipService.ToolTip="^ 与 $ 匹配每一行的开头与结尾" />
+                            <CheckBox
+                                x:Name="SinglelineCheckBox"
+                                Grid.Column="2"
+                                Content="单行模式 (Singleline)"
+                                IsChecked="{x:Bind ViewModel.Singleline, Mode=TwoWay}"
+                                ToolTipService.ToolTip=". 匹配换行符" />
+                        </Grid>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="始终使用 RegexOptions.NonBacktracking（非回溯、线性时间）与 CultureInvariant，单次匹配超时 1 秒。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  模板设置（仅模板模式可见）  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ViewModel.TemplatePanelVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="模板设置" />
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox
+                                x:Name="PresetComboBox"
+                                Width="224"
+                                AutomationProperties.Name="模板预设"
+                                Header="预设"
+                                SelectedIndex="1"
+                                SelectionChanged="PresetComboBox_SelectionChanged">
+                                <ComboBoxItem Content="自定义模板" />
+                                <ComboBoxItem Content="Markdown 代码围栏" />
+                                <ComboBoxItem Content="双引号" />
+                                <ComboBoxItem Content="单引号" />
+                                <ComboBoxItem Content="HTML 转义" />
+                                <ComboBoxItem Content="JSON 字符串" />
+                            </ComboBox>
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="0,0,0,4"
+                                VerticalAlignment="Bottom"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind ViewModel.PresetDescription, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </Grid>
+                        <TextBox
+                            x:Name="TemplateBox"
+                            Height="140"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="模板文字"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Header="模板"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="例如：[{{text}}] 或 &lt;pre&gt;{{text}}&lt;/pre&gt;"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.TemplateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="只有 {{text}} 会被替换为输入；模板完全不含 {{ 时作为前缀拼在输入前面；{{{{ 与 }}}} 分别输出字面量 {{ 与 }}。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  结果区  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="结果（只读）" />
+                        <TextBox
+                            x:Name="OutputBox"
+                            Height="220"
+                            AcceptsReturn="True"
+                            AutomationProperties.Name="处理结果"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            IsReadOnly="True"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            PlaceholderText="结果会显示在这里（只读）。"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Text="{x:Bind ViewModel.OutputText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  正则替换说明（仅正则模式可见）  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ViewModel.RegexPanelVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="正则替换说明" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">引擎：.NET 正则，始终启用 RegexOptions.NonBacktracking（非回溯、线性时间）与 CultureInvariant，单次匹配超时 1 秒。为保证线性时间，环视（(?=...)、(?&lt;=...)）、反向引用（\1）、原子组（(?&gt;...)）与条件表达式不受支持，会给出中文错误。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">支持：捕获组 (...)、命名捕获组 (?&lt;name&gt;...)、字符类、量词、锚点、Unicode 类别（\p{...}）以及忽略大小写 / 多行 / 单行选项。只保证 Rust regex 与 .NET regex 的公共常用子集；Unicode 与大小写折叠等细节以 .NET 为准。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">替换语法（.NET）：$1 或 ${name} 引用捕获组，$$ 表示字面 $，$&amp; 表示整个匹配，$` 与 $' 表示匹配前 / 后的原文，$+ 表示最后一个捕获组，$_ 表示整个输入；未定义的 $ 引用按字面输出。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">注意：$1 只在“正则替换”模式生效，与模板模式的 {{text}} 无关；模板模式没有正则，也不支持表达式求值。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">上限：输入 ≤ 1,000,000 字符，正则 ≤ 2,000 字符，替换文本 ≤ 10,000 字符，输出 ≤ 2,000,000 字符。空正则、非法正则、超长输入 / 输出都会在顶部提示；空替换文本会删除所有匹配。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            TextWrapping="Wrap">全部处理在本机完成，不联网、不保存输入。</TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!--  模板包裹说明（仅模板模式可见）  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind ViewModel.TemplatePanelVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="模板包裹说明" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">占位符：只有 {{text}} 会被替换为输入文本；不支持其它变量、表达式或脚本求值。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">没有占位符：模板完全不含 {{ 时，结果 = 模板 + 输入（模板作为前缀）。例如模板 “&gt; ” 得到 “&gt; 原文”。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">转义：{{{{ 输出字面量 {{，}}}} 输出字面量 }}；单个 { 或 } 原样保留。模板含 {{ 时按占位符语法解析：例如模板 {{{{text}}}} 只输出字面量 {{text}}（不会再追加输入）；要同时输出 {{ 与输入，请写 {{{{ 后接 {{text}}。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">错误：{{name}}、{{ text }}、{{}} 等非 {{text}} 占位符，以及未闭合的 {{ 都会报错。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">预设：选择预设会同时设置模板与输入转义方式；之后手动修改模板文字不会改变转义方式。需要原样输入时，请选择“自定义模板”。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">HTML 转义把 &amp; &lt; &gt; &quot; ' 分别替换为 &amp;amp; &amp;lt; &amp;gt; &amp;quot; &amp;#39;。JSON 字符串转义处理双引号、反斜杠、控制字符与孤立代理项，再由模板在两侧加双引号。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap">上限：输入 ≤ 1,000,000 字符，模板 ≤ 20,000 字符，输出 ≤ 2,000,000 字符。输入超过 65,536 个字符时暂停即时预览，请点击“应用模板”。</TextBlock>
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            TextWrapping="Wrap">全部处理在本机完成，不联网、不保存输入。</TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

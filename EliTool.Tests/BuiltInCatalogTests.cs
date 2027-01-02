@@ -13,14 +13,14 @@ public class BuiltInCatalogTests
     [Theory]
     [InlineData("zh-CN")]
     [InlineData("en-US")]
-    public void LocalizedCatalog_DescribesTheNineBuiltInTools(string culture)
+    public void LocalizedCatalog_DescribesTheBuiltInTools(string culture)
     {
         var catalog = ReadCatalog(culture);
         var tools = catalog.EnumerateArray()
             .SelectMany(group => group.GetProperty("ToolInfos").EnumerateArray())
             .ToArray();
 
-        Assert.Equal(9, tools.Length);
+        Assert.Equal(14, tools.Length);
         Assert.All(tools, tool =>
         {
             Assert.False(string.IsNullOrWhiteSpace(tool.GetProperty("Title").GetString()));

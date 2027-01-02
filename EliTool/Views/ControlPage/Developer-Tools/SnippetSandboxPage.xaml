@@ -1,0 +1,329 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.SnippetSandboxPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:SnippetSandboxViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="短语模板沙盒图标"
+                        Source="ms-appx:///Assets/Control/Image/SnippetSandbox.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  固定安全说明：本页没有任何全局键盘行为  -->
+                <InfoBar
+                    IsOpen="True"
+                    IsClosable="False"
+                    Message="{x:Bind ViewModel.SafetyNote}"
+                    Severity="Informational"
+                    Title="{x:Bind ViewModel.SafetyTitle}" />
+
+                <!--  状态条：空模板为提示，未知占位符为警告，超限/非法为错误，操作成功为成功提示  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsOpen="False"
+                    IsClosable="True"
+                    Closed="StatusBar_Closed"
+                    Severity="Informational" />
+
+                <!--  样本列表 + 模板编辑区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="280" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border
+                        Padding="14,12"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="10">
+                            <TextBlock
+                                Text="内置样本"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                Text="选择一个样本，在右侧编辑。修改只保存在本页内存，不会写回或导入任何文件。"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                            <ListView
+                                x:Name="SampleList"
+                                AutomationProperties.Name="内置短语样本"
+                                ItemsSource="{x:Bind ViewModel.Samples, Mode=OneWay}"
+                                ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                SelectedIndex="{x:Bind ViewModel.SelectedSampleIndex, Mode=OneWay}"
+                                SelectionChanged="SampleList_SelectionChanged"
+                                SelectionMode="Single">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,6" Spacing="2">
+                                            <TextBlock
+                                                Text="{Binding Name}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock
+                                                FontFamily="Consolas"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding TriggerDisplayText}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{Binding TemplatePreviewText}"
+                                                TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.Name="恢复当前样本的默认触发词和模板"
+                                Click="ResetSampleButton_Click"
+                                Content="恢复当前样本" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Grid.Column="1"
+                        Padding="16,14"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                Text="模板编辑"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBox
+                                x:Name="TriggerBox"
+                                AutomationProperties.Name="触发词"
+                                Header="触发词（仅展示）"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                MaxLength="100"
+                                PlaceholderText="{x:Bind ViewModel.TriggerPlaceholder, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.TriggerText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.TriggerLengthText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.TriggerNote, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                            <TextBox
+                                x:Name="TemplateBox"
+                                MinHeight="170"
+                                MaxHeight="360"
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="模板"
+                                FontFamily="Consolas"
+                                Header="模板"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="{x:Bind ViewModel.TemplatePlaceholder, Mode=OneWay}"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Text="{x:Bind ViewModel.TemplateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.TemplateLengthText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.EditorNote, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    AutomationProperties.Name="展开模板"
+                                    Click="ExpandButton_Click"
+                                    Content="展开"
+                                    Style="{ThemeResource AccentButtonStyle}" />
+                                <Button
+                                    AutomationProperties.Name="清空模板"
+                                    Click="ClearTemplateButton_Click"
+                                    Content="清空模板" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!--  展开预览  -->
+                <Border
+                    Padding="20,16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="展开预览"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <Button
+                                Grid.Column="1"
+                                AutomationProperties.Name="复制展开结果"
+                                Click="CopyPreviewButton_Click"
+                                Content="复制结果"
+                                IsEnabled="{x:Bind ViewModel.CanCopyPreview, Mode=OneWay}" />
+                        </Grid>
+
+                        <Border
+                            Padding="12,10"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <TextBlock
+                                AutomationProperties.Name="展开结果预览"
+                                FontFamily="Consolas"
+                                FontSize="16"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.PreviewDisplayText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock
+                            AutomationProperties.Name="光标位置说明"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.CursorInfoText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="预览只显示文本与光标位置；光标占位不在结果中，也不会移动系统光标。"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  剪贴板：只在显式点击时读取  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <TextBlock
+                            Text="剪贴板（手动读取）"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="ReadClipboardButton"
+                                AutomationProperties.Name="读取剪贴板文本"
+                                Click="ReadClipboardButton_Click"
+                                Content="读取剪贴板" />
+                            <Button
+                                AutomationProperties.Name="清除本页保存的剪贴板文本"
+                                Click="ClearClipboardButton_Click"
+                                Content="清除剪贴板"
+                                IsEnabled="{x:Bind ViewModel.HasClipboard, Mode=OneWay}" />
+                        </StackPanel>
+                        <TextBlock
+                            AutomationProperties.Name="剪贴板读取状态"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.ClipboardInfoText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.ClipboardHelpText, Mode=OneWay}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  占位符与规则说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="8">
+                        <TextBlock
+                            Text="可用占位符与规则"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.DateTimeHelpText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.ContextHelpText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.CursorHelpText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.OffsetHelpText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind ViewModel.RuleHelpText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

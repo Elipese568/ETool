@@ -1,0 +1,342 @@
+<Page
+    x:Class="EliTool.Views.ControlPage.DeveloperTools.ColorPickerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:EliTool.Core.Color"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EliTool.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ColorPickerViewModel}"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Margin="32,20,32,40"
+                MaxWidth="1100"
+                HorizontalAlignment="Stretch"
+                Spacing="16">
+
+                <!--  标题区  -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image
+                        Width="56"
+                        Height="56"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="取色与色值转换图标"
+                        Source="ms-appx:///Assets/Control/Image/ColorPicker.png"
+                        Stretch="Uniform" />
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Spacing="4">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageTitle}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PageSubtitle}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  状态条：空输入为提示，解析/加载失败为 Error，复制/加载成功为 Success  -->
+                <InfoBar
+                    x:Name="StatusBar"
+                    IsClosable="True"
+                    IsOpen="False"
+                    Severity="Informational" />
+
+                <!--  当前颜色与手工输入  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border
+                                Width="120"
+                                Height="120"
+                                AutomationProperties.Name="当前颜色预览色块"
+                                Background="{x:Bind ViewModel.PreviewBrush, Mode=OneWay}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8" />
+                            <StackPanel
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="6">
+                                <TextBlock
+                                    Text="当前颜色"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    AutomationProperties.Name="当前颜色的 HEX 文本"
+                                    FontFamily="Consolas"
+                                    FontSize="28"
+                                    FontWeight="SemiBold"
+                                    IsTextSelectionEnabled="True"
+                                    Text="{x:Bind ViewModel.CurrentHexText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.CurrentAlphaText, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="色块只用于预览，不改动工具页背景。下方八种格式与图片取色共享这一个当前颜色。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox
+                                x:Name="ManualInputBox"
+                                AutomationProperties.Name="手工颜色输入"
+                                FontFamily="Consolas"
+                                FontSize="16"
+                                Header="手工颜色输入（HEX / RGB / HSL）"
+                                IsSpellCheckEnabled="False"
+                                IsTextPredictionEnabled="False"
+                                PlaceholderText="例如 #FF8000、rgb(255 128 0)、rgba(255 128 0 / 50%) 或 hsl(210 50% 40%)"
+                                Text="{x:Bind ViewModel.ManualInputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextWrapping="NoWrap" />
+                            <Button
+                                Grid.Column="1"
+                                Margin="0,0,0,1"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="清空手工颜色输入"
+                                Click="ClearManualButton_Click"
+                                Content="清空输入"
+                                ToolTipService.ToolTip="清空手工输入文本，当前颜色与图片保持不变" />
+                        </Grid>
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="输入即解析：支持 #RGB、#RGBA、#RRGGBB、#RRGGBBAA、0xRRGGBB(AA)，以及 rgb()/rgba()/hsl()/hsla() 的逗号语法和 CSS4 空格/斜杠语法；越界或格式错误会在上方用 InfoBar 报告，且不会替换上一次有效的当前颜色。最多 512 个字符。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  图片取色  -->
+                <Border
+                    Padding="16,14"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock
+                                    Text="图片取色"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.ImageInfoText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="选择图片文件"
+                                Click="PickImageButton_Click"
+                                Content="选择图片…"
+                                ToolTipService.ToolTip="选择本地图片文件并解码到本页" />
+                            <Button
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="读取剪贴板图片"
+                                Click="PasteImageButton_Click"
+                                Content="粘贴图片"
+                                ToolTipService.ToolTip="读取当前剪贴板中的图片" />
+                            <Button
+                                Grid.Column="3"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="清除已加载图片"
+                                Click="ClearImageButton_Click"
+                                Content="清除图片"
+                                IsEnabled="{x:Bind ViewModel.HasImage, Mode=OneWay}" />
+                        </Grid>
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.SamplePointText, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+
+                        <Border
+                            Height="420"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <Grid>
+                                <Image
+                                    x:Name="PreviewImage"
+                                    AutomationProperties.Name="图片取色预览，点击取色"
+                                    HorizontalAlignment="Stretch"
+                                    PointerPressed="PreviewImage_PointerPressed"
+                                    SizeChanged="PreviewImage_SizeChanged"
+                                    Stretch="Uniform"
+                                    VerticalAlignment="Stretch" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    IsHitTestVisible="False"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Text="选择或粘贴图片后，在此处点击取色"
+                                    Visibility="{x:Bind ViewModel.EmptyImageVisibility, Mode=OneWay}" />
+                                <Canvas
+                                    x:Name="MarkerCanvas"
+                                    HorizontalAlignment="Stretch"
+                                    IsHitTestVisible="False"
+                                    VerticalAlignment="Stretch">
+                                    <Ellipse
+                                        x:Name="SampleMarker"
+                                        Width="18"
+                                        Height="18"
+                                        Fill="#AA000000"
+                                        Stroke="White"
+                                        StrokeThickness="2"
+                                        Visibility="Collapsed" />
+                                </Canvas>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="点击预览图片取色：先把 Stretch=Uniform 预览中的点击位置按留边与缩放反算回原图像素，再用同一份已按 EXIF 方向归一化的 BGRA 像素采样。加载失败时保留当前颜色与上一张图片，图片只在本机解码、不会上传。" />
+                    </StackPanel>
+                </Border>
+
+                <!--  八种颜色格式  -->
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Text="八种颜色格式"
+                        Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="文本随当前颜色即时刷新；每个格式右侧的“复制”只把该行文本写入剪贴板。"
+                        TextWrapping="Wrap" />
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.FormatEntries, Mode=OneWay}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="core:ColorFormatEntry">
+                                <Border
+                                    Padding="16,10,12,10"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="116" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                                            <TextBlock
+                                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                Text="{x:Bind Label}" />
+                                            <TextBlock
+                                                FontFamily="Consolas"
+                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Text="{x:Bind Key}" />
+                                        </StackPanel>
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="2">
+                                            <TextBlock
+                                                FontFamily="Consolas"
+                                                FontSize="15"
+                                                IsTextSelectionEnabled="True"
+                                                Text="{x:Bind Value}"
+                                                TextWrapping="Wrap" />
+                                            <TextBlock
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Text="{x:Bind Description}"
+                                                TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <Button
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.Name="{x:Bind Label}"
+                                            Click="CopyFormatButton_Click"
+                                            Content="复制"
+                                            Tag="{x:Bind Key}"
+                                            ToolTipService.ToolTip="复制该格式文本" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!--  规则说明  -->
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="4">
+                        <TextBlock
+                            Text="格式与取整约定"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="HEX：不透明输出 #RRGGBB，半透明输出 #RRGGBBAA；HEX_0x 固定输出 0xRRGGBBAA（R 在高字节，A 在低字节），DEC 是同一 32 位值的无符号十进制。RGBA 的 alpha 按 0–1、最多 3 位小数输出；HSL / HSV 含透明度时分别写作 hsla / hsva；CMYK 只描述颜色通道、不含 alpha。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="取整：所有 .5 的中点按远离零取整，不使用银行家舍入。HSL / HSV 色相输出为整数度，取整到 360 时回绕为 0；饱和度、亮度、HSV 明度与 CMYK 输出为整数百分比。解析 RGB 通道、百分比与 alpha 时先检查范围，再按同一规则取整；越界输入直接拒绝，不做截断。"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="解析：rgb()/rgba() 的 RGB 通道可为 0–255 数值或 0%–100% 百分比；hsl()/hsla() 的饱和度与亮度必须带 %，色相为 0–360°（可带 deg、rad、grad、turn）；alpha 可为 0–1 数值或 0%–100% 百分比。兼容 rgb/rgba/hsl/hsla 别名，支持逗号语法或 CSS4 空格/斜杠语法，但两种语法不混用。手动输入不解析 HSV / CMYK 文本。"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

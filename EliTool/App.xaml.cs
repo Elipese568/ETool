@@ -106,6 +106,16 @@ public partial class App : Application
             services.AddTransient<Views.ControlPage.DeveloperTools.TimestampConverterPage>();
             services.AddTransient<CalculatorViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.CalculatorPage>();
+            services.AddTransient<ColorPickerViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ColorPickerPage>();
+            services.AddTransient<SnippetSandboxViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.SnippetSandboxPage>();
+            services.AddTransient<ChineseScriptViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.ChineseScriptPage>();
+            services.AddTransient<FileHashViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.FileHashPage>();
+            services.AddTransient<RegexTemplateViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.RegexTemplatePage>();
             services.AddTransient<JsonCSharpConverterViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.JsonCSharpConverterPage> ();
             services.AddTransient<SettingsViewModel>();
@@ -136,6 +146,11 @@ public partial class App : Application
         ser.AddDependence<EncodingJsonViewModel, Views.ControlPage.DeveloperTools.EncodingJsonPage>();
         ser.AddDependence<TimestampConverterViewModel, Views.ControlPage.DeveloperTools.TimestampConverterPage>();
         ser.AddDependence<CalculatorViewModel, Views.ControlPage.DeveloperTools.CalculatorPage>();
+        ser.AddDependence<ColorPickerViewModel, Views.ControlPage.DeveloperTools.ColorPickerPage>();
+        ser.AddDependence<SnippetSandboxViewModel, Views.ControlPage.DeveloperTools.SnippetSandboxPage>();
+        ser.AddDependence<ChineseScriptViewModel, Views.ControlPage.DeveloperTools.ChineseScriptPage>();
+        ser.AddDependence<FileHashViewModel, Views.ControlPage.DeveloperTools.FileHashPage>();
+        ser.AddDependence<RegexTemplateViewModel, Views.ControlPage.DeveloperTools.RegexTemplatePage>();
         ser.AddDependence<DocumentOverviewViewModel, DocumentOverviewPage>();
         ser.AddDependence<OfflineToolsDocumentViewModel, Views.Document.OfflineToolsDocumentPage>();
         ser.AddDependence<OnlineToolsDocumentViewModel, Views.Document.OnlineToolsDocumentPage>();
