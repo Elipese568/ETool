@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:controls="using:AppUIBasics.Controls" 
+    xmlns:controls="using:AppUIBasics.Controls"
     xmlns:data="using:EliTool.Models"
     mc:Ignorable="d">
 
@@ -13,19 +13,32 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Controls/ControlItemTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary.ThemeDictionaries>
-                <ResourceDictionary x:Key="Light">
-                    <Color x:Key="HeaderBackgroundFirstStop">#FFCFD8E4</Color>
-                    <Color x:Key="HeaderBackgroundLastStop">#00CFD8E4</Color>
-                </ResourceDictionary>
-                <ResourceDictionary x:Key="Dark">
-                    <Color x:Key="HeaderBackgroundFirstStop">#FF000000</Color>
-                    <Color x:Key="HeaderBackgroundLastStop">#00000000</Color>
-                </ResourceDictionary>
-            </ResourceDictionary.ThemeDictionaries>
+
+            <Style x:Key="AuroraHeroTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleLargeTextBlockStyle}">
+                <Setter Property="FontSize" Value="40" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{ThemeResource AuroraTextPrimaryBrush}" />
+                <Setter Property="LineHeight" Value="48" />
+            </Style>
+
+            <Style x:Key="AuroraHeroSubtitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Foreground" Value="{ThemeResource AuroraTextSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <Style x:Key="AuroraVersionChipStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AuroraAccentSoftBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="10,4" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
         </ResourceDictionary>
     </Page.Resources>
-    <Grid HorizontalAlignment="Stretch" Margin="-56,-24,-56,0" x:Name="ContentArea">
+
+    <Grid HorizontalAlignment="Stretch" x:Name="ContentArea">
         <ScrollViewer x:Name="ContentScrollViewer"
                       HorizontalScrollMode="Disabled"
                       HorizontalScrollBarVisibility="Disabled"
@@ -33,33 +46,109 @@
                       VerticalScrollBarVisibility="Auto"
                       ZoomMode="Disabled">
             <StackPanel HorizontalAlignment="Stretch">
-            <Grid Height="auto" HorizontalAlignment="Stretch">
-                <Grid.Background>
-                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                        <LinearGradientBrush.GradientStops>
-                            <GradientStop Color="{ThemeResource HeaderBackgroundFirstStop}"/>
-                            <GradientStop Color="{ThemeResource HeaderBackgroundLastStop}" Offset="1.0"/>
-                        </LinearGradientBrush.GradientStops>
-                    </LinearGradientBrush>
-                </Grid.Background>
-                <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="50">
-                        <StackPanel Orientation="Vertical">
-                            <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind ViewModel.VersionLabel}" />
-                            <TextBlock Style="{StaticResource TitleLargeTextBlockStyle}">Elipese Tool <LineBreak/>Gallery</TextBlock>
-                        </StackPanel>
-                    </Grid>
-                <Image HorizontalAlignment="Right" Height="auto" Width="auto" Source="/Assets/Header.png" Stretch="None"/>
-                <controls:TileGallery 
+
+                <!--  Hero：品牌光晕贯穿；上半区左文右图，下半区单独一行放入口磁贴（互不遮挡）  -->
+                <Grid x:Name="HeroArea" HorizontalAlignment="Stretch">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="{ThemeResource AuroraGlowPrimaryColor}" Offset="0" />
+                                <GradientStop Color="{ThemeResource AuroraGlowSecondaryColor}" Offset="0.65" />
+                                <GradientStop Color="{ThemeResource AuroraGlowTertiaryColor}" Offset="1" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>
+                    </Grid.Background>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="HeroLayoutStates">
+                            <VisualState x:Name="WideHero">
+                                <VisualState.StateTriggers>
+                                    <AdaptiveTrigger MinWindowWidth="900" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters />
+                            </VisualState>
+                            <VisualState x:Name="NarrowHero">
+                                <VisualState.StateTriggers>
+                                    <AdaptiveTrigger MinWindowWidth="0" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters>
+                                    <Setter Target="HeroText.(Grid.ColumnSpan)" Value="2" />
+                                    <Setter Target="HeroText.Margin" Value="40,28,40,0" />
+                                    <Setter Target="HeroImage.(Grid.Row)" Value="1" />
+                                    <Setter Target="HeroImage.(Grid.Column)" Value="0" />
+                                    <Setter Target="HeroImage.(Grid.ColumnSpan)" Value="2" />
+                                    <Setter Target="HeroImage.HorizontalAlignment" Value="Center" />
+                                    <Setter Target="HeroImage.MaxHeight" Value="200" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+
+                    <!--  左：版本胶囊 + 标题 + 副标题  -->
+                    <StackPanel x:Name="HeroText"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Margin="48,28,24,20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                MaxWidth="520"
+                                Spacing="12">
+                        <Border Style="{StaticResource AuroraVersionChipStyle}">
+                            <TextBlock Text="{x:Bind ViewModel.VersionLabel}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource AuroraAccentBrush}" />
+                        </Border>
+                        <TextBlock Style="{StaticResource AuroraHeroTitleStyle}">Elipese Tool <LineBreak/>Gallery</TextBlock>
+                        <TextBlock Style="{StaticResource AuroraHeroSubtitleStyle}" Text="内置 24 个桌面小工具 · 打开即用 · 尽量在本机完成" />
+                    </StackPanel>
+
+                    <!--  右：Header.png 主体图（独立列，不被磁贴遮挡）  -->
+                    <Image x:Name="HeroImage"
+                           Grid.Row="0"
+                           Grid.Column="1"
+                           Margin="0,28,48,20"
+                           MaxWidth="520"
+                           MaxHeight="260"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Source="/Assets/Header.png"
+                           Stretch="Uniform" />
+
+                    <!--  下：入口磁贴单独一行  -->
+                    <controls:TileGallery
                         x:Name="headerTileGallery"
-                        Grid.Row="1"
-                        Margin="0,0,0,0"
-                        VerticalAlignment="Bottom"
-                        HorizontalAlignment="Stretch"/>
-            </Grid>
-            <GridView Margin="35" ItemTemplate="{StaticResource ControlItemInfoTemplate}" ItemsSource="{x:Bind ControlInfos}" IsItemClickEnabled="True" ItemClick="GridView_ItemClick"
-                      ScrollViewer.VerticalScrollMode="Disabled"
-                      ScrollViewer.VerticalScrollBarVisibility="Disabled">
-            </GridView>
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,24"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Stretch" />
+                </Grid>
+
+                <!--  工具卡片区  -->
+                <StackPanel Margin="40,28,40,40" Spacing="16" HorizontalAlignment="Stretch">
+                    <TextBlock Text="全部工具"
+                               FontSize="18"
+                               Style="{StaticResource AuroraSectionTitleStyle}" />
+                    <GridView ItemTemplate="{StaticResource ControlItemInfoTemplate}"
+                              ItemContainerStyle="{StaticResource AuroraToolCardContainerStyle}"
+                              ItemsSource="{x:Bind ControlInfos}"
+                              IsItemClickEnabled="True"
+                              ItemClick="GridView_ItemClick"
+                              ScrollViewer.VerticalScrollMode="Disabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    </GridView>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
     </Grid>

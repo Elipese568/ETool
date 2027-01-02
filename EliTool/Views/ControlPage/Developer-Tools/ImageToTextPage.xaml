@@ -13,36 +13,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="图片转文字图标"
-                        Source="ms-appx:///Assets/Control/Image/ImageToText.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="图片转文字图标" Source="ms-appx:///Assets/Control/Image/ImageToText.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -55,12 +46,7 @@
                     Severity="Informational" />
 
                 <!--  图片与识别控制  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
 
                         <Grid ColumnSpacing="12">
@@ -75,7 +61,7 @@
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.SourceText, Mode=OneWay}"
                                 TextTrimming="CharacterEllipsis"
@@ -83,12 +69,8 @@
                         </Grid>
 
                         <!--  预览区：未选图时显示占位提示  -->
-                        <Border
-                            Height="300"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="6">
+                        <Border Style="{StaticResource AuroraInsetStyle}"
+                            Height="300">
                             <Grid>
                                 <Image
                                     x:Name="PreviewImage"
@@ -105,11 +87,11 @@
                                     <FontIcon
                                         HorizontalAlignment="Center"
                                         FontSize="36"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Glyph="&#xEB9F;" />
                                     <TextBlock
                                         HorizontalAlignment="Center"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{StaticResource BodyTextBlockStyle}"
                                         Text="尚未选择图片。点击“选择图片…”或“粘贴图片”开始。"
                                         TextWrapping="Wrap" />
@@ -177,7 +159,7 @@
                                 Click="RecognizeButton_Click"
                                 Content="{x:Bind ViewModel.RecognizeButtonText, Mode=OneWay}"
                                 IsEnabled="{x:Bind ViewModel.CanRecognize, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="用本机 Windows OCR 识别当前图片中的文字" />
 
                             <Button
@@ -202,7 +184,7 @@
                                     IsActive="{x:Bind ViewModel.IsProgressActive, Mode=OneWay}" />
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.ProgressText, Mode=OneWay}"
                                     TextWrapping="Wrap" />
@@ -210,7 +192,7 @@
                         </Grid>
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.LanguageHint}"
                             TextWrapping="Wrap" />
@@ -227,12 +209,7 @@
                 </Border>
 
                 <!--  识别结果  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="10">
 
                         <Grid ColumnSpacing="12">
@@ -246,7 +223,7 @@
                                     Text="识别结果"
                                     Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.ResultSummary, Mode=OneWay}"
                                     TextWrapping="Wrap" />
@@ -272,14 +249,14 @@
                         </Grid>
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.ResultMetaText, Mode=OneWay}"
                             TextWrapping="Wrap"
                             Visibility="{x:Bind ViewModel.ResultMetaVisibility, Mode=OneWay}" />
 
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource BodyTextBlockStyle}"
                             Text="{x:Bind ViewModel.ResultEmptyHint, Mode=OneWay}"
                             TextWrapping="Wrap"
@@ -337,13 +314,8 @@
                             <ItemsControl ItemsSource="{x:Bind ViewModel.ResultLines, Mode=OneWay}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border
-                                            Margin="0,0,0,6"
-                                            Padding="10,6"
-                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="6">
+                                        <Border Style="{StaticResource AuroraInsetStyle}"
+                                            Margin="0,0,0,6">
                                             <Grid ColumnSpacing="10">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
@@ -354,7 +326,7 @@
                                                     MinWidth="24"
                                                     VerticalAlignment="Top"
                                                     FontFamily="Consolas"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
                                                     Text="{Binding NumberText}" />
                                                 <TextBlock
@@ -384,7 +356,7 @@
                                 Style="{StaticResource BodyStrongTextBlockStyle}"
                                 TextWrapping="Wrap" />
                             <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.TableHint, Mode=OneWay}"
                                 TextWrapping="Wrap" />
@@ -428,33 +400,28 @@
                 </Border>
 
                 <!--  说明与限制  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock
                             Text="说明"
                             Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="本页使用 Windows 自带的 Windows.Media.Ocr 在本机识别文字，不联网、不上传图片，也不保存图片或识别结果；关闭页面后结果即丢弃。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="支持 PNG、JPG、JPEG、BMP、GIF、TIFF、HEIC、WebP 等系统解码器可解码的图片。最长边超过 4096 像素的图片会等比缩小后再识别；过小的图片会自动放大；超过 64 MB 的图片或超过 1 亿像素的图片会提示先缩小。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="识别语言只列出本机已安装的 Windows OCR 语言包；“自动”跟随 Windows 用户语言设置。语言包在“设置 → 时间和语言 → 语言和区域 → 语言选项 → 可选功能”中安装“光学字符识别”。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="限制：表格模式按 OCR 行的坐标聚类，仅适合简单表格；合并单元格、多行单元格、多栏或竖排可能误判，复杂版面请使用纯文本。手写、艺术字、低清晰度或复杂背景的图片识别率有限。Windows OCR 本身不能中途取消，点击“取消”会在当前识别步骤完成后丢弃结果。"
                             TextWrapping="Wrap" />

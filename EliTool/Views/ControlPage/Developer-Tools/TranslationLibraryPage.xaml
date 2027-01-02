@@ -13,36 +13,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="翻译记录与词典图标"
-                        Source="ms-appx:///Assets/Control/Image/TranslationHistory.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="翻译记录与词典图标" Source="ms-appx:///Assets/Control/Image/TranslationHistory.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -67,12 +58,7 @@
 
                 <!--  历史记录  -->
                 <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.HistoryTabVisibility, Mode=OneWay}">
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="12">
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -109,10 +95,10 @@
                             <TextBlock
                                 Text="{x:Bind ViewModel.HistorySummaryText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="翻译历史保存在本机 %LOCALAPPDATA%\ETool\translation\history.json，不会上传。默认不自动记录：只有用户在翻译对照页开启“保存到历史”后，成功译文才会写入。" />
                         </StackPanel>
@@ -121,7 +107,7 @@
                     <TextBlock
                         Margin="4,8,4,0"
                         Style="{StaticResource BodyTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Text="{x:Bind ViewModel.HistoryEmptyText, Mode=OneWay}"
                         TextWrapping="Wrap"
                         Visibility="{x:Bind ViewModel.HistoryEmptyVisibility, Mode=OneWay}" />
@@ -131,13 +117,8 @@
                         Visibility="{x:Bind ViewModel.HistoryListVisibility, Mode=OneWay}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border
-                                    Margin="0,0,0,8"
-                                    Padding="14,10"
-                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="8">
+                                <Border Style="{StaticResource AuroraCardStyle}"
+                                    Margin="0,0,0,8">
                                     <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -157,23 +138,23 @@
                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                 <TextBlock
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="{Binding LanguageText}" />
                                                 <TextBlock
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="·" />
                                                 <TextBlock
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="{Binding EngineText}" />
                                                 <TextBlock
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="·" />
                                                 <TextBlock
                                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                     Text="{Binding CreatedAtText}" />
                                             </StackPanel>
                                         </StackPanel>
@@ -192,12 +173,7 @@
 
                 <!--  生词本  -->
                 <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.VocabularyTabVisibility, Mode=OneWay}">
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="10">
                             <TextBlock Text="手动添加生词" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <Grid ColumnSpacing="8" RowSpacing="8">
@@ -243,16 +219,11 @@
                                 Click="AddVocabularyButton_Click"
                                 Content="添加到生词本"
                                 IsEnabled="{x:Bind ViewModel.CanAddVocabulary, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}" />
+                                Style="{StaticResource AuroraPrimaryButtonStyle}" />
                         </StackPanel>
                     </Border>
 
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="10">
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
@@ -265,7 +236,7 @@
                                     <TextBlock
                                         Text="{x:Bind ViewModel.VocabularySummaryText, Mode=OneWay}"
                                         Style="{StaticResource CaptionTextBlockStyle}"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                 </StackPanel>
                                 <Button
                                     Grid.Column="1"
@@ -284,12 +255,12 @@
                             </Grid>
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="导出时以 = + - @ 开头的字段会前置单引号，避免被表格软件当作公式执行。" />
                             <TextBlock
                                 Style="{StaticResource BodyTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Text="{x:Bind ViewModel.VocabularyEmptyText, Mode=OneWay}"
                                 TextWrapping="Wrap"
                                 Visibility="{x:Bind ViewModel.VocabularyEmptyVisibility, Mode=OneWay}" />
@@ -298,13 +269,8 @@
                                 Visibility="{x:Bind ViewModel.VocabularyListVisibility, Mode=OneWay}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border
-                                            Margin="0,0,0,8"
-                                            Padding="14,10"
-                                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="8">
+                                        <Border Style="{StaticResource AuroraCardStyle}"
+                                            Margin="0,0,0,8">
                                             <Grid ColumnSpacing="12">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -320,7 +286,7 @@
                                                             VerticalAlignment="Bottom"
                                                             IsTextSelectionEnabled="True"
                                                             Style="{StaticResource CaptionTextBlockStyle}"
-                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                             Text="{Binding Phonetic}" />
                                                     </StackPanel>
                                                     <TextBlock
@@ -331,7 +297,7 @@
                                                     <TextBlock
                                                         IsTextSelectionEnabled="True"
                                                         Style="{StaticResource CaptionTextBlockStyle}"
-                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                         Text="{Binding Note}"
                                                         TextWrapping="Wrap" />
                                                 </StackPanel>
@@ -352,12 +318,7 @@
 
                 <!--  英文词典  -->
                 <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.DictionaryTabVisibility, Mode=OneWay}">
-                    <Border
-                        Padding="16,14"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="10">
                             <TextBlock Text="英文词典查询" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <Grid ColumnSpacing="8">
@@ -382,7 +343,7 @@
                                     Click="LookupButton_Click"
                                     Content="{x:Bind ViewModel.LookupButtonText, Mode=OneWay}"
                                     IsEnabled="{x:Bind ViewModel.CanLookupWord, Mode=OneWay}"
-                                    Style="{ThemeResource AccentButtonStyle}" />
+                                    Style="{StaticResource AuroraPrimaryButtonStyle}" />
                                 <Button
                                     Grid.Column="2"
                                     VerticalAlignment="Bottom"
@@ -392,7 +353,7 @@
                             </Grid>
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Text="{x:Bind ViewModel.DictionaryInputHint, Mode=OneWay}"
                                 TextWrapping="Wrap" />
                             <ProgressRing
@@ -407,17 +368,12 @@
                     <TextBlock
                         Margin="4,8,4,0"
                         Style="{StaticResource BodyTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Text="{x:Bind ViewModel.DictionaryEmptyText, Mode=OneWay}"
                         TextWrapping="Wrap"
                         Visibility="{x:Bind ViewModel.DictionaryEmptyVisibility, Mode=OneWay}" />
 
-                    <Border
-                        Padding="20,16"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8"
+                    <Border Style="{StaticResource AuroraCardStyle}"
                         Visibility="{x:Bind ViewModel.DictionaryResultVisibility, Mode=OneWay}">
                         <StackPanel Spacing="12">
                             <Grid ColumnSpacing="12">
@@ -435,7 +391,7 @@
                                     <TextBlock
                                         IsTextSelectionEnabled="True"
                                         Style="{StaticResource BodyTextBlockStyle}"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Text="{x:Bind ViewModel.DictionaryPhoneticText, Mode=OneWay}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
@@ -449,13 +405,8 @@
                             <ItemsControl ItemsSource="{x:Bind ViewModel.DictionaryMeanings}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border
-                                            Margin="0,0,0,8"
-                                            Padding="12,8"
-                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="6">
+                                        <Border Style="{StaticResource AuroraInsetStyle}"
+                                            Margin="0,0,0,8">
                                             <StackPanel Spacing="4">
                                                 <TextBlock
                                                     Style="{StaticResource BodyStrongTextBlockStyle}"
@@ -471,7 +422,7 @@
                                                                     TextWrapping="Wrap" />
                                                                 <TextBlock
                                                                     FontStyle="Italic"
-                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                    Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                                                     IsTextSelectionEnabled="True"
                                                                     Text="{Binding Example}"
                                                                     TextWrapping="Wrap" />
@@ -487,22 +438,17 @@
                         </StackPanel>
                     </Border>
 
-                    <Border
-                        Padding="16,12"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
+                    <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                         <StackPanel Spacing="6">
                             <TextBlock Text="隐私与限制" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="只有点击“查询”（或在输入框中按 Enter）时才会向 https://api.dictionaryapi.dev 发送这个英文单词；输入变化不会联网。仅接受 2–36 个 ASCII 英文字母组成的单词，可含词内连字符或撇号。" />
                             <TextBlock
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 TextWrapping="Wrap"
                                 Text="词典数据来自 Free Dictionary API，可能缺少个别词条或音标；本页不提供朗读 / TTS。" />
                         </StackPanel>

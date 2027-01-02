@@ -34,8 +34,26 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled"
-                  HorizontalContentAlignment="Stretch">
-        <Grid x:Name="ContentArea" RowSpacing="10" Padding="0,0,0,8">
+                 HorizontalContentAlignment="Stretch">
+       <StackPanel Style="{StaticResource AuroraPageRootStyle}">
+            <!--  标题区  -->
+            <Grid Style="{StaticResource AuroraPageHeaderStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource AuroraIconTileStyle}">
+                    <Image Style="{StaticResource AuroraPageIconStyle}"
+                           AutomationProperties.Name="图片格式转换器图标"
+                           Source="ms-appx:///Assets/Control/Image/PictureConverter.png" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Style="{StaticResource AuroraPageTitleStyle}" Text="图片格式转换器" />
+                    <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}"
+                               Text="从一个格式的图片转换到另一个格式的图片 · 本机完成" />
+                </StackPanel>
+            </Grid>
+            <Grid x:Name="ContentArea" RowSpacing="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
@@ -89,7 +107,7 @@
                         </Border>
                         <TextBlock Text="{x:Bind ViewModel.SourceLabel, Mode=OneWay}"
                                    Style="{ThemeResource CaptionTextBlockStyle}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                    HorizontalAlignment="Center"
                                    TextTrimming="CharacterEllipsis"
                                    MaxWidth="320"/>
@@ -105,7 +123,7 @@
                     <StackPanel Spacing="8" HorizontalAlignment="Center" Orientation="Horizontal">
                         <Button HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            Style="{ThemeResource AccentButtonStyle}"
+                            Style="{StaticResource AuroraPrimaryButtonStyle}"
                             Command="{x:Bind ViewModel.PickPictureCommand}">
                             选取图片
                         </Button>
@@ -126,16 +144,11 @@
                 </Grid>
             </Grid>
 
-            <Border Grid.Row="2"
-                    Padding="16"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+            <Border Style="{StaticResource AuroraCardStyle}" Grid.Row="2">
                 <StackPanel Spacing="12">
                     <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="转换并另存"/>
                     <TextBlock Style="{ThemeResource BodyTextBlockStyle}"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                TextWrapping="Wrap"
                                Text="选择输出格式，然后点击「转换并另存…」指定保存位置。PNG 与 TIFF 保留透明通道；JPEG 与 BMP 不支持透明度，透明区域会合成到白色背景。"/>
                     <StackPanel Orientation="Horizontal" Spacing="10">
@@ -143,7 +156,7 @@
                                   MinWidth="180"
                                   ItemsSource="{x:Bind ViewModel.OutputFormats}"
                                   SelectedIndex="{x:Bind ViewModel.SelectedFormatIndex, Mode=TwoWay}"/>
-                        <Button Style="{ThemeResource AccentButtonStyle}"
+                        <Button Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 VerticalAlignment="Bottom"
                                 MinWidth="160"
                                 Command="{x:Bind ViewModel.ConvertAndSaveCommand}">
@@ -287,8 +300,9 @@
                             </UserControl>
                         </DataTemplate>
                     </ListView.ItemTemplate>
-                </ListView>
-            </StackPanel>
-        </Grid>
-    </ScrollViewer>
+               </ListView>
+           </StackPanel>
+       </Grid>
+        </StackPanel>
+   </ScrollViewer>
 </Page>

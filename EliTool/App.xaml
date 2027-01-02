@@ -1,4 +1,4 @@
-﻿<Application
+<Application
     x:Class="EliTool.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -9,8 +9,125 @@
                 <ResourceDictionary Source="/Styles/FontSizes.xaml" />
                 <ResourceDictionary Source="/Styles/Thickness.xaml" />
                 <ResourceDictionary Source="/Styles/TextBlock.xaml" />
+                <ResourceDictionary Source="/Styles/VisualSystem.xaml" />
                 <ResourceDictionary Source="/Controls/ControlItemTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                Aurora 全局覆盖：只覆盖 WinUI 里"卡片 / accent / 列表与导航选中态"这几组 brush，
+                让 24 个工具页、SettingsCard、NavigationView、AccentButton 用同一套品牌语言。
+                颜色与 Styles/VisualSystem.xaml 中的 Aurora token 保持一致（此处必须直接写在
+                Application.Resources 上，才能确定性地盖过 XamlControlsResources）。
+            -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+                    <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+
+                    <Color x:Key="AccentFillColorDefault">#FF2A6FD6</Color>
+                    <Color x:Key="AccentFillColorSecondary">#FF1F5FBF</Color>
+                    <Color x:Key="AccentFillColorTertiary">#FF184C9E</Color>
+                    <Color x:Key="AccentFillColorDisabled">#FFB9C6DA</Color>
+                    <Color x:Key="TextOnAccentFillColorPrimary">#FFFFFFFF</Color>
+                    <Color x:Key="TextOnAccentFillColorSecondary">#FFFFFFFF</Color>
+                    <Color x:Key="TextOnAccentFillColorDisabled">#FFFFFFFF</Color>
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{ThemeResource AccentFillColorDefault}" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{ThemeResource AccentFillColorSecondary}" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{ThemeResource AccentFillColorTertiary}" />
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="{ThemeResource AccentFillColorDisabled}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="{ThemeResource TextOnAccentFillColorPrimary}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="{ThemeResource TextOnAccentFillColorSecondary}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="{ThemeResource TextOnAccentFillColorDisabled}" />
+                    <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#1F0C1424" />
+                    <SolidColorBrush x:Key="AccentControlElevationBorderDisabledBrush" Color="#140C1424" />
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#FF2A6FD6" />
+
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FFF5F8FC" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FFDCE4F0" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidColorBrush" Color="#FFDCE4F0" />
+
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#0F0C1424" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1A0C1424" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1F3D8BF2" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#333D8BF2" />
+
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#0F0C1424" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#1A0C1424" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1F3D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#333D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#333D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FF1F5FBF" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="#FF1F5FBF" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPressed" Color="#FF184C9E" />
+                    <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF2A6FD6" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+                    <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+
+                    <Color x:Key="AccentFillColorDefault">#FF2C72D8</Color>
+                    <Color x:Key="AccentFillColorSecondary">#FF3478DC</Color>
+                    <Color x:Key="AccentFillColorTertiary">#FF1F5FBF</Color>
+                    <Color x:Key="AccentFillColorDisabled">#FF2A3446</Color>
+                    <Color x:Key="TextOnAccentFillColorPrimary">#FFFFFFFF</Color>
+                    <Color x:Key="TextOnAccentFillColorSecondary">#FFFFFFFF</Color>
+                    <Color x:Key="TextOnAccentFillColorDisabled">#FFFFFFFF</Color>
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{ThemeResource AccentFillColorDefault}" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{ThemeResource AccentFillColorSecondary}" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{ThemeResource AccentFillColorTertiary}" />
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="{ThemeResource AccentFillColorDisabled}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="{ThemeResource TextOnAccentFillColorPrimary}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="{ThemeResource TextOnAccentFillColorSecondary}" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="{ThemeResource TextOnAccentFillColorDisabled}" />
+                    <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#33FFFFFF" />
+                    <SolidColorBrush x:Key="AccentControlElevationBorderDisabledBrush" Color="#19FFFFFF" />
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#FF2C72D8" />
+
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF152036" />
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF101A2E" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF26344F" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidColorBrush" Color="#FF26344F" />
+
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#333D8BF2" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#4D3D8BF2" />
+
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#333D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#4D3D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#4D3D8BF2" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FF9CC4FA" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="#FF9CC4FA" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPressed" Color="#FFB6D4FC" />
+                    <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF3D8BF2" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="AccentControlElevationBorderDisabledBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidColorBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPressed" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

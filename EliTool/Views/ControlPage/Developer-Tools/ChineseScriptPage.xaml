@@ -11,36 +11,27 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="简繁转换图标"
-                        Source="ms-appx:///Assets/Control/Image/ChineseScript.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="简繁转换图标" Source="ms-appx:///Assets/Control/Image/ChineseScript.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
@@ -53,12 +44,7 @@
                     Severity="Informational" />
 
                 <!--  方向选择  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock Text="转换方向" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -84,7 +70,7 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.ModeHint, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -93,7 +79,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button
                         x:Name="ConvertButton"
-                        Style="{ThemeResource AccentButtonStyle}"
+                        Style="{StaticResource AuroraPrimaryButtonStyle}"
                         AutomationProperties.Name="转换简繁"
                         Click="ConvertButton_Click"
                         Content="转换"
@@ -149,7 +135,7 @@
                                 VerticalAlignment="Center"
                                 Text="{x:Bind ViewModel.InputLengthText, Mode=OneWay}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                         </Grid>
                         <TextBox
                             x:Name="InputBox"
@@ -181,7 +167,7 @@
                                 VerticalAlignment="Center"
                                 Text="逐字映射，不改变地区用词"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                         </Grid>
                         <TextBox
                             x:Name="OutputBox"
@@ -201,28 +187,23 @@
                 </Grid>
 
                 <!--  引擎、自动规则与限制说明  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock Text="转换引擎与规则" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.EngineNote}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.AutoModeNote}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.LimitationNote}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.LimitNote}"

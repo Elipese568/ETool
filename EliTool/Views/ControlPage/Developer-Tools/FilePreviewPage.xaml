@@ -10,35 +10,26 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="通用文件预览图标"
-                        Source="ms-appx:///Assets/Control/Image/FilePreview.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="通用文件预览图标" Source="ms-appx:///Assets/Control/Image/FilePreview.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
-                            Style="{StaticResource TitleTextBlockStyle}"
+                            Style="{StaticResource AuroraPageTitleStyle}"
                             Text="{x:Bind ViewModel.PageTitle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource BodyTextBlockStyle}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             Text="{x:Bind ViewModel.PageSubtitle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -54,12 +45,8 @@
                     Title="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" />
 
                 <!--  路径输入与文件选择  -->
-                <Border
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel Padding="16,14" Spacing="10">
+                <Border Style="{StaticResource AuroraCardStyle}">
+                    <StackPanel Spacing="10">
                         <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="文件路径" />
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
@@ -78,7 +65,7 @@
                                 Grid.Column="1"
                                 Command="{x:Bind ViewModel.LoadFromPathCommand}"
                                 IsEnabled="{x:Bind ViewModel.CanLoad, Mode=OneWay}"
-                                Style="{ThemeResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="按输入的路径只读预览">
                                 <TextBlock Text="预览" />
                             </Button>
@@ -91,7 +78,7 @@
                             </Button>
                         </Grid>
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="可选择任意文件：本页先按扩展名与内容分类，再决定是否支持预览；路径首尾成对的双引号会被忽略。"
                             TextWrapping="Wrap" />
@@ -99,13 +86,9 @@
                 </Border>
 
                 <!--  文件信息（未知 / 不支持的类型也显示）  -->
-                <Border
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8"
+                <Border Style="{StaticResource AuroraCardStyle}"
                     Visibility="{x:Bind ViewModel.HasFileVisibility, Mode=OneWay}">
-                    <StackPanel Padding="16,12" Spacing="8">
+                    <StackPanel Spacing="8">
                         <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="文件信息" />
                         <Grid ColumnSpacing="12" RowSpacing="6">
                             <Grid.ColumnDefinitions>
@@ -120,7 +103,7 @@
                             </Grid.RowDefinitions>
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource CaptionTextBlockStyle}"
                                 Text="名称" />
                             <TextBlock
@@ -133,7 +116,7 @@
                             <TextBlock
                                 Grid.Row="1"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource CaptionTextBlockStyle}"
                                 Text="大小" />
                             <TextBlock
@@ -145,7 +128,7 @@
                             <TextBlock
                                 Grid.Row="2"
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource CaptionTextBlockStyle}"
                                 Text="类型" />
                             <TextBlock
@@ -157,7 +140,7 @@
                             <TextBlock
                                 Grid.Row="3"
                                 VerticalAlignment="Top"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.DetailLabel, Mode=OneWay}" />
                             <TextBlock
@@ -181,11 +164,7 @@
                     Title="{x:Bind ViewModel.NoticeTitle, Mode=OneWay}" />
 
                 <!--  预览区域：文本 / 图片 / PDF / 占位 / 忙碌遮罩  -->
-                <Border
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <Grid MinHeight="360">
                         <StackPanel>
 
@@ -221,7 +200,7 @@
                                             Text="文件为空" />
                                         <TextBlock
                                             HorizontalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                             Style="{ThemeResource CaptionTextBlockStyle}"
                                             Text="没有可显示的文本（0 字节或仅含 BOM）。" />
                                     </StackPanel>
@@ -232,7 +211,7 @@
                                     BorderThickness="0,1,0,0"
                                     Visibility="{x:Bind ViewModel.MarkdownHintVisibility, Mode=OneWay}">
                                     <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{ThemeResource CaptionTextBlockStyle}"
                                         Text="Markdown 仅以只读纯文本显示，不渲染标题、列表等富文本格式。"
                                         TextWrapping="Wrap" />
@@ -254,7 +233,7 @@
                                     BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                                     BorderThickness="0,1,0,0">
                                     <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{ThemeResource CaptionTextBlockStyle}"
                                         Text="图片按 EXIF 方向校正显示；动图 / 多帧图仅显示首帧；超过显示上限时会等比降采样。"
                                         TextWrapping="Wrap" />
@@ -287,7 +266,7 @@
                                     </Button>
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{ThemeResource CaptionTextBlockStyle}"
                                         Text="{x:Bind ViewModel.PdfPageMetaText, Mode=OneWay}" />
                                 </StackPanel>
@@ -305,7 +284,7 @@
                                     BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                                     BorderThickness="0,1,0,0">
                                     <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                         Style="{ThemeResource CaptionTextBlockStyle}"
                                         Text="PDF 由 Windows.Data.Pdf 在本页内逐页渲染；加密或损坏的文件会给出中文提示。"
                                         TextWrapping="Wrap" />
@@ -323,12 +302,12 @@
                             Visibility="{x:Bind ViewModel.PlaceholderVisibility, Mode=OneWay}">
                             <TextBlock
                                 HorizontalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource SubtitleTextBlockStyle}"
                                 Text="{x:Bind ViewModel.PlaceholderTitle, Mode=OneWay}"
                                 TextAlignment="Center" />
                             <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{ThemeResource BodyTextBlockStyle}"
                                 Text="{x:Bind ViewModel.PlaceholderText, Mode=OneWay}"
                                 TextAlignment="Center"
@@ -336,8 +315,7 @@
                         </StackPanel>
 
                         <!--  忙碌遮罩：进度环 + 说明 + 取消  -->
-                        <Border
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        <Border Style="{StaticResource AuroraCardStyle}"
                             Opacity="0.94"
                             Visibility="{x:Bind ViewModel.BusyVisibility, Mode=OneWay}">
                             <StackPanel
@@ -368,35 +346,31 @@
                 </Border>
 
                 <!--  支持范围与限制  -->
-                <Border
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel Padding="16,12" Spacing="6">
+                <Border Style="{StaticResource AuroraCardStyle}">
+                    <StackPanel Spacing="6">
                         <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="支持范围与限制" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="支持：纯文本 / 代码 / Markdown（只读纯文本，不渲染富文本）、系统 WIC 能解码的常见图片、PDF。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="文本：按 BOM 识别 UTF-8 / UTF-16 / UTF-32；无 BOM 按 UTF-8 解码，非法字节以 � 替换；最多读取前 1 MB、显示前 5,000 行，超出会提示截断。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="图片：文件 ≤ 128 MB，源图单边 ≤ 16384 像素且总像素 ≤ 50 MP；超过显示上限（单边 8192 / 16 MP）时等比降采样。动图 / 多帧图只显示首帧；HEIC、AVIF、RAW 等取决于系统已安装的解码器。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="PDF：文件 ≤ 100 MB、最多 100 页；单页按约 1.5 倍 DIP 宽度渲染，最大 1600 像素宽；加密 PDF 需先解除密码。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{ThemeResource CaptionTextBlockStyle}"
                             Text="不支持：Office 文档、CAD / 3D、音视频、字体、压缩包 / 镜像等。本页不调用 Office/COM、不联网、不写入或修改原文件；Markdown 也不做富文本渲染。"
                             TextWrapping="Wrap" />

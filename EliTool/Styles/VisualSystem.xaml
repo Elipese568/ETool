@@ -1,0 +1,295 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Aurora 视觉体系（v9 品牌锚点）：
+        天蓝 #3D8BF2 → 靛紫 #5E62E8、青蓝 #1C9DBD → 天蓝 #2A8FD0、深海军蓝 #0C1424、青绿高光 #3FE3C6。
+        交互用 accent 为了满足 WCAG 正文 4.5:1 做了加深（Light #2A6FD6 / Dark #2C72D8），
+        品牌原色保留在光晕、图标与装饰渐变里。
+    -->
+
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!--  ============  Light  ============  -->
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="AuroraBrandSkyColor">#FF3D8BF2</Color>
+            <Color x:Key="AuroraBrandIndigoColor">#FF5E62E8</Color>
+            <Color x:Key="AuroraBrandCyanColor">#FF1C9DBD</Color>
+            <Color x:Key="AuroraBrandTealColor">#FF3FE3C6</Color>
+            <Color x:Key="AuroraBrandNavyColor">#FF0C1424</Color>
+
+            <Color x:Key="AuroraPageBackgroundColor">#F2F5F8FC</Color>
+            <Color x:Key="AuroraCardBackgroundColor">#FFFFFFFF</Color>
+            <Color x:Key="AuroraCardSecondaryBackgroundColor">#FFF5F8FC</Color>
+            <Color x:Key="AuroraIconTileBackgroundColor">#FFF0F5FE</Color>
+            <Color x:Key="AuroraBorderColor">#FFDCE4F0</Color>
+            <Color x:Key="AuroraBorderStrongColor">#FFC3D0E6</Color>
+            <Color x:Key="AuroraDividerColor">#FFE4EBF5</Color>
+
+            <Color x:Key="AuroraTextPrimaryColor">#FF0C1424</Color>
+            <Color x:Key="AuroraTextSecondaryColor">#FF44536B</Color>
+            <Color x:Key="AuroraTextTertiaryColor">#FF63718A</Color>
+
+            <Color x:Key="AuroraAccentColor">#FF2A6FD6</Color>
+            <Color x:Key="AuroraAccentHoverColor">#FF1F5FBF</Color>
+            <Color x:Key="AuroraAccentPressedColor">#FF184C9E</Color>
+            <Color x:Key="AuroraAccentSoftColor">#1F3D8BF2</Color>
+            <Color x:Key="AuroraAccentOnColor">#FFFFFFFF</Color>
+
+            <Color x:Key="AuroraHoverFillColor">#0F0C1424</Color>
+            <Color x:Key="AuroraPressedFillColor">#1A0C1424</Color>
+            <Color x:Key="AuroraSelectedFillColor">#1F3D8BF2</Color>
+            <Color x:Key="AuroraSelectedHoverFillColor">#333D8BF2</Color>
+
+            <Color x:Key="AuroraGlowPrimaryColor">#263D8BF2</Color>
+            <Color x:Key="AuroraGlowSecondaryColor">#1F5E62E8</Color>
+            <Color x:Key="AuroraGlowTertiaryColor">#143FE3C6</Color>
+
+            <SolidColorBrush x:Key="AuroraPageBackgroundBrush" Color="{ThemeResource AuroraPageBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraCardBackgroundBrush" Color="{ThemeResource AuroraCardBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraCardSecondaryBackgroundBrush" Color="{ThemeResource AuroraCardSecondaryBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraIconTileBackgroundBrush" Color="{ThemeResource AuroraIconTileBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraBorderBrush" Color="{ThemeResource AuroraBorderColor}" />
+            <SolidColorBrush x:Key="AuroraBorderStrongBrush" Color="{ThemeResource AuroraBorderStrongColor}" />
+            <SolidColorBrush x:Key="AuroraDividerBrush" Color="{ThemeResource AuroraDividerColor}" />
+            <SolidColorBrush x:Key="AuroraTextPrimaryBrush" Color="{ThemeResource AuroraTextPrimaryColor}" />
+            <SolidColorBrush x:Key="AuroraTextSecondaryBrush" Color="{ThemeResource AuroraTextSecondaryColor}" />
+            <SolidColorBrush x:Key="AuroraTextTertiaryBrush" Color="{ThemeResource AuroraTextTertiaryColor}" />
+            <SolidColorBrush x:Key="AuroraAccentBrush" Color="{ThemeResource AuroraAccentColor}" />
+            <SolidColorBrush x:Key="AuroraAccentHoverBrush" Color="{ThemeResource AuroraAccentHoverColor}" />
+            <SolidColorBrush x:Key="AuroraAccentPressedBrush" Color="{ThemeResource AuroraAccentPressedColor}" />
+            <SolidColorBrush x:Key="AuroraAccentSoftBrush" Color="{ThemeResource AuroraAccentSoftColor}" />
+            <SolidColorBrush x:Key="AuroraAccentOnBrush" Color="{ThemeResource AuroraAccentOnColor}" />
+            <SolidColorBrush x:Key="AuroraHoverFillBrush" Color="{ThemeResource AuroraHoverFillColor}" />
+            <SolidColorBrush x:Key="AuroraPressedFillBrush" Color="{ThemeResource AuroraPressedFillColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedFillBrush" Color="{ThemeResource AuroraSelectedFillColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedHoverFillBrush" Color="{ThemeResource AuroraSelectedHoverFillColor}" />
+        </ResourceDictionary>
+
+        <!--  ============  Dark  ============  -->
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="AuroraBrandSkyColor">#FF3D8BF2</Color>
+            <Color x:Key="AuroraBrandIndigoColor">#FF5E62E8</Color>
+            <Color x:Key="AuroraBrandCyanColor">#FF1C9DBD</Color>
+            <Color x:Key="AuroraBrandTealColor">#FF3FE3C6</Color>
+            <Color x:Key="AuroraBrandNavyColor">#FF0C1424</Color>
+
+            <Color x:Key="AuroraPageBackgroundColor">#F20C1424</Color>
+            <Color x:Key="AuroraCardBackgroundColor">#FF152036</Color>
+            <Color x:Key="AuroraCardSecondaryBackgroundColor">#FF101A2E</Color>
+            <Color x:Key="AuroraIconTileBackgroundColor">#FF1B2A45</Color>
+            <Color x:Key="AuroraBorderColor">#FF26344F</Color>
+            <Color x:Key="AuroraBorderStrongColor">#FF34465F</Color>
+            <Color x:Key="AuroraDividerColor">#FF1E2B42</Color>
+
+            <Color x:Key="AuroraTextPrimaryColor">#FFEAF0FA</Color>
+            <Color x:Key="AuroraTextSecondaryColor">#FFA7B4CC</Color>
+            <Color x:Key="AuroraTextTertiaryColor">#FF8494AE</Color>
+
+            <Color x:Key="AuroraAccentColor">#FF2C72D8</Color>
+            <Color x:Key="AuroraAccentHoverColor">#FF3478DC</Color>
+            <Color x:Key="AuroraAccentPressedColor">#FF1F5FBF</Color>
+            <Color x:Key="AuroraAccentSoftColor">#333D8BF2</Color>
+            <Color x:Key="AuroraAccentOnColor">#FFFFFFFF</Color>
+
+            <Color x:Key="AuroraHoverFillColor">#14FFFFFF</Color>
+            <Color x:Key="AuroraPressedFillColor">#1FFFFFFF</Color>
+            <Color x:Key="AuroraSelectedFillColor">#333D8BF2</Color>
+            <Color x:Key="AuroraSelectedHoverFillColor">#4D3D8BF2</Color>
+
+            <Color x:Key="AuroraGlowPrimaryColor">#333D8BF2</Color>
+            <Color x:Key="AuroraGlowSecondaryColor">#2B5E62E8</Color>
+            <Color x:Key="AuroraGlowTertiaryColor">#1A3FE3C6</Color>
+
+            <SolidColorBrush x:Key="AuroraPageBackgroundBrush" Color="{ThemeResource AuroraPageBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraCardBackgroundBrush" Color="{ThemeResource AuroraCardBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraCardSecondaryBackgroundBrush" Color="{ThemeResource AuroraCardSecondaryBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraIconTileBackgroundBrush" Color="{ThemeResource AuroraIconTileBackgroundColor}" />
+            <SolidColorBrush x:Key="AuroraBorderBrush" Color="{ThemeResource AuroraBorderColor}" />
+            <SolidColorBrush x:Key="AuroraBorderStrongBrush" Color="{ThemeResource AuroraBorderStrongColor}" />
+            <SolidColorBrush x:Key="AuroraDividerBrush" Color="{ThemeResource AuroraDividerColor}" />
+            <SolidColorBrush x:Key="AuroraTextPrimaryBrush" Color="{ThemeResource AuroraTextPrimaryColor}" />
+            <SolidColorBrush x:Key="AuroraTextSecondaryBrush" Color="{ThemeResource AuroraTextSecondaryColor}" />
+            <SolidColorBrush x:Key="AuroraTextTertiaryBrush" Color="{ThemeResource AuroraTextTertiaryColor}" />
+            <SolidColorBrush x:Key="AuroraAccentBrush" Color="{ThemeResource AuroraAccentColor}" />
+            <SolidColorBrush x:Key="AuroraAccentHoverBrush" Color="{ThemeResource AuroraAccentHoverColor}" />
+            <SolidColorBrush x:Key="AuroraAccentPressedBrush" Color="{ThemeResource AuroraAccentPressedColor}" />
+            <SolidColorBrush x:Key="AuroraAccentSoftBrush" Color="{ThemeResource AuroraAccentSoftColor}" />
+            <SolidColorBrush x:Key="AuroraAccentOnBrush" Color="{ThemeResource AuroraAccentOnColor}" />
+            <SolidColorBrush x:Key="AuroraHoverFillBrush" Color="{ThemeResource AuroraHoverFillColor}" />
+            <SolidColorBrush x:Key="AuroraPressedFillBrush" Color="{ThemeResource AuroraPressedFillColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedFillBrush" Color="{ThemeResource AuroraSelectedFillColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedHoverFillBrush" Color="{ThemeResource AuroraSelectedHoverFillColor}" />
+        </ResourceDictionary>
+
+        <!--  ============  HighContrast：退回系统色，保证可访问性  ============  -->
+        <ResourceDictionary x:Key="HighContrast">
+            <Color x:Key="AuroraGlowPrimaryColor">#00000000</Color>
+            <Color x:Key="AuroraGlowSecondaryColor">#00000000</Color>
+            <Color x:Key="AuroraGlowTertiaryColor">#00000000</Color>
+
+            <SolidColorBrush x:Key="AuroraPageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AuroraCardBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AuroraCardSecondaryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AuroraIconTileBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AuroraBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AuroraBorderStrongBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AuroraDividerBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AuroraTextPrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AuroraTextSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AuroraTextTertiaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AuroraAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraAccentHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraAccentPressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraAccentSoftBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraAccentOnBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="AuroraHoverFillBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraPressedFillBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedFillBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="AuroraSelectedHoverFillBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!--  ============  页面骨架  ============  -->
+
+    <!--  工具页根容器：统一页边距 / 最大宽度 / 区块间距  -->
+    <Style x:Key="AuroraPageRootStyle" TargetType="StackPanel">
+        <Setter Property="Margin" Value="{StaticResource AuroraPageMargin}" />
+        <Setter Property="MaxWidth" Value="1160" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Spacing" Value="{StaticResource AuroraSpaceLg}" />
+    </Style>
+
+    <!--  页面标题区：图标 + 标题 + 副标题（shell 不再重复显示标题）  -->
+    <Style x:Key="AuroraPageHeaderStyle" TargetType="Grid">
+        <Setter Property="ColumnSpacing" Value="{StaticResource AuroraSpaceLg}" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <Style x:Key="AuroraIconTileStyle" TargetType="Border">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuroraIconTileCornerRadius}" />
+        <Setter Property="Background" Value="{ThemeResource AuroraIconTileBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource AuroraCardBorderThickness}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuroraPageIconStyle" TargetType="Image">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+
+    <Style x:Key="AuroraPageTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource AuroraTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="AuroraPageSubtitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{ThemeResource AuroraTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  ============  卡片 / 区块  ============  -->
+
+    <Style x:Key="AuroraCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource AuroraCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource AuroraCardBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuroraCardCornerRadius}" />
+        <Setter Property="Padding" Value="{StaticResource AuroraCardPadding}" />
+    </Style>
+
+    <Style x:Key="AuroraCardSecondaryStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource AuroraCardSecondaryBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource AuroraCardBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuroraCardCornerRadius}" />
+        <Setter Property="Padding" Value="{StaticResource AuroraCardCompactPadding}" />
+    </Style>
+
+    <!--  卡片内的次级小块（结果行、辅助面板）  -->
+    <Style x:Key="AuroraInsetStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource AuroraCardSecondaryBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource AuroraCardBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuroraInsetCornerRadius}" />
+        <Setter Property="Padding" Value="{StaticResource AuroraInsetPadding}" />
+    </Style>
+
+    <!--  ============  文本  ============  -->
+
+    <Style x:Key="AuroraSectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource AuroraTextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="AuroraCaptionStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource AuroraTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="AuroraHintStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource AuroraTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  ============  按钮  ============  -->
+
+    <!--  主操作：品牌色填充（全局 AccentFillColor* 已被 Aurora 覆盖）  -->
+    <Style x:Key="AuroraPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!--  次操作：默认描边按钮  -->
+    <Style x:Key="AuroraSecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="MinHeight" Value="34" />
+    </Style>
+
+    <!--  ============  主页工具卡片  ============  -->
+
+    <Style x:Key="AuroraToolCardContainerStyle" TargetType="GridViewItem">
+        <Setter Property="Background" Value="{ThemeResource AuroraCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AuroraBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuroraCardCornerRadius}" />
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="Margin" Value="0,0,12,12" />
+        <Setter Property="Width" Value="356" />
+        <Setter Property="Height" Value="96" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <!--  ============  尺寸体系（与主题无关）  ============  -->
+    <x:Double x:Key="AuroraSpaceXs">4</x:Double>
+    <x:Double x:Key="AuroraSpaceSm">8</x:Double>
+    <x:Double x:Key="AuroraSpaceMd">12</x:Double>
+    <x:Double x:Key="AuroraSpaceLg">16</x:Double>
+    <x:Double x:Key="AuroraSpaceXl">24</x:Double>
+    <x:Double x:Key="AuroraSpaceXxl">32</x:Double>
+
+    <CornerRadius x:Key="AuroraCardCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="AuroraInsetCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="AuroraIconTileCornerRadius">14</CornerRadius>
+    <CornerRadius x:Key="AuroraControlCornerRadius">8</CornerRadius>
+
+    <Thickness x:Key="AuroraPageMargin">40,20,40,36</Thickness>
+    <Thickness x:Key="AuroraCardPadding">20,16</Thickness>
+    <Thickness x:Key="AuroraCardCompactPadding">16,14</Thickness>
+    <Thickness x:Key="AuroraInsetPadding">12,10</Thickness>
+    <Thickness x:Key="AuroraCardBorderThickness">1</Thickness>
+
+</ResourceDictionary>

@@ -13,12 +13,7 @@
     <Page.Resources>
         <!--  单个引擎的设置卡片：接口类型、Endpoint、Model、API Key（PasswordBox，只进 VM 内存）  -->
         <DataTemplate x:Key="EngineSettingsTemplate" x:DataType="viewmodels:TranslationEngineSlotViewModel">
-            <Border
-                Padding="14,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
+            <Border Style="{StaticResource AuroraCardStyle}">
                 <StackPanel Spacing="8">
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
@@ -30,7 +25,7 @@
                                 Text="{x:Bind CardTitle, Mode=OneWay}"
                                 Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind KindHint, Mode=OneWay}"
                                 TextWrapping="Wrap" />
@@ -66,7 +61,7 @@
                         PasswordRevealMode="Peek"
                         PlaceholderText="仅保存在本页内存，不写入磁盘或日志" />
                     <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="API Key 只存在于本页内存：不写入设置、不落盘、不写日志；离开页面即丢弃。"
                         TextWrapping="Wrap" />
@@ -76,12 +71,7 @@
 
         <!--  单个引擎的结果卡片：标题、状态、只读译文、复制与错误  -->
         <DataTemplate x:Key="EngineResultTemplate" x:DataType="viewmodels:TranslationEngineSlotViewModel">
-            <Border
-                Padding="14,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
+            <Border Style="{StaticResource AuroraCardStyle}">
                 <StackPanel Spacing="8">
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
@@ -94,7 +84,7 @@
                                 Text="{x:Bind CardTitle, Mode=OneWay}"
                                 Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ModelDisplayText, Mode=OneWay}"
                                 TextTrimming="CharacterEllipsis" />
@@ -111,7 +101,7 @@
                                 Visibility="{x:Bind RunningVisibility, Mode=OneWay}" />
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind StatusText, Mode=OneWay}" />
                         </StackPanel>
@@ -140,7 +130,7 @@
                         Severity="Error"
                         Visibility="{x:Bind ErrorVisibility, Mode=OneWay}" />
                     <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="{x:Bind ElapsedText, Mode=OneWay}" />
                 </StackPanel>
@@ -150,51 +140,37 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        AutomationProperties.Name="多引擎翻译对照图标"
-                        Source="ms-appx:///Assets/Control/Image/TranslationCompare.png"
-                        Stretch="Uniform" />
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <Image Style="{StaticResource AuroraPageIconStyle}" AutomationProperties.Name="多引擎翻译对照图标" Source="ms-appx:///Assets/Control/Image/TranslationCompare.png" />
+                    </Border>
                     <StackPanel
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource BodyTextBlockStyle}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             Text="{x:Bind ViewModel.PageSubtitle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
 
                 <!--  隐私与网络说明  -->
-                <Border
-                    Padding="14,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="隐私与网络说明" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="只有点击“翻译”后才会发出网络请求。届时原文、语言方向、提示词（含自定义提示与术语表）以及你填写的 Endpoint / Model / API Key 会发送给你选择的引擎服务（第三方 OpenAI-compatible 服务或本机 Ollama）。API Key 只保存在当前页面的内存中，不写入磁盘、不写入日志，也不会出现在错误信息里。本页不使用任何默认的免费翻译端点，也不会在后台自动请求。"
                             TextWrapping="Wrap" />
@@ -209,12 +185,7 @@
                     Severity="Informational" />
 
                 <!--  输入与语言栏  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="10">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -274,7 +245,7 @@
                                 Margin="0,0,0,8"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.SourceLengthText, Mode=OneWay}" />
                         </Grid>
@@ -285,7 +256,7 @@
                                 Click="TranslateButton_Click"
                                 Content="翻译"
                                 IsEnabled="{x:Bind ViewModel.CanTranslate, Mode=OneWay}"
-                                Style="{StaticResource AccentButtonStyle}"
+                                Style="{StaticResource AuroraPrimaryButtonStyle}"
                                 ToolTipService.ToolTip="把原文发送给已启用的引擎" />
                             <Button
                                 Click="CancelButton_Click"
@@ -304,7 +275,7 @@
                                 IsActive="{x:Bind ViewModel.IsTranslating, Mode=OneWay}" />
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.LanguageDirectionText, Mode=OneWay}" />
                         </StackPanel>
@@ -312,7 +283,7 @@
                             Content="将成功译文保存到本机翻译历史（默认关闭）"
                             IsChecked="{x:Bind ViewModel.SaveHistory, Mode=TwoWay}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="开启后，每个成功引擎的原文、译文、语言、引擎名与时间会追加到本机历史文件（与“翻译记录”页共用，最多保留 500 条）；关闭时不会写入。历史只保存在本机，不会上传。"
                             TextWrapping="Wrap" />
@@ -327,7 +298,7 @@
                     IsExpanded="True">
                     <StackPanel Spacing="10">
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="两个引擎各自独立配置、独立请求、独立报错；同时最多发出 2 个请求。Endpoint 支持 base URL 或完整地址：OpenAI-compatible 补 /chat/completions，Ollama 补 /api/chat（留空时使用 http://localhost:11434）。"
                             TextWrapping="Wrap" />
@@ -370,7 +341,7 @@
                                 Grid.Column="1"
                                 Margin="0,0,0,6"
                                 VerticalAlignment="Bottom"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.SelectedPresetDescription, Mode=OneWay}"
                                 TextWrapping="Wrap" />
@@ -387,7 +358,7 @@
                                 Text="{x:Bind ViewModel.CustomPrompt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 TextWrapping="Wrap" />
                             <TextBlock
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="最多 2000 个字符；会作为 system prompt 的正文发送给所选引擎，并追加翻译方向与术语表。"
                                 TextWrapping="Wrap" />
@@ -400,7 +371,7 @@
                             <TextBlock Text="术语表（每行一条：源=目标）" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
                                 Grid.Column="1"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="{x:Bind ViewModel.GlossaryCountText, Mode=OneWay}" />
                         </Grid>
@@ -417,12 +388,12 @@
                             Text="{x:Bind ViewModel.GlossaryText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.GlossarySummary, Mode=OneWay}"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="最多 120 条术语，拼进 system prompt 发送给所选引擎；空行与 # 开头的注释行忽略，格式不正确的行会被忽略并在上方提示行号，重复的源词以后出现的译法为准。术语表内容不会写入日志或历史记录。"
                             TextWrapping="Wrap" />
@@ -433,7 +404,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="对照结果" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="两个引擎各自独立显示状态、译文与错误；一个失败不会影响另一个。译文框为只读，可选中复制。"
                         TextWrapping="Wrap" />
@@ -455,26 +426,21 @@
                 </StackPanel>
 
                 <!--  行为约定  -->
-                <Border
-                    Padding="14,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="行为约定" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="请求：POST 到 OpenAI-compatible 的 /chat/completions 或 Ollama 的 /api/chat，JSON 体只含 model、messages（system + user）与 stream=false；只有 API Key 非空时才带 Authorization: Bearer 头。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="错误：HTTP 状态错误、非法 JSON、缺少 assistant 内容、超时（默认 30 秒，可选 15–60 秒）、取消与网络错误都只影响对应引擎，并显示在卡片内；错误信息不包含 Authorization、API Key 或完整请求体。"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="隐私：原文、提示词、术语表与 API Key 只在内存中用于本次请求；不持久化设置，不写日志。历史保存默认关闭，只有勾选后才写入本机历史。"
                             TextWrapping="Wrap" />

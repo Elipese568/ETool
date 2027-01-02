@@ -11,26 +11,15 @@
 
     <Grid x:Name="ContentArea">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel
-                Margin="32,20,32,40"
-                MaxWidth="1100"
-                HorizontalAlignment="Stretch"
-                Spacing="16">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
                 <!--  标题区  -->
-                <Grid ColumnSpacing="16">
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border
-                        Width="56"
-                        Height="56"
-                        VerticalAlignment="Top"
-                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12">
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
                         <FontIcon
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -44,26 +33,20 @@
                         Spacing="4">
                         <TextBlock
                             Text="{x:Bind ViewModel.PageTitle}"
-                            Style="{StaticResource TitleTextBlockStyle}" />
+                            Style="{StaticResource AuroraPageTitleStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.PageSubtitle}"
-                            Style="{StaticResource BodyTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource AuroraPageSubtitleStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
 
                 <!--  当前本地时区  -->
-                <Border
-                    Padding="12,8"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <TextBlock
                         Text="{x:Bind ViewModel.TimeZoneLabel}"
                         Style="{StaticResource CaptionTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                         TextWrapping="Wrap" />
                 </Border>
 
@@ -75,12 +58,7 @@
                     Severity="Informational" />
 
                 <!--  输入区  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -110,18 +88,13 @@
                         <TextBlock
                             Text="输入 Unix 秒/毫秒时间戳（1–14 位数字，可带正负号）或本地日期时间（如 2024-01-01 08:00:00），下方即时显示转换结果。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
                 <!--  结果卡片  -->
-                <Border
-                    Padding="16,14"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardStyle}">
                     <StackPanel Spacing="8">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
@@ -133,17 +106,12 @@
                                     VerticalAlignment="Center"
                                     Text="{x:Bind ViewModel.ResultTitle, Mode=OneWay}"
                                     Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                <Border
-                                    Padding="8,2"
-                                    VerticalAlignment="Center"
-                                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
+                                <Border Style="{StaticResource AuroraInsetStyle}"
+                                    VerticalAlignment="Center">
                                     <TextBlock
                                         Text="{x:Bind ViewModel.ResultKindText, Mode=OneWay}"
                                         Style="{StaticResource CaptionTextBlockStyle}"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        Foreground="{ThemeResource AuroraTextSecondaryBrush}" />
                                 </Border>
                             </StackPanel>
                             <Button
@@ -163,7 +131,7 @@
                         <TextBlock
                             Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="{x:Bind ViewModel.UtcDisplayText, Mode=OneWay}"
@@ -174,12 +142,7 @@
                 </Border>
 
                 <!--  规则说明  -->
-                <Border
-                    Padding="16,12"
-                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                <Border Style="{StaticResource AuroraCardSecondaryStyle}">
                     <StackPanel Spacing="6">
                         <TextBlock
                             Text="识别规则"
@@ -187,22 +150,22 @@
                         <TextBlock
                             Text="数字：去掉首尾空白后，1–14 位纯数字（可带 + / -）识别为 Unix 时间戳。去掉符号后的位数 ≥ 12，或数值绝对值 ≥ 1e11 时视为毫秒，其余视为秒。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="范围：1970-01-01 00:00:00 UTC 至 3000-01-01 00:00:00 UTC（Unix 秒 0–32503680000，含边界）。负值、越界、超过 14 位数字或超过 64 个字符的输入会给出明确错误。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="日期时间：yyyy-MM-dd[ HH:mm[:ss[.fff]]]。日期可用 / 分隔，日期与时间可用 T 或空格分隔；缺省的时间按 00:00:00，带小数秒（1–3 位毫秒，含 .000）时结果以 Unix 毫秒输出，否则以秒输出。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="时区：日期时间按上方显示的本地时区解释，不支持 Z 或 ±HH:MM 后缀。夏令时向前跳转时不存在的时间会报错；回拨时出现两次的本地时间会列为歧义并给出两个候选时间戳。"
                             Style="{StaticResource CaptionTextBlockStyle}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Foreground="{ThemeResource AuroraTextSecondaryBrush}"
                             TextWrapping="Wrap" />
                         <TextBlock
                             Text="全部换算在本机完成，不联网、不保存输入。"

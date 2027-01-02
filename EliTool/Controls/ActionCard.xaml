@@ -8,10 +8,10 @@
     xmlns:triggers="using:CommunityToolkit.WinUI"
 
     mc:Ignorable="d">
-    <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-          BorderBrush="{ThemeResource ControlElevationBorderBrush}"
+    <Grid Background="{ThemeResource AuroraCardBackgroundBrush}"
+          BorderBrush="{ThemeResource AuroraBorderBrush}"
           BorderThickness="1"
-          CornerRadius="{ThemeResource GridViewItemCornerRadius}"
+          CornerRadius="{StaticResource AuroraCardCornerRadius}"
           Margin="0,10">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="ActionShown">
@@ -39,9 +39,9 @@
             <ContentPresenter Grid.Row="1" Content="{x:Bind ActiveCardContent}"/>
         </Grid>
         <Grid Grid.Row="1"
-              BorderBrush="{ThemeResource ControlElevationBorderBrush}" 
+              BorderBrush="{ThemeResource AuroraDividerBrush}"
               BorderThickness="0,1,0,0" Padding="8"
-              Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" 
+              Background="{ThemeResource AuroraCardSecondaryBackgroundBrush}"
               x:Name="ActionBar">
         </Grid>
     </Grid>

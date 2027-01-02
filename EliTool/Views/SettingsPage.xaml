@@ -11,26 +11,46 @@
     mc:Ignorable="d">
     <Page.Resources>
         <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
-        <TeachingTip x:Name="ChangedTip" 
+        <TeachingTip x:Name="ChangedTip"
                      x:Uid="SearchItemTypeChangedTip">
             <TeachingTip.IconSource>
                 <FontIconSource Glyph="&#xE72C;" />
             </TeachingTip.IconSource>
         </TeachingTip>
     </Page.Resources>
-    <Grid>
-
+   <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel
             x:Name="ContentArea"
+            Style="{StaticResource AuroraPageRootStyle}"
             Spacing="8">
-            <TextBlock x:Uid="Settings_Personalization" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <!--  标题区  -->
+            <Grid Style="{StaticResource AuroraPageHeaderStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource AuroraIconTileStyle}">
+                    <FontIcon HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              FontSize="22"
+                              Foreground="{ThemeResource AuroraAccentBrush}"
+                              Glyph="&#xE713;" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Style="{StaticResource AuroraPageTitleStyle}" Text="设置" />
+                    <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}" Text="主题、搜索结果显示方式、语言与关于信息" />
+                </StackPanel>
+            </Grid>
+
+           <TextBlock x:Uid="Settings_Personalization" Style="{ThemeResource SubtitleTextBlockStyle}" />
 
             <toolkit:SettingsCard x:Uid="Settings_Theme_Selector">
                 <toolkit:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE790;" />
                 </toolkit:SettingsCard.HeaderIcon>
-                
-                <ComboBox SelectionChangedTrigger="Committed" 
+
+                <ComboBox SelectionChangedTrigger="Committed"
                           SelectedIndex="{x:Bind ViewModel.ElementTheme,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
                     <ComboBoxItem x:Uid="Settings_Theme_Default"/>
                     <ComboBoxItem x:Uid="Settings_Theme_Light"/>
@@ -43,9 +63,9 @@
                     <FontIcon Glyph="&#xEA37;" />
                 </toolkit:SettingsCard.HeaderIcon>
 
-                <ComboBox Name="SearchItemTypeSelector" 
-                          SelectionChangedTrigger="Committed" 
-                          SelectionChanged="SearchItemTypeSelector_SelectionChanged"  
+                <ComboBox Name="SearchItemTypeSelector"
+                          SelectionChangedTrigger="Committed"
+                          SelectionChanged="SearchItemTypeSelector_SelectionChanged"
                           SelectedIndex="{x:Bind ViewModel.SearchItemType,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
                     <ComboBoxItem x:Uid="Settings_SearchItemType_All"/>
                     <ComboBoxItem x:Uid="Settings_SearchItemType_Segmented"/>
@@ -57,7 +77,7 @@
                     <FontIcon Glyph="&#xF2B7;" />
                 </toolkit:SettingsCard.HeaderIcon>
 
-                <ComboBox SelectionChangedTrigger="Committed" 
+                <ComboBox SelectionChangedTrigger="Committed"
                           SelectionChanged="ComboBox_SelectionChanged"
                           SelectedIndex="{x:Bind ViewModel.ChooseLanguage,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
                     <ComboBoxItem>中国（简体）</ComboBoxItem>
@@ -73,13 +93,13 @@
                     <ImageIcon Source="ms-appx:///Assets/ETool.png"/>
                 </toolkit:SettingsExpander.HeaderIcon>
                 <toolkit:SettingsExpander.Content>
-                    <TextBlock Style="{ThemeResource BodyTextBlockStyle}" 
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" 
+                    <TextBlock Style="{ThemeResource BodyTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Text="{x:Bind ViewModel.VersionDescription}"/>
                 </toolkit:SettingsExpander.Content>
                 <toolkit:SettingsExpander.Items>
                     <toolkit:SettingsCard Header="To clone this repository">
-                        <TextBlock Style="{ThemeResource BodyTextBlockStyle}" 
+                        <TextBlock Style="{ThemeResource BodyTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextSelectionEnabled="True">
                             git clone https://github.com/Elipese568/ETool
@@ -98,7 +118,7 @@
                     <toolkit:SettingsCard Header="Chat Group">
                         <HyperlinkButton NavigateUri="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=5KmzRh9Sl7kH-1vvLQvPOvgdNZblm416&amp;authKey=YG%2F4R16tqilq4dDMDKbfSWqeZ21ixfld1tx9D%2BzOfPYVkXVUQOupYm8JJvux0UB%2B&amp;noverify=0&amp;group_code=924896485">QQ 924896485</HyperlinkButton>
                     </toolkit:SettingsCard>
-                    
+
                     <toolkit:SettingsCard>
                         <toolkit:SettingsCard.Header>
                             <StackPanel Spacing="3">
@@ -111,7 +131,8 @@
                         </toolkit:SettingsCard.Header>
                     </toolkit:SettingsCard>
                 </toolkit:SettingsExpander.Items>
-            </toolkit:SettingsExpander>
-        </StackPanel>
-    </Grid>
+           </toolkit:SettingsExpander>
+       </StackPanel>
+        </ScrollViewer>
+   </Grid>
 </Page>

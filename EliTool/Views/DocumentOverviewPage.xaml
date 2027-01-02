@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="EliTool.Views.DocumentOverviewPage"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,68 +8,89 @@
     xmlns:controls="using:EliTool.Controls" xmlns:markup="using:EliTool.Helpers"
     mc:Ignorable="d">
     <Grid x:Name="ContentArea">
-		<StackPanel Spacing="8">
-            <TextBlock x:Uid="ms-resource:///DocumentOverviewPage/DOP_Description"/>
-            <Border Height="1" BorderBrush="{ThemeResource AccentControlElevationBorderBrush}" BorderThickness="1" Margin="0,10" HorizontalAlignment="Stretch"/>
-            <StackPanel BorderBrush="{ThemeResource ControlElevationBorderBrush}" 
-                        Padding="16" 
-                        CornerRadius="{ThemeResource GridViewItemCornerRadius}" 
-                        BorderThickness="1" 
-                        Background="{ThemeResource CardBackgroundFillColorDefault}"
-                        Spacing="8">
-                <TextBlock x:Uid="ms-resource:///DocumentOverviewPage/DOP_ToolType_Description" Style="{StaticResource TitleTextBlockStyle}"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Style="{StaticResource AuroraPageRootStyle}">
 
-                <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_StaticTool_Card">
-                    <controls:ActionCard.ActiveCardContent>
-                        <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_StaticTool_Card_Description,Sub=DocumentOverviewPage}"/>
-                    </controls:ActionCard.ActiveCardContent>
-                    <controls:ActionCard.Action>
-                        <HyperlinkButton x:Name="NavToOfflineToolDoc" 
-                                         Command="{x:Bind ViewModel.NavigationToDocumentCommand}" 
-                                         Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
-                            <HyperlinkButton.CommandParameter>
-                                <viewmodels:Documents>
-                                    OfflineTool
-                                </viewmodels:Documents>
-                            </HyperlinkButton.CommandParameter>
-                        </HyperlinkButton>
-                    </controls:ActionCard.Action>
-                </controls:ActionCard>
+                <!--  标题区  -->
+                <Grid Style="{StaticResource AuroraPageHeaderStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource AuroraIconTileStyle}">
+                        <FontIcon HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="22"
+                                  Foreground="{ThemeResource AuroraAccentBrush}"
+                                  Glyph="&#xE8A5;" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Style="{StaticResource AuroraPageTitleStyle}" Text="工具文档" />
+                        <TextBlock Style="{StaticResource AuroraPageSubtitleStyle}" Text="按联网方式划分的工具类型说明" />
+                    </StackPanel>
+                </Grid>
 
-                <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_HalfStaticTool_Card">
-                    <controls:ActionCard.ActiveCardContent>
-                        <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_HalfStaticTool_Card_Description,Sub=DocumentOverviewPage}"/>
-                    </controls:ActionCard.ActiveCardContent>
-                    <controls:ActionCard.Action>
-                        <HyperlinkButton x:Name="NavToOnAndOffLineToolDoc" 
-                                         Command="{x:Bind ViewModel.NavigationToDocumentCommand}" 
-                                         Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
-                            <HyperlinkButton.CommandParameter>
-                                <viewmodels:Documents>
-                                    PartialOfflineTool
-                                </viewmodels:Documents>
-                            </HyperlinkButton.CommandParameter>
-                        </HyperlinkButton>
-                    </controls:ActionCard.Action>
-                </controls:ActionCard>
+                <TextBlock x:Uid="ms-resource:///DocumentOverviewPage/DOP_Description"
+                           Style="{StaticResource AuroraHintStyle}" />
 
-                <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_DynamicTool_Card">
-                    <controls:ActionCard.ActiveCardContent>
-                        <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_DynamicTool_Card_Description,Sub=DocumentOverviewPage}"/>
-                    </controls:ActionCard.ActiveCardContent>
-                    <controls:ActionCard.Action>
-                        <HyperlinkButton x:Name="NavToOnlineToolDoc" 
-                                         Command="{x:Bind ViewModel.NavigationToDocumentCommand}" 
-                                         Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
-                            <HyperlinkButton.CommandParameter>
-                                <viewmodels:Documents>
-                                    OnlineTool
-                                </viewmodels:Documents>
-                            </HyperlinkButton.CommandParameter>
-                        </HyperlinkButton>
-                    </controls:ActionCard.Action>
-                </controls:ActionCard>
+                <Border Style="{StaticResource AuroraCardStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="ms-resource:///DocumentOverviewPage/DOP_ToolType_Description"
+                                   Style="{StaticResource AuroraSectionTitleStyle}" />
+
+                        <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_StaticTool_Card">
+                            <controls:ActionCard.ActiveCardContent>
+                                <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_StaticTool_Card_Description,Sub=DocumentOverviewPage}"/>
+                            </controls:ActionCard.ActiveCardContent>
+                            <controls:ActionCard.Action>
+                                <HyperlinkButton x:Name="NavToOfflineToolDoc"
+                                                 Command="{x:Bind ViewModel.NavigationToDocumentCommand}"
+                                                 Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
+                                    <HyperlinkButton.CommandParameter>
+                                        <viewmodels:Documents>
+                                            OfflineTool
+                                        </viewmodels:Documents>
+                                    </HyperlinkButton.CommandParameter>
+                                </HyperlinkButton>
+                            </controls:ActionCard.Action>
+                        </controls:ActionCard>
+
+                        <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_HalfStaticTool_Card">
+                            <controls:ActionCard.ActiveCardContent>
+                                <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_HalfStaticTool_Card_Description,Sub=DocumentOverviewPage}"/>
+                            </controls:ActionCard.ActiveCardContent>
+                            <controls:ActionCard.Action>
+                                <HyperlinkButton x:Name="NavToOnAndOffLineToolDoc"
+                                                 Command="{x:Bind ViewModel.NavigationToDocumentCommand}"
+                                                 Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
+                                    <HyperlinkButton.CommandParameter>
+                                        <viewmodels:Documents>
+                                            PartialOfflineTool
+                                        </viewmodels:Documents>
+                                    </HyperlinkButton.CommandParameter>
+                                </HyperlinkButton>
+                            </controls:ActionCard.Action>
+                        </controls:ActionCard>
+
+                        <controls:ActionCard x:Uid="ms-resource:///DocumentOverviewPage/DOP_DynamicTool_Card">
+                            <controls:ActionCard.ActiveCardContent>
+                                <TextBlock Text="{markup:ResourceMarkup ResourceKey=DOP_DynamicTool_Card_Description,Sub=DocumentOverviewPage}"/>
+                            </controls:ActionCard.ActiveCardContent>
+                            <controls:ActionCard.Action>
+                                <HyperlinkButton x:Name="NavToOnlineToolDoc"
+                                                 Command="{x:Bind ViewModel.NavigationToDocumentCommand}"
+                                                 Content="{markup:ResourceMarkup ResourceKey=DOP_GotoInfo,Sub=DocumentOverviewPage}">
+                                    <HyperlinkButton.CommandParameter>
+                                        <viewmodels:Documents>
+                                            OnlineTool
+                                        </viewmodels:Documents>
+                                    </HyperlinkButton.CommandParameter>
+                                </HyperlinkButton>
+                            </controls:ActionCard.Action>
+                        </controls:ActionCard>
+                    </StackPanel>
+                </Border>
             </StackPanel>
-		</StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
