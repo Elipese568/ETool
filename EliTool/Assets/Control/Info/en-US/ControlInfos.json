@@ -23,6 +23,36 @@
           "Subtitle": "Convert images between different formats",
           "HeaderImage": "ms-appx:///Assets/Control/Image/PictureConverter.png",
           "PageViewModel": "EliTool.ViewModels.PictureConverterViewModel"
+        },
+        {
+          "Title": "Text cleanup & stats",
+          "Subtitle": "Clean text, remove Markdown, normalize punctuation and count words, lines and bytes",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TextCleanup.png",
+          "PageViewModel": "EliTool.ViewModels.TextCleanupViewModel"
+        },
+        {
+          "Title": "Lines & naming",
+          "Subtitle": "Dedupe or sort lines, and convert camelCase, snake_case and other naming styles",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/LineTransform.png",
+          "PageViewModel": "EliTool.ViewModels.LineTransformViewModel"
+        },
+        {
+          "Title": "Encoding & JSON",
+          "Subtitle": "Encode or decode Base64 and URLs, extract URLs, and format or minify JSON",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/EncodingJson.png",
+          "PageViewModel": "EliTool.ViewModels.EncodingJsonViewModel"
+        },
+        {
+          "Title": "Timestamp converter",
+          "Subtitle": "Convert between Unix seconds or milliseconds and local date-time text",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TimestampConverter.png",
+          "PageViewModel": "EliTool.ViewModels.TimestampConverterViewModel"
+        },
+        {
+          "Title": "Calculator & units",
+          "Subtitle": "Evaluate expressions, convert number bases and common units",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Calculator.png",
+          "PageViewModel": "EliTool.ViewModels.CalculatorViewModel"
         }
       ]
     },

@@ -96,6 +96,16 @@ public partial class App : Application
             services.AddTransient<DocumentOverviewPage>();
             services.AddTransient<NumberConverterViewModel>();
             services.AddTransient<NumberConverterPage>();
+            services.AddTransient<TextCleanupViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.TextCleanupPage>();
+            services.AddTransient<LineTransformViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.LineTransformPage>();
+            services.AddTransient<EncodingJsonViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.EncodingJsonPage>();
+            services.AddTransient<TimestampConverterViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.TimestampConverterPage>();
+            services.AddTransient<CalculatorViewModel>();
+            services.AddTransient<Views.ControlPage.DeveloperTools.CalculatorPage>();
             services.AddTransient<JsonCSharpConverterViewModel>();
             services.AddTransient<Views.ControlPage.DeveloperTools.JsonCSharpConverterPage> ();
             services.AddTransient<SettingsViewModel>();
@@ -121,6 +131,11 @@ public partial class App : Application
         ser.AddDependence<SettingsViewModel, SettingsPage>();
         ser.AddDependence<JsonCSharpConverterViewModel, Views.ControlPage.DeveloperTools.JsonCSharpConverterPage>();
         ser.AddDependence<NumberConverterViewModel, NumberConverterPage>();
+        ser.AddDependence<TextCleanupViewModel, Views.ControlPage.DeveloperTools.TextCleanupPage>();
+        ser.AddDependence<LineTransformViewModel, Views.ControlPage.DeveloperTools.LineTransformPage>();
+        ser.AddDependence<EncodingJsonViewModel, Views.ControlPage.DeveloperTools.EncodingJsonPage>();
+        ser.AddDependence<TimestampConverterViewModel, Views.ControlPage.DeveloperTools.TimestampConverterPage>();
+        ser.AddDependence<CalculatorViewModel, Views.ControlPage.DeveloperTools.CalculatorPage>();
         ser.AddDependence<DocumentOverviewViewModel, DocumentOverviewPage>();
         ser.AddDependence<OfflineToolsDocumentViewModel, Views.Document.OfflineToolsDocumentPage>();
         ser.AddDependence<OnlineToolsDocumentViewModel, Views.Document.OnlineToolsDocumentPage>();

@@ -23,6 +23,36 @@
           "Subtitle": "从一个格式的图片转换到另一个格式的图片",
           "HeaderImage": "ms-appx:///Assets/Control/Image/PictureConverter.png",
           "PageViewModel": "EliTool.ViewModels.PictureConverterViewModel"
+        },
+        {
+          "Title": "文本清理与统计",
+          "Subtitle": "清理文本、去除 Markdown、统一标点并统计字词行数",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TextCleanup.png",
+          "PageViewModel": "EliTool.ViewModels.TextCleanupViewModel"
+        },
+        {
+          "Title": "行处理与命名转换",
+          "Subtitle": "按行去重或排序，并转换 camelCase、snake_case 等命名风格",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/LineTransform.png",
+          "PageViewModel": "EliTool.ViewModels.LineTransformViewModel"
+        },
+        {
+          "Title": "编码与 JSON 格式化",
+          "Subtitle": "Base64 / URL 编解码、URL 提取及 JSON 美化或压缩",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/EncodingJson.png",
+          "PageViewModel": "EliTool.ViewModels.EncodingJsonViewModel"
+        },
+        {
+          "Title": "时间戳转换",
+          "Subtitle": "在 Unix 秒/毫秒与本地日期时间之间双向转换",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/TimestampConverter.png",
+          "PageViewModel": "EliTool.ViewModels.TimestampConverterViewModel"
+        },
+        {
+          "Title": "计算器与单位换算",
+          "Subtitle": "科学计算、进制与常用单位换算",
+          "HeaderImage": "ms-appx:///Assets/Control/Image/Calculator.png",
+          "PageViewModel": "EliTool.ViewModels.CalculatorViewModel"
         }
       ]
     },
