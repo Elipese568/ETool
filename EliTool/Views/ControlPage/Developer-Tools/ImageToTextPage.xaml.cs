@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using CommunityToolkit.WinUI.Controls;
 using EliTool.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -39,7 +40,23 @@ public sealed partial class ImageToTextPage : Page
     {
         SyncStatus();
         SyncLanguageSelection();
+        SyncResultViewSelection();
         _ = InitializeAsync();
+    }
+
+    /// <summary>把 ViewModel 的当前结果视图同步到 Segmented 控件（重新识别或清空后回到纯文本）。</summary>
+    private void SyncResultViewSelection()
+    {
+        if (ResultViewSegmented is null) return;
+        var index = ViewModel.ResultViewIndex;
+        if (index >= 0 && index <= 1 && ResultViewSegmented.SelectedIndex != index)
+            ResultViewSegmented.SelectedIndex = index;
+    }
+
+    private void ResultViewSegmented_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || sender is not Segmented segmented || segmented.SelectedIndex < 0) return;
+        ViewModel.SetResultViewIndex(segmented.SelectedIndex);
     }
 
     private void Page_Unloaded(object sender, RoutedEventArgs e)
@@ -177,6 +194,50 @@ public sealed partial class ImageToTextPage : Page
         }
     }
 
+    private void CopyTableMarkdownButton_Click(object sender, RoutedEventArgs e)
+    {
+        CopyToClipboard(ViewModel.GetTableMarkdown(), "已复制表格 Markdown。");
+    }
+
+    private void CopyTableCsvButton_Click(object sender, RoutedEventArgs e)
+    {
+        CopyToClipboard(ViewModel.GetTableCsv(), "已复制表格 CSV。");
+    }
+
+    private void SaveTableCsvButton_Click(object sender, RoutedEventArgs e)
+    {
+        _ = SaveTableCsvAsync();
+    }
+
+    private async Task SaveTableCsvAsync()
+    {
+        try
+        {
+            var bytes = ViewModel.GetTableCsvBytes();
+            if (bytes.Length == 0)
+            {
+                ViewModel.ReportHint("当前没有可导出的表格。");
+                return;
+            }
+
+            var picker = new FileSavePicker
+            {
+                SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+                SuggestedFileName = "ocr-table"
+            };
+            picker.FileTypeChoices.Add("CSV 文件", new List<string> { ".csv" });
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, App.MainWindow.GetWindowHandle());
+            var file = await picker.PickSaveFileAsync();
+            if (file is null) return;
+            await FileIO.WriteBytesAsync(file, bytes);
+            ViewModel.ReportSuccess($"已导出 OCR 表格 CSV：{file.Name}");
+        }
+        catch (Exception exception)
+        {
+            ViewModel.ReportError($"导出 OCR 表格 CSV 失败：{exception.Message}");
+        }
+    }
+
     /// <summary>把文本写入剪贴板；空文本按提示处理，异常通过状态条反馈，不向事件循环抛出。</summary>
     private void CopyToClipboard(string text, string successMessage)
     {
@@ -215,6 +276,10 @@ public sealed partial class ImageToTextPage : Page
                 break;
             case nameof(ImageToTextViewModel.SelectedLanguageIndex):
                 SyncLanguageSelection();
+                break;
+            case nameof(ImageToTextViewModel.ResultViewIndex):
+            case nameof(ImageToTextViewModel.HasResult):
+                SyncResultViewSelection();
                 break;
         }
     }

@@ -86,6 +86,11 @@ public partial class ImageToTextViewModel : ObservableRecipient
     private string _resultMetaText = string.Empty;
     private bool _mergeWrappedLines;
     private OcrRecognitionResult? _lastResult;
+    private int _resultViewIndex;
+    private OcrTableResult? _tableResult;
+    private string _tableSummary = string.Empty;
+    private string _tablePreviewText = string.Empty;
+    private bool _hasTable;
 
     public ImageToTextViewModel()
         : this(new WindowsOcrService(), TryGetSettings())
@@ -109,7 +114,7 @@ public partial class ImageToTextViewModel : ObservableRecipient
 
     public string PageTitle => "图片转文字";
 
-    public string PageSubtitle => "用 Windows 本地 OCR 从图片中提取文字 · 图片与识别结果不会离开本机";
+    public string PageSubtitle => "用 Windows 本地 OCR 从图片中提取文字 · 简单表格可重建并导出 Markdown / CSV · 全程本机";
 
     // ---------- 图片与预览 ----------
 
@@ -276,6 +281,11 @@ public partial class ImageToTextViewModel : ObservableRecipient
                 OnPropertyChanged(nameof(ResultVisibility));
                 OnPropertyChanged(nameof(ResultEmptyVisibility));
                 OnPropertyChanged(nameof(ResultLinesVisibility));
+                OnPropertyChanged(nameof(ResultViewSelectorVisibility));
+                OnPropertyChanged(nameof(TextResultVisibility));
+                OnPropertyChanged(nameof(TextResultLinesVisibility));
+                OnPropertyChanged(nameof(TableResultVisibility));
+                OnPropertyChanged(nameof(TablePreviewVisibility));
                 OnPropertyChanged(nameof(CanClearResult));
                 OnPropertyChanged(nameof(RecognizeButtonText));
                 OnPropertyChanged(nameof(ResultEmptyHint));
@@ -290,6 +300,45 @@ public partial class ImageToTextViewModel : ObservableRecipient
     public Visibility ResultEmptyVisibility => HasResult ? Visibility.Collapsed : Visibility.Visible;
 
     public Visibility ResultLinesVisibility => HasResult ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>0 = 纯文本，1 = 表格（按坐标聚类）。</summary>
+    public int ResultViewIndex
+    {
+        get => _resultViewIndex;
+        set
+        {
+            var normalized = value == 1 ? 1 : 0;
+            if (SetProperty(ref _resultViewIndex, normalized)) NotifyResultViewVisibility();
+        }
+    }
+
+    public void SetResultViewIndex(int index) => ResultViewIndex = index;
+
+    public Visibility ResultViewSelectorVisibility => HasResult ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility TextResultVisibility => HasResult && _resultViewIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility TextResultLinesVisibility => TextResultVisibility;
+
+    public Visibility TableResultVisibility => HasResult && _resultViewIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility TablePreviewVisibility => HasResult && _resultViewIndex == 1 && _hasTable ? Visibility.Visible : Visibility.Collapsed;
+
+    public bool HasTable => _hasTable;
+
+    public string TableSummary
+    {
+        get => _tableSummary;
+        private set => SetProperty(ref _tableSummary, value);
+    }
+
+    public string TablePreviewText
+    {
+        get => _tablePreviewText;
+        private set => SetProperty(ref _tablePreviewText, value);
+    }
+
+    public string TableHint => "按 OCR 行的坐标聚类，仅适合简单表格；合并单元格、多行单元格、多栏或竖排可能误判。Markdown 第一行作为表头。";
 
     public string ResultSummary
     {
@@ -750,6 +799,12 @@ public partial class ImageToTextViewModel : ObservableRecipient
     /// <summary>取“复制全部”使用的文本；没有结果时为空串。</summary>
     public string GetCopyText() => _resultText;
 
+    public string GetTableMarkdown() => _hasTable ? OcrTableExporter.ToMarkdown(_tableResult) : string.Empty;
+
+    public string GetTableCsv() => _hasTable ? OcrTableExporter.ToCsv(_tableResult) : string.Empty;
+
+    public byte[] GetTableCsvBytes() => _hasTable ? OcrTableExporter.ToCsvBytes(_tableResult) : Array.Empty<byte>();
+
     public void ReportHint(string message)
     {
         StatusKind = ImageToTextStatusKind.Hint;
@@ -860,6 +915,7 @@ public partial class ImageToTextViewModel : ObservableRecipient
     private void ApplyRecognitionResult(OcrRecognitionResult result, bool reportSuccess)
     {
         _lastResult = result;
+        UpdateTableResult(result.Lines);
 
         var formatted = OcrTextFormatter.Format(
             result.Lines,
@@ -873,6 +929,11 @@ public partial class ImageToTextViewModel : ObservableRecipient
 
         ResultText = formatted.Text;
         ResultMetaText = BuildMetaText(result);
+        OnPropertyChanged(nameof(ResultViewSelectorVisibility));
+        OnPropertyChanged(nameof(TextResultVisibility));
+        OnPropertyChanged(nameof(TextResultLinesVisibility));
+        OnPropertyChanged(nameof(TableResultVisibility));
+        OnPropertyChanged(nameof(TablePreviewVisibility));
 
         if (formatted.IsEmpty)
         {
@@ -896,6 +957,7 @@ public partial class ImageToTextViewModel : ObservableRecipient
             summary += " · 已截断";
         }
 
+        if (_hasTable) summary += $" · 检测到 {_tableResult!.RowCount}×{_tableResult.ColumnCount} 表格";
         ResultSummary = summary;
         if (reportSuccess)
         {
@@ -906,11 +968,43 @@ public partial class ImageToTextViewModel : ObservableRecipient
     private void ClearResultsInternal()
     {
         _lastResult = null;
+        _tableResult = null;
+        _hasTable = false;
+        _resultViewIndex = 0;
+        TableSummary = string.Empty;
+        TablePreviewText = string.Empty;
         ResultLines.Clear();
         ResultText = string.Empty;
         ResultSummary = DefaultResultSummary;
         ResultMetaText = string.Empty;
+        OnPropertyChanged(nameof(ResultViewIndex));
+        OnPropertyChanged(nameof(HasTable));
+        OnPropertyChanged(nameof(TableSummary));
+        OnPropertyChanged(nameof(TablePreviewText));
+        NotifyResultViewVisibility();
         OnPropertyChanged(nameof(ResultEmptyHint));
+    }
+
+    private void UpdateTableResult(IReadOnlyList<OcrLineSource>? lines)
+    {
+        _tableResult = OcrTableReconstructor.Reconstruct(lines);
+        _hasTable = _tableResult.IsSuccess;
+        TableSummary = _hasTable
+            ? $"{_tableResult.RowCount} 行 × {_tableResult.ColumnCount} 列 · 第一行作为 Markdown 表头"
+            : _tableResult.Message;
+        TablePreviewText = _hasTable ? OcrTableExporter.ToMarkdown(_tableResult) : string.Empty;
+        OnPropertyChanged(nameof(HasTable));
+        OnPropertyChanged(nameof(TableSummary));
+        OnPropertyChanged(nameof(TablePreviewText));
+        OnPropertyChanged(nameof(TablePreviewVisibility));
+    }
+
+    private void NotifyResultViewVisibility()
+    {
+        OnPropertyChanged(nameof(TextResultVisibility));
+        OnPropertyChanged(nameof(TextResultLinesVisibility));
+        OnPropertyChanged(nameof(TableResultVisibility));
+        OnPropertyChanged(nameof(TablePreviewVisibility));
     }
 
     private static string BuildMetaText(OcrRecognitionResult result)
